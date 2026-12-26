@@ -9,7 +9,7 @@ publish = false
 # links to it. `tools/site.ps1` can set both.
 # repository = "https://github.com/…"
 # Where the website is. Search engines and links in messengers need to know.
-# homepage = "https://…"
+homepage = "https://im-ushan-ikshana.github.io/pihatu-light-as-feather"
 
 # A workspace of its own, and so a lockfile of its own: GPUI brings some 250 crates, none of
 # which have any business near the keyboard.

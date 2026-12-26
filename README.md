@@ -20,7 +20,7 @@
 [![HTML](https://img.shields.io/badge/HTML-no%20scripts-e34f26?logo=html5&logoColor=white)](assets/guide.html)
 [![Unicode](https://img.shields.io/badge/Unicode-U%2B0D80%E2%80%930DFF-5b21b6?logo=unicode&logoColor=white)](https://www.unicode.org/charts/PDF/U0D80.pdf)
 
-[**Download**](../../releases/latest) ·
+[**Website and download**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/) ·
 [**Typing guide**](assets/guide.html) ·
 [**Report a problem**](../../issues/new) ·
 [**Contribute**](CONTRIBUTING.md) ·
@@ -78,7 +78,8 @@ each, and never goes online.
 
 You need Windows 10 or 11 on an ordinary (x64) computer.
 
-1. Download `Pihatu-0.1.3-x64.msi` from the [latest release](../../releases/latest) and open it. Choose
+1. Download Pihatu from the [website](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#download), which
+   always has the latest version, and open it. Choose
    **Next**, then **Install**. Windows asks for your permission, because a keyboard works in every application.
 2. Leave the box on the last page ticked and choose **Finish**. That puts Pihatu under
    <kbd>Win</kbd> + <kbd>Space</kbd>, Studio on your desktop, and the feather next to the clock.
@@ -529,8 +530,8 @@ The first time takes ten minutes or so. The results are in `dist`: both installe
 
 > [!NOTE]
 > GitHub does the same, in [`build.yml`](.github/workflows/build.yml), when a version is tagged **and** the tag is on
-> `master`. It leaves the installers, their checksums and the finished website as artifacts, and a draft of the release
-> for someone to look at and publish.
+> `master`. It keeps the installers and their checksums as artifacts, drafts a release, and then puts the
+> [website](.github/workflows/website.yml) online that offers these very installers.
 
 Single programs, while working on them:
 
@@ -599,11 +600,11 @@ open `web/index.html` and it is there. The keyboard can be tried on its front pa
 - **The pictures are Pihatu's own.** [`tools/feather`](tools/feather) draws the feather from a million strands and
   follows the light through them.
 
-Before it goes online for the first time, tell it where that will be. Search engines and messengers need whole
-addresses, and without one there is no sitemap:
+It is at <https://im-ushan-ikshana.github.io/pihatu-light-as-feather/>, and every tagged version goes there by itself.
+Should it move, the build learns that from GitHub Pages. The copy in this folder is told like this:
 
 ```powershell
-tools\site.ps1 -Address https://pihatu.example -Repository https://github.com/someone/pihatu
+tools\site.ps1 -Address https://pihatu.example
 ```
 
 > [!TIP]

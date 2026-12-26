@@ -36,11 +36,11 @@ Not at present. Pihatu is for Windows on ordinary (x64) computers. The source fo
 
 ## Pages
 
-- [Front page](index.html): what Pihatu is, a box to try it, and the downloads
-- [Typing guide](guide.html): How to type each Sinhala letter in Singlish: vowels, consonants, vowel signs, and how letters join. Free to use and print.
-- [Help and contact](help.html): First aid for Pihatu, and where to ask or report something.
-- [Terms of use](terms.html): What you may do with Pihatu and this website, and what we cannot promise.
-- [Privacy policy](privacy.html): Pihatu collects nothing about you. What stays where, in plain words.
-- [Licence](licence.html): Pihatu is free software under the MIT licence. What that allows, and whose work it contains.
-- [Code of conduct](conduct.html): How we treat one another where people work on Pihatu together.
-- [Security](security.html): How to report a hole in Pihatu, and what is known.
+- [Front page](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/): what Pihatu is, a box to try it, and the downloads
+- [Typing guide](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html): How to type each Sinhala letter in Singlish: vowels, consonants, vowel signs, and how letters join. Free to use and print.
+- [Help and contact](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/help.html): First aid for Pihatu, and where to ask or report something.
+- [Terms of use](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/terms.html): What you may do with Pihatu and this website, and what we cannot promise.
+- [Privacy policy](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/privacy.html): Pihatu collects nothing about you. What stays where, in plain words.
+- [Licence](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/licence.html): Pihatu is free software under the MIT licence. What that allows, and whose work it contains.
+- [Code of conduct](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/conduct.html): How we treat one another where people work on Pihatu together.
+- [Security](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/security.html): How to report a hole in Pihatu, and what is known.

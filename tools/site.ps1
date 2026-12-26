@@ -92,4 +92,5 @@ if ($source -and $site) {
     [IO.File]::WriteAllText("$folder\web\.well-known\security.txt", ("Contact: $source/security/advisories/new",
             "Expires: $expires", "Policy: $site/security.html", 'Preferred-Languages: en, si', "Canonical: $site/.well-known/security.txt", '') -join "`n")
 }
-else { Write-Host 'The website has no address yet. Give it one with -Address, or search engines and messengers get only half of it.' }
+if (-not $site) { Write-Host 'The website has no address yet. Give it one with -Address, or search engines and messengers get only half of it.' }
+if (-not $source) { Write-Host 'The website does not link to the source, since it does not know where that is, or that is private. See -Repository.' }
