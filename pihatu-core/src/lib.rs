@@ -9,6 +9,7 @@
 //! * `keymap`: which keystrokes mean what (data only, plus the compile-time trie)
 //! * `compose`: how tokens combine into well-formed Sinhala Unicode
 //! * `engine`: the pre-edit state machine the OS frontends drive
+//! * `filter`: which characters may enter a text from outside
 //! * `scheme`: the keymap as something to show to people
 //! * `secret`: the fixed-size, self-erasing buffer everything is stored in
 
@@ -17,10 +18,12 @@
 
 mod compose;
 mod engine;
+mod filter;
 mod keymap;
 mod scheme;
 mod secret;
 
 pub use compose::Repaya;
 pub use engine::{Disposition, Engine, Key, MAX_KEYS, Modifiers, Outcome, TEXT_CAPACITY};
+pub use filter::Filter;
 pub use scheme::{Kind, Mapping, explain, mappings};

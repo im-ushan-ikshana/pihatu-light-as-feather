@@ -1,6 +1,6 @@
 //! The practice box, minus the box: what typing does to the text in it.
 
-use pihatu_core::{Engine, Key, Modifiers, Repaya, explain};
+use pihatu_core::{Engine, Filter, Key, Modifiers, Repaya, explain};
 use zeroize::Zeroizing;
 
 /// Plenty for practice, and a bound on what a held-down key can do.
@@ -45,7 +45,8 @@ impl Practice {
         explain(self.engine.keys())
     }
 
-    /// `inserts` is what the key does if the engine leaves it alone, such as a space.
+    /// `inserts` is what the key does if the engine leaves it alone, such as a space. Invisible
+    /// characters, which other programs can send as key presses, are dropped.
     pub fn press(&mut self, key: Key, modifiers: Modifiers, inserts: Option<&str>) {
         if self.is_full() && key != Key::Backspace {
             return;
@@ -62,7 +63,9 @@ impl Practice {
                 self.text.pop();
             }
         } else if let Some(inserts) = inserts {
-            self.text.push_str(inserts);
+            let mut filter = Filter::new();
+            self.text
+                .extend(inserts.chars().filter(|&c| filter.allows(c)));
         }
     }
 
@@ -131,6 +134,26 @@ mod tests {
         assert!(practice.is_empty());
         practice.press(Key::Backspace, PLAIN, None);
         assert!(practice.is_empty());
+    }
+
+    #[test]
+    fn invisible_characters_are_dropped() {
+        let mut practice = typed("ka ");
+        for hidden in [
+            '\u{202E}',
+            '\u{2066}',
+            '\u{200B}',
+            '\u{200D}',
+            '\u{E0041}',
+            '\0',
+            '\u{1B}',
+        ] {
+            practice.press(Key::Other, PLAIN, Some(hidden.encode_utf8(&mut [0; 4])));
+        }
+        assert_eq!(practice.text(), ("ක ", ""));
+        practice.press(Key::Other, PLAIN, Some("😀"));
+        practice.press(Key::Other, PLAIN, Some("<"));
+        assert_eq!(practice.text(), ("ක 😀<", ""));
     }
 
     #[test]

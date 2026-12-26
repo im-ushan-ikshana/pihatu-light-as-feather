@@ -144,3 +144,61 @@ fn null_pointers_are_tolerated() {
         pihatu_free(null_mut());
     }
 }
+
+/// Any number may arrive as a key, also those that are no character at all.
+#[test]
+fn odd_keys_do_no_harm() {
+    let engine = pihatu_new();
+    let mut out = MaybeUninit::uninit();
+    let odd = [
+        0,
+        0x7F,
+        0x80,
+        0xD800,
+        0xDFFF,
+        0xFFFF,
+        0x11_0000,
+        0x0100_202E,
+        0x8000_0000,
+        u32::MAX,
+    ];
+    for keysym in odd
+        .into_iter()
+        .chain(0x100..0x3000)
+        .chain(0x0100_0D80..0x0100_0E00)
+    {
+        // SAFETY: `engine` is live, and `out` is a local that the call initialises.
+        unsafe {
+            assert!(pihatu_process_key(engine, 'k' as u32, 0, out.as_mut_ptr()));
+            assert!(
+                !pihatu_process_key(engine, keysym, 0, out.as_mut_ptr()),
+                "{keysym:#x}"
+            );
+            assert_eq!(out.assume_init_ref().preedit_chars, 0, "{keysym:#x}");
+        }
+    }
+    // SAFETY: not used again.
+    unsafe { pihatu_free(engine) };
+}
+
+#[test]
+fn hidden_characters_are_not_allowed() {
+    let allowed = |text: &str| {
+        let mut state = 0;
+        // SAFETY: `state` is a local.
+        let allows = |&c: &char| unsafe { pihatu_allows(&mut state, c.into()) };
+        text.chars().filter(allows).collect::<String>()
+    };
+    assert_eq!(
+        allowed("a\u{202E}b\u{200B}\u{E0041}😀 ශ්\u{200D}රී"),
+        "ab😀 ශ්\u{200D}රී"
+    );
+    for state in [0, 1, 2, 3, u32::MAX] {
+        let mut state = state;
+        // SAFETY: `state` is a local, and NULL is allowed.
+        unsafe {
+            assert!(!pihatu_allows(&mut state, 0xD800) && !pihatu_allows(&mut state, u32::MAX));
+            assert!(!pihatu_allows(std::ptr::null_mut(), 'a' as u32));
+        }
+    }
+}

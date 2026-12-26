@@ -6,6 +6,7 @@
 //! those for `, ; ' " [ ]` and more are letters as well. So what would come out is checked against
 //! what the user sees on the key.
 
+use pihatu_core::Filter;
 use windows::Win32::UI::Input::KeyboardAndMouse::*;
 
 /// The layout the user has for Latin letters, which is taken for what is printed on the keys.
@@ -126,7 +127,9 @@ fn character(layout: HKL, key: VIRTUAL_KEY, scan: u32, shift: bool) -> Option<ch
             Some(layout),
         )
     };
-    let c = char::from_u32(text[0].into()).filter(|c| len != 0 && !c.is_control())?;
+    // Custom layouts can have invisible characters on a key. Those are left to Windows.
+    let c = char::from_u32(text[0].into())
+        .filter(|&c| len != 0 && !c.is_control() && Filter::new().allows(c))?;
     // A negative length means an accent that waits for its letter. Pihatu has no use for those,
     // and what the user wants is the quotation mark.
     Some(match c {

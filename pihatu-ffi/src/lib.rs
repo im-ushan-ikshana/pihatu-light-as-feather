@@ -8,7 +8,7 @@
 use std::ffi::c_char;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
-use pihatu_core::{Engine, Key, Modifiers, Outcome, Repaya, TEXT_CAPACITY};
+use pihatu_core::{Engine, Filter, Key, Modifiers, Outcome, Repaya, TEXT_CAPACITY};
 use zeroize::Zeroize;
 
 /// Size of the text fields of `PihatuOutput`, including the terminating NUL.
@@ -158,6 +158,26 @@ pub unsafe extern "C" fn pihatu_set_modern_repaya(engine: *mut PihatuEngine, mod
             true
         });
     }
+}
+
+/// Whether the character with the code point `c` may enter a text from outside, as when pasting.
+/// Rejects characters that are invisible but have an effect, such as those that reverse the
+/// direction of text.
+///
+/// `state` is 0 at the beginning of a text and is updated with every call.
+///
+/// # Safety
+/// `state` must be NULL or valid.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pihatu_allows(state: *mut u32, c: u32) -> bool {
+    // SAFETY: the caller vouches that `state` is NULL or valid.
+    let (Some(state), Some(c)) = (unsafe { state.as_mut() }, char::from_u32(c)) else {
+        return false;
+    };
+    let mut filter = Filter::from_bits(*state);
+    let allowed = filter.allows(c);
+    *state = filter.to_bits();
+    allowed
 }
 
 /// Erases text the caller is done with, in a way the compiler will not optimise out.

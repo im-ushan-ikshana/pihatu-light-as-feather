@@ -76,6 +76,16 @@ void pihatu_reset(struct PihatuEngine *engine);
 // `engine` must be NULL or a live engine.
 void pihatu_set_modern_repaya(struct PihatuEngine *engine, bool modern);
 
+// Whether the character with the code point `c` may enter a text from outside, as when pasting.
+// Rejects characters that are invisible but have an effect, such as those that reverse the
+// direction of text.
+//
+// `state` is 0 at the beginning of a text and is updated with every call.
+//
+// # Safety
+// `state` must be NULL or valid.
+bool pihatu_allows(uint32_t *state, uint32_t c);
+
 // Erases text the caller is done with, in a way the compiler will not optimise out.
 //
 // # Safety
