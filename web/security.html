@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Written by pihatu-settings/tests/site.rs out of SECURITY.md. Change that instead. -->
+<!-- Generated from SECURITY.md by pihatu-settings/tests/site.rs. Do not edit. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>Security – Pihatu, the Sinhala keyboard</title>
-<meta name="description" content="How to report a hole in Pihatu, and what is known.">
+<title>Security policy – Pihatu, the Sinhala keyboard</title>
+<meta name="description" content="How to report a security vulnerability in Pihatu, the scope, and known limitations.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/security.html">
 <meta property="og:url" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/security.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pihatu">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Security – Pihatu, the Sinhala keyboard">
-<meta property="og:description" content="How to report a hole in Pihatu, and what is known.">
+<meta property="og:title" content="Security policy – Pihatu, the Sinhala keyboard">
+<meta property="og:description" content="How to report a security vulnerability in Pihatu, the scope, and known limitations.">
 <meta property="og:image" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/assets/images/card.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type": "ListItem", "position": 1, "name": "Pihatu", "item": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/"},
-  {"@type": "ListItem", "position": 2, "name": "Security", "item": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/security.html"}
+  {"@type": "ListItem", "position": 2, "name": "Security policy", "item": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/security.html"}
 ]}
 </script>
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -44,53 +44,61 @@
   <nav aria-label="Website"><ul>
     <li><a href="guide.html">Typing guide</a></li>
     <li><a href="privacy.html">Privacy</a></li>
-    <li><a href="help.html">Help</a></li>
+    <li><a href="help.html">Support</a></li>
   </ul></nav>
 </header>
 <div class="cover">
-  <h1>Security</h1>
+  <h1>Security policy</h1>
   <img src="assets/images/feather-small.webp" width="560" height="560" alt="">
 </div>
 <div class="columns">
 <nav class="inside" aria-label="On this page">
 <ul>
-<li><a href="#reporting-a-problem">Reporting a problem</a></li>
-<li><a href="#what-counts">What counts</a></li>
-<li><a href="#what-is-known">What is known</a></li>
+<li><a href="#supported-versions">Supported versions</a></li>
+<li><a href="#reporting-a-vulnerability">Reporting a vulnerability</a></li>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#known-limitations">Known limitations</a></li>
 </ul>
 </nav>
 <main id="main"><article>
-<p>A keyboard sees everything that is typed. So a report about Pihatu's security or privacy comes before everything else.</p>
-<h2 id="reporting-a-problem">Reporting a problem</h2>
-<p>Please <strong>do not open an issue</strong>. Use Report a vulnerability instead, which only the maintainers can see. Say which version it is about, what happens, and how to make it happen. Please leave out anything you have actually typed.</p>
-<p>You will be told when it has been read, what comes of it, and when a fixed version is out. Fixes are made for the latest version only.</p>
-<h2 id="what-counts">What counts</h2>
+<h2 id="supported-versions">Supported versions</h2>
+<p>Security fixes are provided for the latest release.</p>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
+<p>Please do not report security vulnerabilities in public issues. Use GitHub's private vulnerability reporting instead, and include</p>
 <ul>
-<li>Pihatu composing, keeping or passing on what is typed into a password field that is marked as one</li>
-<li>Anything typed that ends up on the disk, in a log, or in an error message</li>
-<li>A way for Studio's window to reach the network, files, the registry or other programs from inside its sandbox</li>
-<li>A way to make the keyboard crash or run something in the application it is loaded into</li>
-<li>A way to gain rights through the installer, or through what it installs</li>
+<li>the affected version,</li>
+<li>a description of the problem and its impact,</li>
+<li>steps to reproduce it.</li>
 </ul>
-<h2 id="what-is-known">What is known</h2>
+<p>Do not include real passwords or other personal text. You will be informed when the report has been reviewed and when a fix is available.</p>
+<h2 id="scope">Scope</h2>
+<p>Examples of issues that are in scope:</p>
 <ul>
-<li>An application that does not mark its password field as one cannot be recognised.</li>
-<li>Pihatu erases its own buffers. Text handed to an application or to Windows is copied by them, and those copies are out of its reach.</li>
-<li>The installer is not signed yet. Compare its SHA-256 with the one on the website, or the one published with the release: <code>Get-FileHash Pihatu-*.msi</code></li>
+<li>Processing or storing input from a field that is marked as a password field</li>
+<li>User input being written to disk, logs or error messages</li>
+<li>Access to the network, files, the registry or other processes from within the Studio sandbox</li>
+<li>Crashes or code execution in applications that load the keyboard</li>
+<li>Privilege escalation through the installer or installed files</li>
 </ul>
-<p>How Pihatu protects what you type is described in the README.</p>
+<h2 id="known-limitations">Known limitations</h2>
+<ul>
+<li>Pihatu cannot recognise password fields that the application does not mark as such.</li>
+<li>Pihatu erases its own buffers. Text that has been passed to an application or to Windows is outside its control.</li>
+<li>The installers are not code-signed yet. Compare the SHA-256 checksum of your download with the one on the website: <code>Get-FileHash Pihatu-*.msi</code></li>
+</ul>
+<p>The security design is described in the README.</p>
 </article></main>
 </div>
 <footer class="bottom">
   <nav aria-label="Legal and help"><ul>
-    <li><a href="help.html">Help and contact</a></li>
+    <li><a href="help.html">Support</a></li>
     <li><a href="terms.html">Terms of use</a></li>
     <li><a href="privacy.html">Privacy policy</a></li>
     <li><a href="licence.html">Licence</a></li>
     <li><a href="conduct.html">Code of conduct</a></li>
     <li><a href="security.html">Security</a></li>
   </ul></nav>
-  <p>© 2026 The Pihatu contributors. <span lang="si">පිහාටු</span> means feather. This website sets no cookies, counts nobody, and loads nothing from elsewhere.</p>
+  <p>© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
 </footer>
 </body>
 </html>

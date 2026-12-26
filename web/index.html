@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Everything comes from this site itself, and nothing goes out. This makes the browser hold it to that. -->
+<!-- Blocks all requests to other origins. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- meta -->
 <title>Pihatu: free Sinhala keyboard for Windows (Singlish typing)</title>
-<meta name="description" content="Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and keeps nothing you type.">
+<meta name="description" content="Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and never stores what you type.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/">
 <meta property="og:url" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Pihatu">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Pihatu: free Sinhala keyboard for Windows (Singlish typing)">
-<meta property="og:description" content="Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and keeps nothing you type.">
+<meta property="og:description" content="Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and never stores what you type.">
 <meta property="og:image" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/assets/images/card.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -33,25 +33,25 @@
   },
   {
     "@type": "SoftwareApplication", "@id": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#pihatu", "name": "Pihatu", "alternateName": "පිහාටු", "url": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/",
-    "description": "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and keeps nothing you type.",
+    "description": "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and never stores what you type.",
     "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Sinhala keyboard",
     "operatingSystem": "Windows 10, Windows 11", "processorRequirements": "x64",
-    "softwareVersion": "0.1.3", "datePublished": "2026-12-26", "fileSize": "5.3 MB", "downloadUrl": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/download/Pihatu-0.1.3-x64.msi",
+    "softwareVersion": "0.1.4", "datePublished": "2026-12-26", "fileSize": "5.3 MB", "downloadUrl": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/download/Pihatu-0.1.4-x64.msi",
     "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     "license": "https://opensource.org/license/mit", "inLanguage": ["en", "si"],
-    "featureList": ["Singlish typing, by sound", "Works offline", "Keeps nothing that is typed", "Sinhala Unicode", "Practice window and key map"],
+    "featureList": ["Singlish typing, by sound", "Works offline", "No typing history", "Sinhala Unicode", "Practice window and key map"],
     "image": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/assets/images/card.jpg", "screenshot": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/assets/images/studio.webp",
     "author": {"@type": "Organization", "name": "The Pihatu contributors"}
   },
   {
     "@type": "FAQPage", "@id": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#questions", "isPartOf": {"@id": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#website"}, "mainEntity": [
-      {"@type": "Question", "name": "How do I type Sinhala on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Install Pihatu, press the Windows key and Space, and choose Pihatu. Then type the word as you would say it, in Latin letters: mata becomes මට and kohomadha becomes කොහොමද. It works on Windows 10 and 11."}},
-      {"@type": "Question", "name": "What is Singlish typing?", "acceptedAnswer": {"@type": "Answer", "text": "Singlish here means Sinhala written with Latin letters, by sound. A plain t is ට and th is ත, d is ඩ and dh is ද. Pihatu turns it into Sinhala Unicode text while you type, so everyone can read it, on any device."}},
-      {"@type": "Question", "name": "Is Pihatu free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for private use and for work. There are no ads, no account and no paid version. The source is open, under the MIT licence."}},
-      {"@type": "Question", "name": "What is Pihatu Mini?", "acceptedAnswer": {"@type": "Answer", "text": "The keyboard and the small icon next to the clock, without Studio, the window for practising. It types exactly the same and needs a fraction of the space. You can change your mind at any time: installing one replaces the other and keeps your settings."}},
-      {"@type": "Question", "name": "Does it work without the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, always. Pihatu never goes online. Nothing you type is stored or sent, and it steps aside in password fields."}},
-      {"@type": "Question", "name": "Do I need to learn a Sinhala keyboard layout?", "acceptedAnswer": {"@type": "Answer", "text": "No. You use the keys of an English keyboard, by sound. Whoever already knows the Wijesekara layout may prefer the one that comes with Windows; the two can be installed side by side."}},
-      {"@type": "Question", "name": "Is there a version for Mac, Linux or phones?", "acceptedAnswer": {"@type": "Answer", "text": "Not at present. Pihatu is for Windows on ordinary (x64) computers. The source for Linux exists, but has not been released."}}
+      {"@type": "Question", "name": "How do I type Sinhala on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Install Pihatu, press the Windows key and Space, and select Pihatu. Then type phonetically in Latin letters: mata becomes මට and kohomadha becomes කොහොමද. Pihatu supports Windows 10 and 11."}},
+      {"@type": "Question", "name": "What is Singlish typing?", "acceptedAnswer": {"@type": "Answer", "text": "Singlish typing means writing Sinhala by sound with Latin letters. For example, t is ට, th is ත, d is ඩ and dh is ද. Pihatu converts it to Unicode Sinhala as you type, so the text can be read on any device."}},
+      {"@type": "Question", "name": "Is Pihatu free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is released under the MIT licence."}},
+      {"@type": "Question", "name": "What is Pihatu Mini?", "acceptedAnswer": {"@type": "Answer", "text": "Pihatu Mini contains the keyboard and the tray icon, but not Pihatu Studio, the app for practising and settings. Typing is identical in both editions. You can switch at any time by installing the other edition. Your settings are kept."}},
+      {"@type": "Question", "name": "Does it work without the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pihatu never connects to the internet. It does not store or transmit what you type, and it is inactive in password fields."}},
+      {"@type": "Question", "name": "Do I need to learn a Sinhala keyboard layout?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pihatu uses the keys of a standard English keyboard. If you prefer the Wijesekara layout, you can use the one included in Windows alongside Pihatu."}},
+      {"@type": "Question", "name": "Is there a version for macOS, Linux or mobile devices?", "acceptedAnswer": {"@type": "Answer", "text": "Pihatu is currently available for Windows on x64 computers only. Support for Linux is in development."}}
     ]
   }
 ]}
@@ -71,7 +71,7 @@
   <nav aria-label="Website"><ul>
     <li><a href="guide.html">Typing guide</a></li>
     <li><a href="privacy.html">Privacy</a></li>
-    <li><a href="help.html">Help</a></li>
+    <li><a href="help.html">Support</a></li>
   </ul></nav>
 </header>
 <!-- /top -->
@@ -83,31 +83,31 @@
   <img class="down" src="assets/images/down-1.webp" width="180" height="180" alt="" style="--s: 5rem; --x: 60%; --y: 12%; --t: 9s; --o: .7; --b: 1.5px">
   <img class="down" src="assets/images/down-3.webp" width="180" height="180" alt="" style="--s: 3rem; --x: 90%; --y: 80%; --t: 12s">
   <h1>Type Sinhala the way it sounds</h1>
-  <p class="lead">Pihatu is a free Sinhala keyboard for Windows. Write Singlish, get <span lang="si">සිංහල</span>, in any app.</p>
+  <p class="lead">Pihatu is a free Sinhala keyboard for Windows. Type in Singlish and get <span lang="si">සිංහල</span> in any app.</p>
   <div class="try">
     <output id="sinhala" for="latin" lang="si">ඔයාට කොහොමද</output>
-    <label for="latin">Try it. This is the real keyboard, running in this page.</label>
+    <label for="latin">Try it here. This demo uses the same engine as the keyboard.</label>
     <input id="latin" type="text" value="oyaata kohomadha" maxlength="120" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
   </div>
-  <p class="get"><a class="button" href="download/Pihatu-0.1.3-x64.msi" data-msi download>Download for Windows</a> <span>Free, for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
-  <p class="mini">Only the keyboard? <a href="download/Pihatu-Mini-0.1.3-x64.msi" data-msi download>Pihatu Mini</a> does without Studio, and is just <span data-mini-size>1.1</span> MB.</p>
+  <p class="get"><a class="button" href="download/Pihatu-0.1.4-x64.msi" data-msi download>Download for Windows</a> <span>Free for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
+  <p class="mini">Also available: <a href="download/Pihatu-Mini-0.1.4-x64.msi" data-msi download>Pihatu Mini</a>, the keyboard without Pihatu Studio, <span data-mini-size>1.1</span> MB</p>
 </section>
 
 <section class="ear" data-feather="84 47 58">
   <h2>If you can say it, you can type it</h2>
-  <p class="lead">A plain <kbd>t</kbd> is the hard sound, and an <kbd>h</kbd> makes it soft. No layout to learn, no stickers on your keys.</p>
+  <p class="lead">A plain <kbd>t</kbd> is the hard sound, and an <kbd>h</kbd> makes it soft. There is no new layout to learn.</p>
   <dl class="pairs">
     <div><dt><kbd>t</kbd></dt><dd class="letter" lang="si">ට</dd><dd class="word"><kbd>mata</kbd> <span lang="si">මට</span></dd></div>
     <div><dt><kbd>th</kbd></dt><dd class="letter" lang="si">ත</dd><dd class="word"><kbd>katha</kbd> <span lang="si">කත</span></dd></div>
     <div><dt><kbd>d</kbd></dt><dd class="letter" lang="si">ඩ</dd><dd class="word"><kbd>kadala</kbd> <span lang="si">කඩල</span></dd></div>
     <div><dt><kbd>dh</kbd></dt><dd class="letter" lang="si">ද</dd><dd class="word"><kbd>gedhara</kbd> <span lang="si">ගෙදර</span></dd></div>
   </dl>
-  <p class="lead">Letters join by themselves where Sinhala wants them to: <kbd>shrii</kbd> is <span lang="si">ශ්‍රී</span> and <kbd>chandhra</kbd> is <span lang="si">චන්ද්‍ර</span>. The <a href="guide.html">typing guide</a> has every letter.</p>
+  <p class="lead">Conjunct letters are formed automatically: <kbd>shrii</kbd> becomes <span lang="si">ශ්‍රී</span> and <kbd>chandhra</kbd> becomes <span lang="si">චන්ද්‍ර</span>. The <a href="guide.html">typing guide</a> lists every letter.</p>
 </section>
 
 <section class="light" data-feather="17 50 52">
-  <h2>You will not feel it</h2>
-  <p class="lead">Pihatu is not a program that keeps running. It is a small piece of code that wakes when you press a key, and goes back to sleep.</p>
+  <h2>Lightweight by design</h2>
+  <p class="lead">The keyboard has no background process. Windows loads a small library into the app you type in, and it runs only when you press a key.</p>
   <figure class="pitch">
     <svg viewBox="0 -34 960 200" role="img" aria-labelledby="pitch-text">
       <g fill="none" stroke="#99184a" stroke-width="1.5">
@@ -115,92 +115,92 @@
         <path d="M1 30H120V120H1M959 30H840V120H959"/>
       </g>
       <path d="M1 -30V164" stroke="#35091b" stroke-width="2"/>
-      <text x="12" y="-16">One key ends here</text><text x="959" y="-16" text-anchor="end">One picture ends here</text>
+      <text x="12" y="-16">One key press</text><text x="959" y="-16" text-anchor="end">One screen frame at 120 Hz</text>
     </svg>
-    <figcaption id="pitch-text">Say the time your screen takes to draw one picture were a football pitch from goal to goal. The time Pihatu takes for a key would be half a millimetre of it.</figcaption>
+    <figcaption id="pitch-text">Pihatu processes a key in about 45 nanoseconds. If the time of one screen frame were the length of a football pitch, a key press would take up half a millimetre.</figcaption>
   </figure>
   <dl class="facts">
-    <div><dt>of memory for each app you type in</dt><dd>0.05 MB</dd></div>
-    <div><dt>programs in the background, unless you want the icon</dt><dd>0</dd></div>
-    <div><dt>is all the keyboard takes up on disk</dt><dd>0.36 MB</dd></div>
+    <div><dt>memory per app</dt><dd>0.05 MB</dd></div>
+    <div><dt>background processes required</dt><dd>0</dd></div>
+    <div><dt>size of the keyboard library</dt><dd>0.36 MB</dd></div>
   </dl>
 </section>
 
 <section class="quiet" data-feather="80 42 50">
-  <h2>What you type is yours</h2>
-  <p class="lead">A keyboard sees everything. So this one forgets everything, and has nobody to tell.</p>
+  <h2>What you type stays private</h2>
+  <p class="lead">Pihatu works entirely offline and does not store what you type.</p>
   <ul class="promises">
-    <li><h3>Never online</h3><p>No update checks, no usage reports, no account. There is no code for it in the keyboard.</p></li>
-    <li><h3>Nothing kept</h3><p>The word you are typing is in memory until it is finished. Then it is erased.</p></li>
-    <li><h3>Not in password fields</h3><p>Pihatu steps aside in fields for passwords and PINs, and when Windows asks you to sign in.</p></li>
-    <li><h3>Open to anyone</h3><p>The source is free to read, change and pass on, under the MIT licence.</p></li>
+    <li><h3>No network access</h3><p>No update checks, no telemetry and no accounts. The keyboard contains no networking code.</p></li>
+    <li><h3>No typing history</h3><p>Only the current word is kept in memory. It is erased as soon as it is completed.</p></li>
+    <li><h3>Password fields excluded</h3><p>Pihatu is inactive in password and PIN fields and on the Windows sign-in screen.</p></li>
+    <li><h3>Open source</h3><p>Pihatu is released under the MIT licence.</p></li>
   </ul>
-  <p class="more"><a href="privacy.html">Read the privacy policy</a>. It is short.</p>
+  <p class="more"><a href="privacy.html">Read the privacy policy</a></p>
 </section>
 
 <section class="asked" id="questions" data-feather="83 46 42">
-  <h2>What people ask</h2>
+  <h2>Frequently asked questions</h2>
   <div class="answers">
     <h3>How do I type Sinhala on Windows?</h3>
-    <p>Install Pihatu, press the Windows key and Space, and choose Pihatu. Then type the word as you would say it, in Latin letters: mata becomes මට and kohomadha becomes කොහොමද. It works on Windows 10 and 11.</p>
+    <p>Install Pihatu, press the Windows key and Space, and select Pihatu. Then type phonetically in Latin letters: mata becomes මට and kohomadha becomes කොහොමද. Pihatu supports Windows 10 and 11.</p>
     <h3>What is Singlish typing?</h3>
-    <p>Singlish here means Sinhala written with Latin letters, by sound. A plain t is ට and th is ත, d is ඩ and dh is ද. Pihatu turns it into Sinhala Unicode text while you type, so everyone can read it, on any device.</p>
+    <p>Singlish typing means writing Sinhala by sound with Latin letters. For example, t is ට, th is ත, d is ඩ and dh is ද. Pihatu converts it to Unicode Sinhala as you type, so the text can be read on any device.</p>
     <h3>Is Pihatu free?</h3>
-    <p>Yes, for private use and for work. There are no ads, no account and no paid version. The source is open, under the MIT licence.</p>
+    <p>Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is released under the MIT licence.</p>
     <h3>What is Pihatu Mini?</h3>
-    <p>The keyboard and the small icon next to the clock, without Studio, the window for practising. It types exactly the same and needs a fraction of the space. You can change your mind at any time: installing one replaces the other and keeps your settings.</p>
+    <p>Pihatu Mini contains the keyboard and the tray icon, but not Pihatu Studio, the app for practising and settings. Typing is identical in both editions. You can switch at any time by installing the other edition. Your settings are kept.</p>
     <h3>Does it work without the internet?</h3>
-    <p>Yes, always. Pihatu never goes online. Nothing you type is stored or sent, and it steps aside in password fields.</p>
+    <p>Yes. Pihatu never connects to the internet. It does not store or transmit what you type, and it is inactive in password fields.</p>
     <h3>Do I need to learn a Sinhala keyboard layout?</h3>
-    <p>No. You use the keys of an English keyboard, by sound. Whoever already knows the Wijesekara layout may prefer the one that comes with Windows; the two can be installed side by side.</p>
-    <h3>Is there a version for Mac, Linux or phones?</h3>
-    <p>Not at present. Pihatu is for Windows on ordinary (x64) computers. The source for Linux exists, but has not been released.</p>
+    <p>No. Pihatu uses the keys of a standard English keyboard. If you prefer the Wijesekara layout, you can use the one included in Windows alongside Pihatu.</p>
+    <h3>Is there a version for macOS, Linux or mobile devices?</h3>
+    <p>Pihatu is currently available for Windows on x64 computers only. Support for Linux is in development.</p>
   </div>
 </section>
 
 <section class="studio" data-feather="86 40 34">
-  <h2>A place to practise</h2>
-  <p class="lead">Pihatu Studio shows which keys made which letter, finds the one you are looking for, and holds the few settings there are. It opens when you open it, and never by itself.</p>
+  <h2>Practise with Pihatu Studio</h2>
+  <p class="lead">See which keys produce each letter, look up letters in the key map, and change settings. Studio runs only while you use it.</p>
   <div class="screens">
-    <img src="assets/images/studio.webp" width="1080" height="740" loading="lazy" alt="Pihatu Studio. The box says ඔයාට කොහොමද, and below it are the keys that made the last word.">
-    <img src="assets/images/studio-keys.webp" width="1080" height="740" loading="lazy" alt="The key map in Studio, with a tile for every letter and the keys for it.">
+    <img src="assets/images/studio.webp" width="1080" height="740" loading="lazy" alt="Practice page of Pihatu Studio, converting Singlish input to Sinhala">
+    <img src="assets/images/studio-keys.webp" width="1080" height="740" loading="lazy" alt="Key map in Pihatu Studio, listing every letter and its keys">
   </div>
 </section>
 
 <section class="land" id="download">
   <div class="ground"><div class="scene">
-    <img class="plate" src="assets/images/keyboard.webp" srcset="assets/images/keyboard-small.webp 1100w, assets/images/keyboard.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="A Sinhala keyboard: dark keys with a Latin and a Sinhala letter on each. The K key is crimson.">
+    <img class="plate" src="assets/images/keyboard.webp" srcset="assets/images/keyboard-small.webp 1100w, assets/images/keyboard.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="Dark computer keyboard with Latin and Sinhala letters">
     <canvas class="cast" width="480" height="300" aria-hidden="true"></canvas>
-    <img class="rest" src="assets/images/rest.webp" srcset="assets/images/rest-small.webp 1100w, assets/images/rest.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="A white feather has come to rest on the keys.">
+    <img class="rest" src="assets/images/rest.webp" srcset="assets/images/rest-small.webp 1100w, assets/images/rest.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="White feather resting on the keyboard">
   </div></div>
   <div class="drop" aria-hidden="true"><canvas></canvas></div>
-  <h2>On your keyboard in a minute</h2>
+  <h2>Get started in a minute</h2>
   <ol class="steps">
-    <li><h3>Open the file</h3><p>Choose Next, then Install. Windows asks for your permission, because a keyboard works in every app.</p></li>
-    <li><h3>Press <kbd>Win</kbd> + <kbd>Space</kbd></h3><p>Choose Pihatu. Apps that were open before may have to be opened again.</p></li>
-    <li><h3>Type</h3><p>The way it sounds, in any app. The same keys bring your other keyboard back.</p></li>
+    <li><h3>Run the installer</h3><p>Choose Next, then Install, and confirm the Windows permission prompt.</p></li>
+    <li><h3>Press <kbd>Win</kbd> + <kbd>Space</kbd></h3><p>Select Pihatu from the list. Restart apps that were already open.</p></li>
+    <li><h3>Start typing</h3><p>Type by sound in any app. Use the same shortcut to switch back to your other keyboard.</p></li>
   </ol>
-  <p class="get"><a class="button" href="download/Pihatu-0.1.3-x64.msi" data-msi download>Download Pihatu <span data-version>0.1.3</span></a> <span>Free, for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
-  <p class="mini">Only the keyboard? <a href="download/Pihatu-Mini-0.1.3-x64.msi" data-msi download>Pihatu Mini</a> does without Studio, and is just <span data-mini-size>1.1</span> MB.</p>
+  <p class="get"><a class="button" href="download/Pihatu-0.1.4-x64.msi" data-msi download>Download Pihatu <span data-version>0.1.4</span></a> <span>Free for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
+  <p class="mini">Also available: <a href="download/Pihatu-Mini-0.1.4-x64.msi" data-msi download>Pihatu Mini</a>, the keyboard without Pihatu Studio, <span data-mini-size>1.1</span> MB</p>
   <details>
-    <summary>Windows warns about an unknown publisher</summary>
-    <p>That is because the installer is not signed: the certificate for it costs money every year, and Pihatu earns none. You can check that you have the original instead. In PowerShell, <code>Get-FileHash</code> followed by the file's name has to show this:</p>
-    <p>Pihatu:<br><code data-hash>9BE27392E871A4D4E7CB4D3CB265926120B41FDAB6D4B5C240B7724D46ACE016</code></p>
-    <p>Pihatu Mini:<br><code data-mini-hash>989A590D7824B00BDD9544F0A1FFFD9595E0ABDFC4398C4D08D83F3EB98CE222</code></p>
+    <summary>Windows shows an “unknown publisher” warning</summary>
+    <p>The installers are not code-signed yet. To verify a download, run <code>Get-FileHash</code> on the file in PowerShell and compare the result with its SHA-256 checksum:</p>
+    <p>Pihatu:<br><code data-hash>62D75B435987D0FD77B09494D55D85C9F14AF621E80F1EBF69AA2B76E3B8669B</code></p>
+    <p>Pihatu Mini:<br><code data-mini-hash>D7B496AF906111215BFA9AC583C7F06503424200EE5D67E1E6E0738C85BFC014</code></p>
   </details>
 </section>
 </main>
 <!-- bottom -->
 <footer class="bottom">
   <nav aria-label="Legal and help"><ul>
-    <li><a href="help.html">Help and contact</a></li>
+    <li><a href="help.html">Support</a></li>
     <li><a href="terms.html">Terms of use</a></li>
     <li><a href="privacy.html">Privacy policy</a></li>
     <li><a href="licence.html">Licence</a></li>
     <li><a href="conduct.html">Code of conduct</a></li>
     <li><a href="security.html">Security</a></li>
   </ul></nav>
-  <p>© 2026 The Pihatu contributors. <span lang="si">පිහාටු</span> means feather. This website sets no cookies, counts nobody, and loads nothing from elsewhere.</p>
+  <p>© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
 </footer>
 <!-- /bottom -->
 <script src="assets/engine.js" defer></script>

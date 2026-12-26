@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- A feather, which is what "pihatu" means. Master for pihatu.ico at 32 pixels and up. -->
+  <!-- Source of pihatu.ico for sizes of 32 pixels and above. -->
   <defs>
     <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#B51F52"/>
@@ -10,7 +10,7 @@
       <stop offset="0.5" stop-color="#FFF1D6"/>
       <stop offset="1" stop-color="#FFFFFF"/>
     </linearGradient>
-    <!-- What is black here is cut out of the feather: the shaft, and the splits in the vane. -->
+    <!-- Mask: black areas are cut out of the feather. -->
     <mask id="cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
       <rect width="256" height="256" fill="#fff"/>
       <path fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" d="M60 200C88 152 134 106 192 60"/>

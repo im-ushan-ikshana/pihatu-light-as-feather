@@ -31,9 +31,9 @@ const PAGES: [Page; 6] = [
     Page {
         source: "SUPPORT.md",
         file: "help.html",
-        title: "Help and contact",
-        short: "Help and contact",
-        description: "First aid for Pihatu, and where to ask or report something.",
+        title: "Support",
+        short: "Support",
+        description: "Troubleshooting for Pihatu, and how to report a problem or contact the maintainers.",
         also: "",
     },
     Page {
@@ -41,7 +41,7 @@ const PAGES: [Page; 6] = [
         file: "terms.html",
         title: "Terms of use",
         short: "Terms of use",
-        description: "What you may do with Pihatu and this website, and what we cannot promise.",
+        description: "Terms of use for the Pihatu software, its website and the project's spaces.",
         also: "",
     },
     Page {
@@ -49,7 +49,7 @@ const PAGES: [Page; 6] = [
         file: "privacy.html",
         title: "Privacy policy",
         short: "Privacy policy",
-        description: "Pihatu collects nothing about you. What stays where, in plain words.",
+        description: "Pihatu does not collect personal data. How the software and the website handle data.",
         also: "",
     },
     Page {
@@ -57,30 +57,28 @@ const PAGES: [Page; 6] = [
         file: "licence.html",
         title: "Licence",
         short: "Licence",
-        description: "Pihatu is free software under the MIT licence. What that allows, and whose work it contains.",
-        also: "## What others have made\n\n\
-               The keyboard and Studio contain work by others under licences that allow it. The \
-               installer brings all of their notices along, in a file called \
-               THIRD-PARTY-NOTICES.txt.\n\n\
-               This website is set in [Yaldevi](https://github.com/mooniak/yaldevi-font), a typeface \
-               by the Yaldevi Project Authors, under the \
-               [SIL Open Font License](assets/fonts/OFL.txt). The pictures of the feather and the \
-               keyboard were made for Pihatu, and are under the same licence as the rest of it.\n",
+        description: "Pihatu is released under the MIT licence. Licence text and third-party software.",
+        also: "## Third-party software\n\n\
+               The licence notices of all third-party components are installed with Pihatu in the \
+               file THIRD-PARTY-NOTICES.txt.\n\n\
+               This website uses the typeface \
+               [Yaldevi](https://github.com/mooniak/yaldevi-font) by the Yaldevi Project Authors, \
+               licensed under the [SIL Open Font License](assets/fonts/OFL.txt).\n",
     },
     Page {
         source: "CODE_OF_CONDUCT.md",
         file: "conduct.html",
         title: "Code of conduct",
         short: "Code of conduct",
-        description: "How we treat one another where people work on Pihatu together.",
+        description: "Standards for participation in the Pihatu project, and how to report violations.",
         also: "",
     },
     Page {
         source: "SECURITY.md",
         file: "security.html",
-        title: "Security",
+        title: "Security policy",
         short: "Security",
-        description: "How to report a hole in Pihatu, and what is known.",
+        description: "How to report a security vulnerability in Pihatu, the scope, and known limitations.",
         also: "",
     },
 ];
@@ -169,7 +167,7 @@ fn top(current: &str) -> String {
     let mut entries = vec![
         ("guide.html", "Typing guide"),
         ("privacy.html", "Privacy"),
-        ("help.html", "Help"),
+        ("help.html", "Support"),
     ];
     let source = repository();
     entries.extend(source.as_deref().map(|source| (source, "Source")));
@@ -197,7 +195,7 @@ fn bottom() -> String {
             page.file, page.short
         );
     }
-    html + "  </ul></nav>\n  <p>© 2026 The Pihatu contributors. <span lang=\"si\">පිහාටු</span> means feather. This website sets no cookies, counts nobody, and loads nothing from elsewhere.</p>\n</footer>"
+    html + "  </ul></nav>\n  <p>© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>\n</footer>"
 }
 
 struct Head<'a> {
@@ -211,7 +209,7 @@ struct Head<'a> {
 const FRONT: (&str, &str) = (
     "Pihatu: free Sinhala keyboard for Windows (Singlish typing)",
     "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that \
-     works offline and keeps nothing you type.",
+     works offline and never stores what you type.",
 );
 const GUIDE: (&str, &str) = (
     "Singlish typing chart: every Sinhala letter and its keys",
@@ -348,7 +346,7 @@ fn facts(front: &str) -> String {
     "softwareVersion": "{version}", "datePublished": "{date}", "fileSize": "{size} MB", "downloadUrl": {download},
     "isAccessibleForFree": true, "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
     "license": "https://opensource.org/license/mit", "inLanguage": ["en", "si"],
-    "featureList": ["Singlish typing, by sound", "Works offline", "Keeps nothing that is typed", "Sinhala Unicode", "Practice window and key map"],
+    "featureList": ["Singlish typing, by sound", "Works offline", "No typing history", "Sinhala Unicode", "Practice window and key map"],
     "image": {card}, "screenshot": {screenshot},
     "author": {{"@type": "Organization", "name": "The Pihatu contributors"}}
   }},
@@ -377,12 +375,9 @@ fn released() -> String {
     latest.rsplit(' ').next().unwrap().to_owned()
 }
 
-/// Everyone is welcome, and so are the machines that answer questions with what they read here.
+/// All crawlers are allowed.
 fn robots() -> String {
-    let mut text = String::from(
-        "# Welcome, all of you: search engines, and those who answer questions with what they read here.\n\
-         User-agent: *\nAllow: /\n",
-    );
+    let mut text = String::from("User-agent: *\nAllow: /\n");
     if setting("homepage").is_some() {
         let _ = write!(text, "\nSitemap: {}\n", whole("sitemap.xml"));
     }
@@ -484,7 +479,11 @@ fn guide() -> String {
         ("<title>Pihatu typing guide</title>", format!("{head}\n{ICONS}")),
         (
             "and the keys that make it.</p>",
-            "and the keys that make it. <a style=\"color: inherit\" href=\"index.html\">Get the keyboard</a></p>".to_owned(),
+            "and the keys that make it. <a style=\"color: inherit\" href=\"index.html\">Download Pihatu</a></p>".to_owned(),
+        ),
+        (
+            "It is stored on your computer and does not load content from the internet.",
+            "It does not load content from third parties.".to_owned(),
         ),
         ("default-src 'none'; style-src", "default-src 'none'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src".to_owned()),
     ] {

@@ -1,7 +1,7 @@
 {
   "name": "Pihatu, the Sinhala keyboard",
   "short_name": "Pihatu",
-  "description": "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and keeps nothing you type.",
+  "description": "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and never stores what you type.",
   "lang": "en",
   "start_url": "index.html",
   "display": "browser",

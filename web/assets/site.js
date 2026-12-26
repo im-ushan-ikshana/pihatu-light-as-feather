@@ -1,10 +1,10 @@
-// Two things happen here: the box in which one can try Pihatu, and the feather that falls as one
-// reads on. The page is complete without either. Nothing is stored, and nothing is sent.
+// Typing demo and scroll animation of the Pihatu website. Both are optional enhancements.
+// No data is stored or transmitted.
 "use strict";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---- The keyboard itself: Pihatu's engine, from the same source as the one for Windows ---- */
+/* ---- Typing demo: the Pihatu engine compiled to WebAssembly ---- */
 (() => {
   const input = document.getElementById("latin");
   const output = document.getElementById("sinhala");
@@ -14,7 +14,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
   WebAssembly.instantiate(code, {}).then(({ instance }) => {
     const pihatu = instance.exports;
     const engine = pihatu.pihatu_new();
-    // See include/pihatu.h: two texts of this size, one after the other.
+    // Layout of PihatuOutput, see pihatu-ffi/include/pihatu.h.
     const SIZE = 289;
     const answer = pihatu.memory.grow(1) * 65536;
     const read = at => {
@@ -22,7 +22,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
       return new TextDecoder().decode(bytes.subarray(0, bytes.indexOf(0)));
     };
 
-    /** What is finished, and the word that is not yet. */
+    /** Returns the committed text and the word in progress. */
     const type = keys => {
       let done = "";
       pihatu.pihatu_reset(engine);
@@ -49,7 +49,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     input.addEventListener("input", () => { demo = false; show(); });
     show();
 
-    // Until someone takes over, it types by itself.
+    // Automatic demo until the user focuses the input.
     const lines = ["shrii laxkaa", "mata sixhala puluvan", "oyaata kohomadha"];
     const pause = ms => new Promise(done => setTimeout(done, ms));
     (async () => {
@@ -61,17 +61,16 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
           show();
           await pause(n ? 85 + Math.random() * 90 : 350);
         }
-        // Not while nobody is looking.
+        // Pause while the demo is not visible.
         do await pause(2600); while (demo && (document.hidden || output.getBoundingClientRect().bottom < 0));
       }
     })();
-  }).catch(() => { /* The example that is there already stays. */ });
+  }).catch(() => { /* Keep the static example. */ });
 })();
 
-/* ---- The feather ----
-   It falls past the page, turning, and drifts behind the window of Studio. What comes out below
-   that is the same feather in other pictures, taken as it comes down on the keyboard, together
-   with the shadow it casts there. The change happens where nobody can see it. */
+/* ---- Feather animation ----
+   Two image sequences: "fall" follows the scroll position until the feather is hidden behind the
+   Studio screenshot. "land" continues from there and ends on the keyboard. */
 (() => {
   const fall = document.querySelector(".fall");
   if (!fall || calm.matches || navigator.connection?.saveData) return;
@@ -95,8 +94,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
   }));
   const numbered = folder => Array.from({ length: FRAMES }, (_, i) => folder + String(i).padStart(2, "0"));
 
-  /* Where things are. All of it in pixels from the top of the page, but for the stops of the
-     fall, which are places in the window. */
+  /* Positions in page coordinates. Stops of the fall are viewport coordinates. */
   let width = 1, height = 1, stops = [], way = null;
   const measure = () => {
     width = root.clientWidth;
@@ -113,12 +111,12 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     });
 
     const origin = page(land), floor = page(ground);
-    // The scene without the camera's movement, which `getBoundingClientRect` would include.
+    // Layout size without the zoom transform, which `getBoundingClientRect` would include.
     const picture = { x: floor.x + scene.offsetLeft, y: floor.y + scene.offsetTop, w: scene.offsetWidth, h: scene.offsetHeight };
     const to = floor.y + floor.h - height * 1.04;
     way = { origin, picture, to };
     if (narrow.matches) {
-      // There is no room beside the text, so it comes in from the side, below it.
+      // Narrow layout: enter from the right, below the text.
       way.from = floor.y - height * 0.5;
       way.start = { x: width * 1.3, y: floor.y + floor.h * 0.1, k: 0.6 };
       way.by = { x: width, y: floor.y + floor.h * 0.3 };
@@ -132,7 +130,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     way.to = Math.max(to, way.from + 240);
   };
 
-  /* ---- Falling ---- */
+  /* ---- Fall ---- */
   let falling = null, shown = -1;
   const fallTo = (now, time, speed) => {
     const small = narrow.matches;
@@ -144,7 +142,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     while (i < stops.length - 2 && now > stops[i + 1].scroll) i++;
     const a = stops[i], b = stops[small ? i : i + 1];
     const k = small ? 0 : smooth((now - a.scroll) / Math.max(1, b.scroll - a.scroll));
-    // The last stop is behind the window, and goes along with it.
+    // The last stop is fixed to the screenshot, which scrolls with the page.
     const end = b.page ? { x: b.page.x, y: b.page.y - scrollY } : b;
     const size = mix(a.size, b.size, k), still = b.page ? 1 - k : 1;
 
@@ -156,7 +154,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
       const side = feather.canvas.width;
       feather.clearRect(0, 0, side, side);
       feather.drawImage(falling[frame], 0, 0, side, side);
-      // Its shadow is the same picture, small, in one dark colour.
+      // Shadow: the same frame, downscaled and tinted.
       shade.globalCompositeOperation = "source-over";
       shade.clearRect(0, 0, 100, 100);
       shade.drawImage(falling[frame], 0, 0, 100, 100);
@@ -172,16 +170,15 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     shade.canvas.style.transform = `translate(${3 + breath}px, ${9 + breath * 1.5}px)`;
   };
 
-  /* ---- Coming down on the keyboard ---- */
+  /* ---- Landing ---- */
   let landing = null, drawn = -1, darkness = -1;
   const landTo = (now, time) => {
     const u = clamp((now - way.from) / (way.to - way.from));
-    // The camera draws nearer while it comes down, and is still when it lies there.
+    // Slow zoom that ends before the feather touches down.
     const zoom = 1 + 0.10 * (1 - smooth(u / 0.95));
     scene.style.transform = `scale(${zoom})`;
     land.classList.toggle("landing", u < 1);
-    // In the very last bit of the way it hardly moves any more. The finest picture appears below
-    // the one in the air, together with its shadow, and then the one in the air fades.
+    // Cross-fade the last frame into the high-resolution image at the same position.
     const lies = smooth((u - 0.965) / 0.02), gone = smooth((u - 0.985) / 0.015);
     rest.style.opacity = lies;
     if (u >= 1 || u <= 0) {
@@ -194,13 +191,13 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     const at = u * (FRAMES - 1), i = Math.min(FRAMES - 2, Math.floor(at)), part = at - i;
     const [a, b] = [PIHATU_LANDING[i], PIHATU_LANDING[i + 1]];
     const { picture, start, by, origin } = way;
-    // Where it is in the scene ...
+    // Rendered position in the scene.
     const inScene = (px, py) => ({
       x: picture.x + picture.w / 2 + (px - 0.5) * picture.w * zoom,
       y: picture.y + picture.h * 0.8 + (py * picture.w - picture.h * 0.8) * zoom,
     });
     const real = inScene(mix(a[0], b[0], part), mix(a[1], b[1], part));
-    // ... and on its way there, around the text. From nine tenths on, the two are the same.
+    // Layout path around the text, blended into the rendered position.
     const goal = inScene(PIHATU_LANDING[FRAMES - 1][0], PIHATU_LANDING[FRAMES - 1][1]);
     const curve = axis => mix(mix(start[axis], by[axis], u), mix(by[axis], goal[axis], u), u);
     const there = smooth((u - 0.45) / 0.45), left = 1 - u;
@@ -230,13 +227,13 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     }
   };
 
-  /* ---- Both ---- */
+  /* ---- Animation loop ---- */
   let now = scrollY, speed = 0, last = 0;
   const step = time => {
     requestAnimationFrame(step);
     const dt = Math.min(0.05, (time - last) / 1000 || 0.016), before = now;
     last = time;
-    // It has next to no weight: it follows, late and softly.
+    // Damped scrolling.
     now += (scrollY - now) * (1 - Math.exp(-dt * 5.5));
     if (Math.abs(scrollY - now) < 0.3) now = scrollY;
     speed += ((now - before) / dt - speed) * (1 - Math.exp(-dt * 4));
@@ -244,7 +241,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
     if (landing) landTo(now, time);
   };
 
-  // Should a picture fail to arrive, the ones that are there already stay as they are.
+  // If an image fails to load, the static images remain visible.
   const size = narrow.matches ? "small-" : "";
   const loadFall = async () => {
     const images = await fetchAll(numbered(`fall/${size}`));
@@ -256,7 +253,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
   };
   const loadLanding = async () => {
     const [images, shades] = await Promise.all([fetchAll(numbered(`land/${size}`)), fetchAll(numbered("land/shade-"))]);
-    // Not before one's eyes: if it already lies there in full view, it had better stay.
+    // Do not start if the resting feather is already visible.
     if (!falling || ground.getBoundingClientRect().top < innerHeight * 0.8) return;
     drop.canvas.width = Math.max(...images.map(image => image.naturalWidth));
     drop.canvas.height = Math.max(...images.map(image => image.naturalHeight));
@@ -265,7 +262,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const start = () => {
     const falls = loadFall().catch(() => {});
     if (typeof PIHATU_LANDING !== "object") return;
-    // Only for those who get that far.
+    // Load the landing sequence on demand.
     const near = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       near.disconnect();
@@ -275,7 +272,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
   };
   const again = () => { if (falling) measure(); };
   addEventListener("resize", again);
-  // Pictures and fonts that arrive late move things about.
+  // Late images and fonts change the layout.
   new ResizeObserver(again).observe(document.body);
   if (document.readyState === "complete") start(); else addEventListener("load", start);
 })();
