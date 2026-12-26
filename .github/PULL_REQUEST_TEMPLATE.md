@@ -1,8 +1,12 @@
-<!-- What is it for? The code says what it does. -->
+## Summary
 
-- [ ] There is a test that fails without this change, or none is possible, and I say why
-- [ ] `cargo test`, `cargo clippy` and `cargo fmt --check` are happy, in `pihatu-studio`, too, if it is concerned
-- [ ] Nothing here goes online, and nothing that is typed is written down
-- [ ] New dependencies, if any, are explained
-- [ ] What users will notice is in `CHANGELOG.md`
-- [ ] This is my own work, or I may pass it on under the MIT licence
+<!-- What does this change, and why? -->
+
+## Checklist
+
+- [ ] Tests cover the change, or the summary explains why they cannot
+- [ ] `cargo fmt --check`, `cargo clippy` and `cargo test` pass, also in `pihatu-studio` if it is affected
+- [ ] No network access is added and no user input is logged
+- [ ] New dependencies are justified in the summary
+- [ ] User-visible changes are listed in `CHANGELOG.md`
+- [ ] I have the right to submit this work under the MIT licence

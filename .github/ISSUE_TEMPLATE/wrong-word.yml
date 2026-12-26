@@ -1,22 +1,22 @@
-name: A word comes out wrong
-description: You typed something, and got other letters than you wanted.
-labels: [scheme]
+name: Incorrect transliteration
+description: A word or letter is converted incorrectly.
+labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Issues are public. One word is enough; please leave out anything private.
+      value: Issues are public. Please do not include personal information.
   - type: input
     id: typed
-    attributes: { label: What you typed, placeholder: kohomadha }
+    attributes: { label: Keys typed, placeholder: kohomadha }
     validations: { required: true }
   - type: input
-    id: got
-    attributes: { label: What you got }
+    id: actual
+    attributes: { label: Actual result }
     validations: { required: true }
   - type: input
-    id: wanted
-    attributes: { label: What you wanted, placeholder: කොහොමද }
+    id: expected
+    attributes: { label: Expected result, placeholder: කොහොමද }
     validations: { required: true }
   - type: input
     id: version
-    attributes: { label: Version of Pihatu, description: "Windows settings, Apps, Installed apps" }
+    attributes: { label: Pihatu version, description: "See Windows Settings > Apps > Installed apps" }

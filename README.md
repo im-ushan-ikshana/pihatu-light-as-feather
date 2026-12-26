@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/pihatu.svg" width="112" alt="Pihatu's icon, a feather">
+<img src="assets/pihatu.svg" width="112" alt="Pihatu logo">
 
 # Pihatu · පිහාටු
 
@@ -8,7 +8,7 @@
 `oyaata kohomadha` → **ඔයාට කොහොමද**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](LICENSE)
-[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)](#installing)
+[![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)](#installation)
 [![Network: none](https://img.shields.io/badge/network-none-2ea043)](#privacy-and-security)
 [![Telemetry: none](https://img.shields.io/badge/telemetry-none-2ea043)](#privacy-and-security)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-99184a)](CONTRIBUTING.md)
@@ -20,110 +20,105 @@
 [![HTML](https://img.shields.io/badge/HTML-no%20scripts-e34f26?logo=html5&logoColor=white)](assets/guide.html)
 [![Unicode](https://img.shields.io/badge/Unicode-U%2B0D80%E2%80%930DFF-5b21b6?logo=unicode&logoColor=white)](https://www.unicode.org/charts/PDF/U0D80.pdf)
 
-[**Website and download**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/) ·
-[**Typing guide**](assets/guide.html) ·
-[**Report a problem**](../../issues/new) ·
-[**Contribute**](CONTRIBUTING.md) ·
-[**Changelog**](CHANGELOG.md) ·
-[**Terms**](TERMS.md) ·
-[**Privacy**](PRIVACY.md)
+[**Download**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#download) ·
+[**Website**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/) ·
+[**Typing guide**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html) ·
+[**Report an issue**](../../issues/new/choose) ·
+[**Contributing**](CONTRIBUTING.md) ·
+[**Changelog**](CHANGELOG.md)
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/studio-practice.png">
-  <img src="assets/screenshots/studio-practice-light.png" width="860" alt="Pihatu Studio, with Sinhala appearing as Latin letters are typed">
+  <img src="assets/screenshots/studio-practice-light.png" width="860" alt="Pihatu Studio converting Singlish input to Sinhala">
 </picture>
 
 </div>
 
-*Pihatu* means feather. The part that sits in your applications weighs 360 KB, adds about 50 KB of memory to
-each, and never goes online.
+Pihatu (පිහාටු, "feather") is a phonetic Sinhala keyboard for Windows. You type Singlish, which is Sinhala written in
+Latin letters, and Pihatu produces Unicode Sinhala in any application. It works entirely offline and never stores what
+you type.
 
-- **By ear.** `t` is ට and `th` is ත, `d` is ඩ and `dh` is ද. This is the scheme known as Singlish.
-- **Real Sinhala.** Rakaransaya, yansaya, repaya, touching and prenasalised letters come out as proper Unicode.
-- **Private.** Nothing you type is stored or sent, and password fields are left alone.
-- **Two sizes.** The keyboard with a window to practise in, 5.3 MB, or [Pihatu Mini](#which-one), only the keyboard,
-  1.1 MB.
+- **Phonetic input.** `t` is ට, `th` is ත, `d` is ඩ and `dh` is ද. There is no new layout to learn.
+- **Correct Unicode.** Rakaransaya, yansaya, repaya, conjuncts and prenasalised letters are composed automatically.
+- **Private.** No network access, no telemetry and no typing history. Password fields are excluded.
+- **Lightweight.** The keyboard is a 360 KB library that uses about 50 KB of memory per application and has no
+  background process.
 
 ## Table of contents
 
-- [Installing](#installing)
-  - [Which one?](#which-one)
-  - [Updating and removing](#updating-and-removing)
-  - [If something is off](#if-something-is-off)
+- [Installation](#installation)
+  - [Editions](#editions)
+  - [Updating and uninstalling](#updating-and-uninstalling)
+  - [Troubleshooting](#troubleshooting)
 - [Typing](#typing)
-  - [All letters](#all-letters)
-  - [Joining letters](#joining-letters)
-- [What is in the box](#what-is-in-the-box)
+  - [Letters](#letters)
+  - [Conjuncts](#conjuncts)
+- [Components](#components)
 - [Architecture](#architecture)
-  - [The parts](#the-parts)
-  - [From key to letter](#from-key-to-letter)
-  - [What runs, and when](#what-runs-and-when)
-  - [Studio and its sandbox](#studio-and-its-sandbox)
-- [Why it is light](#why-it-is-light)
-  - [What the bundle is made of](#what-the-bundle-is-made-of)
+  - [Crates](#crates)
+  - [Input processing](#input-processing)
+  - [Process lifecycle](#process-lifecycle)
+  - [Studio sandbox](#studio-sandbox)
+- [Performance and size](#performance-and-size)
 - [Privacy and security](#privacy-and-security)
-- [When something goes wrong](#when-something-goes-wrong)
-- [Building](#building)
+- [Error handling](#error-handling)
+- [Building from source](#building-from-source)
   - [Linux](#linux)
-- [Website](#website)
-- [Tests](#tests)
+- [Testing](#testing)
 - [Project status](#project-status)
 - [Contributing](#contributing)
-- [Terms, privacy and licence](#terms-privacy-and-licence)
+- [Legal](#legal)
 - [Acknowledgements](#acknowledgements)
 
-## Installing
+## Installation
 
-You need Windows 10 or 11 on an ordinary (x64) computer.
+**Requirements:** Windows 10 or 11, 64-bit (x64).
 
-1. Download Pihatu from the [website](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#download), which
-   always has the latest version, and open it. Choose
-   **Next**, then **Install**. Windows asks for your permission, because a keyboard works in every application.
-2. Leave the box on the last page ticked and choose **Finish**. That puts Pihatu under
-   <kbd>Win</kbd> + <kbd>Space</kbd>, Studio on your desktop, and the feather next to the clock.
-3. Press <kbd>Win</kbd> + <kbd>Space</kbd>, choose Pihatu, and type.
+1. Download the installer from the [website](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#download).
+2. Run it, choose **Next**, then **Install**, and confirm the Windows permission prompt.
+3. Press <kbd>Win</kbd> + <kbd>Space</kbd>, select Pihatu, and start typing.
 
 > [!NOTE]
-> The installer is not signed with a certificate, so Windows may warn of an unknown publisher. Applications
-> that were open before may have to be restarted to notice the new keyboard.
+> The installer is not code-signed yet, so Windows may show an "unknown publisher" warning. The website lists the
+> SHA-256 checksum of each file. Applications that were already open may need to be restarted.
 
-### Which one?
+### Editions
 
 | | **Pihatu** | **Pihatu Mini** |
-| --- | --- | --- |
-| File | `Pihatu-0.1.3-x64.msi` | `Pihatu-Mini-0.1.3-x64.msi` |
-| Download, and on the disk | 5.3 MB, 15.8 MB | **1.1 MB**, 1.2 MB |
-| The keyboard, for 64-bit and 32-bit applications | ✓ | ✓ |
-| The feather next to the clock, with settings and the typing guide | ✓ | ✓ |
-| Studio, to practise, look up letters and read the terms | ✓ | |
+| --- | :---: | :---: |
+| Keyboard (64-bit and 32-bit applications) | ✓ | ✓ |
+| Tray icon with quick settings and typing guide | ✓ | ✓ |
+| Pihatu Studio: practice, key map, settings | ✓ | – |
+| Download size | 5.3 MB | 1.1 MB |
+| Installed size | 15.8 MB | 1.2 MB |
 
-They type exactly the same. Installing one replaces the other and keeps your settings.
+Typing is identical in both editions. Installing one replaces the other and keeps your settings.
 
-### Updating and removing
+### Updating and uninstalling
 
-| | |
+| Task | How |
 | --- | --- |
-| **Update** | Open the newer `.msi`. It replaces the old version and keeps your settings |
-| **Remove** | *Settings → Apps → Installed apps → Pihatu*. That also removes your settings, the shortcut and everything else Pihatu has stored in your account. Windows may ask for a restart, since the keyboard is loaded in the applications you have typed in |
-| **Install unattended** | `msiexec /i Pihatu-0.1.3-x64.msi /qn` as administrator |
-| **Others on the same computer** | They find the keyboard installed, and switch it on for themselves in Studio's settings. *Pihatu* in the Start menu brings up the feather, and its menu opens Studio. In Pihatu Mini, the menu itself has *Switch on or repair the keyboard* |
+| Update | Run the newer installer. Your settings are kept |
+| Uninstall | **Settings → Apps → Installed apps → Pihatu**. This also removes your settings and the desktop shortcut |
+| Silent installation | `msiexec /i Pihatu-<version>-x64.msi /qn` from an elevated prompt |
+| Additional Windows users | The keyboard is installed for all users. Each user enables it in Studio under **Settings**, or in Pihatu Mini through the tray icon |
 
-### If something is off
+### Troubleshooting
 
-> [!TIP]
-> Pihatu shows up twice under <kbd>Win</kbd> + <kbd>Space</kbd>, or the full stop types a letter? Open Studio,
-> go to **Settings**, and choose **Repair**. In Pihatu Mini, click the feather and choose **Switch on or repair the
-> keyboard**.
+| Problem | Solution |
+| --- | --- |
+| Pihatu is not listed under <kbd>Win</kbd> + <kbd>Space</kbd> | In Studio, open **Settings** and choose **Switch on**. In Pihatu Mini, open the tray menu and choose **Switch on or repair the keyboard** |
+| Sinhala is listed twice, or punctuation keys type letters | In Studio, open **Settings** and choose **Repair**. In Pihatu Mini, use the same tray menu entry as above |
+| Pihatu does not work in an application that was already open | Restart the application |
 
-If Pihatu does not show up at all, open *Settings → Time & language → Language & region*, add Sinhala, and
-choose Pihatu among its keyboards. If a letter is not what you would expect,
-[tell us](../../issues/new) what you typed, what you got, and what you wanted.
+For anything else, see [SUPPORT.md](SUPPORT.md).
 
 ## Typing
 
-Letters are typed the way they sound. A plain `t` or `d` is the hard ට ඩ, and an `h` makes it the soft ත ද.
+Letters are typed by sound. A plain `t` or `d` is the retroflex ට or ඩ, and adding `h` gives the dental ත or ද. Capital
+letters select a related letter, such as `n` for න and `N` for ණ. Caps Lock is ignored.
 
 | You type | You get | | You type | You get |
 | --- | --- | --- | --- | --- |
@@ -131,16 +126,16 @@ Letters are typed the way they sound. A plain `t` or `d` is the hard ට ඩ, an
 | `katha` | කත | | `shrii laxkaa` | ශ්‍රී ලංකා |
 | `ammaa` | අම්මා | | `gnaanaya` | ඥානය |
 
-Capitals matter: Shift picks the other letter, as in `n` න and `N` ණ, or `l` ල and `L` ළ. Caps Lock is ignored.
-The [typing guide](assets/guide.html) has everything on one page, and opens from the feather and from Studio.
+The [typing guide](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html) lists every letter. It is also
+available offline from the tray icon and from Studio.
 
-### All letters
+### Letters
 
-| | |
+| Group | Keys |
 | --- | --- |
 | Vowels | `a` අ · `aa` ආ · `A` `ae` ඇ · `AA` `Aa` `aee` ඈ · `i` ඉ · `ii` `ee` `I` ඊ · `u` උ · `uu` `oo` `U` ඌ · `e` එ · `E` `ea` ඒ · `ai` ඓ · `o` ඔ · `O` `oe` ඕ · `au` ඖ · `R` `Ru` ඍ · `RR` `Ruu` ඎ |
-| Hard | `t` ට · `T` ඨ · `d` ඩ · `D` ඪ · `N` ණ |
-| Soft, with an h | `th` ත · `Th` `TH` ථ · `dh` ද · `Dh` `DH` ධ · `n` න |
+| Retroflex | `t` ට · `T` ඨ · `d` ඩ · `D` ඪ · `N` ණ |
+| Dental | `th` ත · `Th` `TH` ථ · `dh` ද · `Dh` `DH` ධ · `n` න |
 | Velar | `k` ක · `kh` ඛ · `g` ග · `gh` ඝ · `X` ඞ |
 | Palatal | `c` `ch` `C` ච · `Ch` `chh` ඡ · `j` ජ · `jh` ඣ · `kn` ඤ · `gn` ඥ |
 | Labial | `p` ප · `ph` ඵ · `b` බ · `bh` භ · `m` ම · `f` ෆ |
@@ -149,82 +144,80 @@ The [typing guide](assets/guide.html) has everything on one page, and opens from
 | Signs | `x` ං · `H` ඃ · `Q` ෴ |
 
 <details>
-<summary>The key map in Studio</summary>
+<summary>Key map in Pihatu Studio</summary>
 <br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/studio-key-map.png">
-  <img src="assets/screenshots/studio-key-map-light.png" width="860" alt="The key map in Studio, with every letter and its keys">
+  <img src="assets/screenshots/studio-key-map-light.png" width="860" alt="Key map in Pihatu Studio, listing every letter and its keys">
 </picture>
 </details>
 
-### Joining letters
+### Conjuncts
 
-| | | |
+| Form | Rule | Example |
 | --- | --- | --- |
-| Rakaransaya | `r` after a consonant goes underneath | `kra` ක්‍ර |
-| Yansaya | `y` after a consonant attaches to it | `kya` ක්‍ය |
-| Repaya | `r` before a consonant goes on top. The modern spelling කර්ම is a setting | `karma` කර්‍ම |
-| Touching letters | Some pairs are written as one | `ksha` ක්‍ෂ · `thva` ත්‍ව · `dhva` ද්‍ව |
-| Prenasalised letters | Merge by themselves, unless another consonant follows | `kandha` කඳ · `chandhra` චන්ද්‍ර · `ingreesi` ඉංග්‍රීසි |
-| Keeping letters apart | `q` in between stops them from merging | `kanqdha` කන්ද · `agqni` අග්නි |
+| Rakaransaya | `r` after a consonant | `kra` ක්‍ර |
+| Yansaya | `y` after a consonant | `kya` ක්‍ය |
+| Repaya | `r` before a consonant. The modern spelling කර්ම is available as a setting | `karma` කර්‍ම |
+| Conjunct letters | Composed automatically | `ksha` ක්‍ෂ · `thva` ත්‍ව · `dhva` ද්‍ව |
+| Prenasalised letters | Composed automatically, unless another consonant follows | `kandha` කඳ · `chandhra` චන්ද්‍ර · `ingreesi` ඉංග්‍රීසි |
+| Separate letters | Insert `q` to prevent two letters from combining | `kanqdha` කන්ද · `agqni` අග්නි |
 
-## What is in the box
+## Components
 
-| | What it does | Do you need it? |
+| Component | File | Purpose |
 | --- | --- | --- |
-| **The keyboard**<br>`pihatu.dll` | Turns what you type into Sinhala, inside the application you type in | Yes. This is Pihatu |
-| **The feather**<br>`pihatu-tray.exe` | An icon next to the clock, with a small menu | No. Handy, and off at sign-in until you ask for it |
-| **Studio**<br>`pihatu-studio.exe` | A window to practise in, look up letters and change settings | No. Opens only when you open it |
-| **The typing guide**<br>`assets/guide.html` | Every letter and its keys on one page, for screens of any size and for paper | Built into the feather and Studio. Works on its own, too |
-
-The keyboard comes in a 64-bit and a 32-bit edition, so that it works in old applications as well.
+| Keyboard | `pihatu.dll` | Text service that converts input inside the active application. Installed in 64-bit and 32-bit versions |
+| Tray app | `pihatu-tray.exe` | Optional notification area icon with quick settings. Does not start with Windows unless enabled |
+| Pihatu Studio | `pihatu-studio.exe` | Practice area, key map and settings. Runs only while it is open |
+| Typing guide | `guide.html` | Printable reference of all letters. Embedded in the tray app and in Studio |
 
 ## Architecture
 
-Everything that knows Sinhala is in one crate, `pihatu-core`. Everything around it only carries keys in and text
-out, so the keyboard, Studio and the typing guide cannot disagree.
+All knowledge of the Sinhala script is in a single crate, `pihatu-core`. The keyboard, Studio, the typing guide and the
+website use the same engine and therefore always produce the same result.
 
 ```mermaid
 flowchart LR
-    user(["You"])
+    user(["User"])
     subgraph app["Any application"]
-        dll["<b>pihatu.dll</b><br/>the keyboard"]
+        dll["<b>pihatu.dll</b><br/>keyboard"]
     end
     windows["<b>Windows</b><br/>Text Services Framework"]
-    tray["<b>pihatu-tray.exe</b><br/>the feather"]
-    studio["<b>pihatu-studio.exe</b><br/>Studio, sandboxed"]
-    registry[("Your settings<br/>in the registry")]
-    guide["<b>Typing guide</b><br/>in your browser"]
+    tray["<b>pihatu-tray.exe</b><br/>tray app"]
+    studio["<b>pihatu-studio.exe</b><br/>Studio (sandboxed)"]
+    registry[("Settings<br/>(registry)")]
+    guide["<b>Typing guide</b><br/>(browser)"]
 
     user -->|keys| windows
-    windows <-->|"keys in, Sinhala out"| dll
+    windows <-->|"keys / Sinhala text"| dll
     user -->|menu| tray
     tray -->|opens| studio
     tray -->|opens| guide
     studio -->|opens| guide
     tray --> registry
     studio --> registry
-    registry -.->|"read when a text field<br/>gets the focus"| dll
+    registry -.->|"read on focus"| dll
 ```
 
-### The parts
+### Crates
 
 ```mermaid
 flowchart TB
     subgraph portable["Any platform"]
-        core["<b>pihatu-core</b><br/>the engine<br/><i>no_std, no unsafe, no allocations</i>"]
+        core["<b>pihatu-core</b><br/>engine<br/><i>no_std, no unsafe, no allocation</i>"]
         ffi["<b>pihatu-ffi</b><br/>C interface"]
     end
     subgraph win["Windows"]
-        settings["<b>pihatu-settings</b><br/>keyboard list, startup, shortcut, guide"]
-        pwin["<b>pihatu-win</b><br/>keyboard and feather"]
-        subgraph own["Own workspace, own lockfile"]
+        settings["<b>pihatu-settings</b><br/>settings and Windows integration"]
+        pwin["<b>pihatu-win</b><br/>text service and tray app"]
+        subgraph own["Separate workspace"]
             pstudio["<b>pihatu-studio</b>"]
-            gpui["GPUI<br/><i>some 250 crates</i>"]
+            gpui["GPUI<br/><i>about 250 crates</i>"]
         end
-        msi["<b>installer</b><br/>one MSI"]
+        msi["<b>installer</b><br/>Pihatu and Pihatu Mini"]
     end
-    adapters["<b>pihatu-linux</b><br/>IBus engine, Fcitx5 addon<br/><i>not released yet</i>"]
+    adapters["<b>pihatu-linux</b><br/>IBus engine, Fcitx5 addon<br/><i>experimental</i>"]
     core --> ffi --> adapters
     core --> settings
     core --> pwin
@@ -236,327 +229,253 @@ flowchart TB
     pstudio --> msi
 ```
 
-| Crate | Contents | Third-party crates |
+| Crate | Description | Third-party crates |
 | --- | --- | ---: |
-| [`pihatu-core`](pihatu-core) | Keyboard scheme, composition, pre-edit state | 1 |
-| [`pihatu-ffi`](pihatu-ffi) | Panic-safe `extern "C"` functions and a generated header | 1 |
-| [`pihatu-win`](pihatu-win) | The keyboard and the feather, with `pihatu-settings` | 19 |
-| [`pihatu-settings`](pihatu-settings) | What concerns the user's account, shared by all three Windows programs | |
-| [`pihatu-studio`](pihatu-studio) | Studio. Outside the workspace, so that nothing it needs can find its way into the keyboard | 259 |
-| [`pihatu-linux`](pihatu-linux) | IBus engine and Fcitx5 addon | |
+| [`pihatu-core`](pihatu-core) | Transliteration engine: `no_std`, no allocation, no `unsafe` | 1 |
+| [`pihatu-ffi`](pihatu-ffi) | C ABI for the engine, with a generated header | 1 |
+| [`pihatu-win`](pihatu-win) | Windows text service (TSF) and tray app | 19 |
+| [`pihatu-settings`](pihatu-settings) | User settings and Windows integration, shared by all Windows programs | |
+| [`pihatu-studio`](pihatu-studio) | Studio, built with GPUI. A separate workspace, so that its dependencies cannot reach the keyboard | 259 |
+| [`pihatu-linux`](pihatu-linux) | IBus engine and Fcitx5 addon (experimental) | |
 
 <details>
-<summary><b>Where to find what</b></summary>
+<summary><b>Repository layout</b></summary>
 
 ```text
-assets/
-  pihatu.svg, pihatu-small.svg   the icon; the simpler one is for sizes below 32 pixels
-  pihatu.ico                     both, at 16 to 256 pixels
-  guide.template.html            the typing guide, with gaps
-  guide.html                     the gaps filled in by a test, from what the engine does
-pihatu-core/src/
-  keymap.rs                      which keys mean what: one table, RULES
-  compose.rs                     how letters combine into well-formed Unicode
-  engine.rs                      the state machine frontends talk to
-  scheme.rs                      the keymap as something to show to people
-  secret.rs                      a buffer that erases what it lets go of
-pihatu-ffi/                      src/lib.rs, include/pihatu.h (generated), cbindgen.toml
-pihatu-linux/                    ibus/engine.c, fcitx5/engine.cpp and what they are installed with
-pihatu-win/src/
-  service.rs                     the text service: keys in, composition out
-  keyboard.rs                    reading a key press
-  protection.rs                  password fields and other places to stay out of
-  edit_session.rs                running code under a document lock
-  registration.rs                what regsvr32 triggers
-  bin/pihatu-tray/               the feather
-pihatu-settings/src/
-  account.rs                     setting up and cleaning up an account, for the installer
-  keyboard.rs                    the list under Win+Space
-  keys.rs                        what is printed on the user's keys
-  legal.rs                       reads the legal texts, for Studio and the website
-installer/
-  build.ps1                      builds everything and packs it into two MSIs, with and without Studio
-  Package.wxs                    what is installed where, and in which order
-  Dialogs.wxs, Texts.wxl         what one gets to see
-  notices.ps1                    collects the licences of all third-party code
-tools/
-  site.ps1                       puts the engine and the installer into the website
-  feather/                       draws the feather and the keyboard
-web/                             the website, ready to be served
-pihatu-studio/src/
-  helper.rs                      the part outside of the sandbox
-  sandbox.rs                     the sandbox, and a test that tries to break out
-  protocol.rs                    what passes between the two
-  practice.rs                    the practice box, minus the box
-  ui/                            layout, shell, pages, parts, motion, theme
+.github/workflows/     build and website deployment
+assets/                icon, typing guide, screenshots
+installer/             WiX sources and build script for both installers
+pihatu-core/           engine: key map, composition, state machine
+pihatu-ffi/            C interface and generated header
+pihatu-linux/          IBus engine, Fcitx5 addon
+pihatu-settings/       settings, keyboard registration per user, legal texts
+pihatu-studio/         Studio: sandbox, protocol, user interface
+pihatu-win/            text service and tray app
+tools/                 website build script, image renderer
+web/                   website
 ```
 
 </details>
 
-### From key to letter
+### Input processing
 
 ```mermaid
 sequenceDiagram
-    actor You
-    participant App as Your application
+    actor User
+    participant App as Application
     participant TSF as Windows (TSF)
     participant P as pihatu.dll
     participant E as Engine
-    You->>App: press K
+    User->>App: presses K
     App->>TSF: key K
-    TSF->>P: do you want this one?
-    P->>P: password field? shortcut?
-    P-->>TSF: yes
-    TSF->>P: here it is
-    P->>E: k
-    E->>E: compose all keys of the word again
+    TSF->>P: OnTestKeyDown
+    P->>P: password field or shortcut?
+    P-->>TSF: handled
+    TSF->>P: OnKeyDown
+    P->>E: process key "k"
+    E->>E: recompose the word
     E-->>P: ක්
-    P->>App: replace the underlined word
-    App-->>You: ක්
+    P->>App: update the composition
+    App-->>User: ක්
 ```
 
-The engine keeps the **keys** of the word being typed, at most 32, and works out the text from all of them after
-every key. Nothing is patched. That is what makes it simple and hard to break:
+The engine stores the **keys** of the current word (up to 32) and recomposes the complete word after every key press.
+There is no incremental patching, so Backspace and corrections need no special handling:
 
-| You type | Keys kept | You see | |
+| Key | Buffer | Output | Explanation |
 | --- | --- | --- | --- |
-| <kbd>k</kbd> | `k` | ක් | A bare consonant has an al-lakuna |
-| <kbd>r</kbd> | `kr` | ක්‍ර් | Together they are a conjunct, joined by an invisible ZWJ |
-| <kbd>i</kbd> <kbd>i</kbd> | `krii` | ක්‍රී | The vowel replaces the last al-lakuna |
-| <kbd>Backspace</kbd> | `kri` | ක්‍රි | Drop a key, compose again. No special cases |
-| <kbd>Space</kbd> | | ක්‍රි | The word is final, the buffer is erased, and the application gets the space |
+| <kbd>k</kbd> | `k` | ක් | A consonant without a vowel carries an al-lakuna |
+| <kbd>r</kbd> | `kr` | ක්‍ර් | Conjunct, joined with a zero-width joiner |
+| <kbd>i</kbd> <kbd>i</kbd> | `krii` | ක්‍රී | The vowel sign replaces the al-lakuna |
+| <kbd>Backspace</kbd> | `kri` | ක්‍රි | The last key is removed and the word is recomposed |
+| <kbd>Space</kbd> | – | ක්‍රි | The word is committed and the buffer is erased |
 
 ```mermaid
 stateDiagram-v2
     direction LR
     [*] --> Idle
-    Idle --> Composing: a letter
-    Composing --> Composing: a letter, or Backspace
-    Composing --> Idle: Backspace on the last key
-    Composing --> Finished: Space, Enter, punctuation,<br/>arrows, a click, another window
-    Finished --> Idle: text stays, buffer is erased
-    note right of Composing: The word is underlined in the document
+    Idle --> Composing: letter
+    Composing --> Composing: letter or Backspace
+    Composing --> Idle: Backspace on the last remaining key
+    Composing --> Committed: Space, Enter, punctuation,<br/>navigation, click, focus change
+    Committed --> Idle: buffer erased
+    note right of Composing: The word is shown underlined
 ```
 
-1. **Keys to tokens.** A trie finds the longest sequence that means something: `aa` before `a`.
-2. **Tokens to text.** Vowels become signs after a consonant, `r` and `y` attach, `ndh` becomes ඳ unless another
-   consonant follows. The result is in the order Unicode wants, even where it is drawn the other way round.
-3. **Text to document.** The word is a *composition*: the application shows it underlined, in place. There are no
-   simulated backspaces, so nothing can get out of step.
+1. **Tokenisation.** A trie, generated at compile time, finds the longest matching key sequence (`aa` before `a`).
+2. **Composition.** Tokens are combined into well-formed Unicode in logical order.
+3. **Commit.** The word is a TSF composition, shown underlined in the document until it is finished. No key strokes are
+   simulated.
 
-A word with more than 32 keys commits all but its last syllable, which might still change. A key that is held down
-can never fill up memory.
+Words longer than 32 keys are committed up to the last syllable, so the buffer cannot grow without bound.
 
 <details>
-<summary><b>What happens to digits and punctuation</b></summary>
+<summary><b>Digits and punctuation</b></summary>
 <br>
 
-They end the word, and are typed by the ordinary layout Windows keeps beneath every input method. That should be US
-English. Depending on what else is or was on the account, it can be Windows' own Sinhala layout instead, where the
-key for a full stop is a ග. So Pihatu compares what would come out with what is printed on the key, and types the
-latter itself if they differ.
+Digits and punctuation end the current word and are handled by the keyboard layout that Windows keeps beneath the input
+method. If that is the Windows Sinhala layout, some punctuation keys would produce letters. Pihatu detects this and
+inserts the character printed on the key.
 
 </details>
 
-### What runs, and when
+### Process lifecycle
 
-| When | What happens |
+| Event | Behaviour |
 | --- | --- |
-| You install | The files go to `C:\Program Files\Pihatu`, and the keyboard is registered. If anything fails, all of it is undone |
-| You sign in | Nothing. Only if you have asked for it, the feather appears |
-| You switch to Pihatu | Windows loads `pihatu.dll` into the application you are in |
-| You type | The DLL answers within that application. No other process is involved |
-| You go to another application | The word you were typing is finished and erased. The DLL is loaded there, too |
-| You click the feather | A menu: Studio, typing guide, repaya, startup |
-| You open Studio | Two processes start, see below. Opening it again brings the window to the front |
-| You close Studio | Both end, and the sandbox is deleted. Nothing stays in the background |
+| Installation | Files are copied to `C:\Program Files\Pihatu` and the text service is registered. Failed installations are rolled back |
+| Sign-in | Nothing starts, unless the tray icon is enabled |
+| Switching to Pihatu | Windows loads `pihatu.dll` into the active application |
+| Typing | Handled within the application's process. No other process is involved |
+| Switching applications | The current word is committed and the buffer is erased |
+| Opening Studio | A helper process and a sandboxed window process start |
+| Closing Studio | Both processes exit and the sandbox profile is deleted |
 
-A setting is a value in the registry, under `HKEY_CURRENT_USER\Software\Pihatu`, which the keyboard reads the next
-time a text field gets the focus.
+Settings are stored in `HKEY_CURRENT_USER\Software\Pihatu` and read when a text field receives focus.
 
-### Studio and its sandbox
+### Studio sandbox
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/studio-status.png">
-  <img src="assets/screenshots/studio-status-light.png" width="860" alt="Studio's status, let down from the title bar like a curtain: network blocked, running in a sandbox, keyboard installed">
-</picture>
-
-GPUI is a fine toolkit and a lot of other people's code. So Studio trusts it with drawing, and with nothing else:
+Studio separates its user interface, which includes a large number of third-party dependencies, from everything that
+needs access to the system:
 
 ```mermaid
 flowchart LR
-    you(["You"]) -->|open| helper
-    subgraph outside["Your account"]
-        helper["<b>Helper</b><br/>no window, 1 thread"]
-        reg[("Settings, startup,<br/>shortcut, guide")]
+    user(["User"]) -->|opens Studio| helper
+    subgraph outside["User account"]
+        helper["<b>Helper</b><br/>no window"]
+        reg[("Settings, startup,<br/>shortcut, typing guide")]
     end
     subgraph sandbox["AppContainer without capabilities"]
-        window["<b>Window</b><br/>GPUI and all the rest"]
+        window["<b>Window</b><br/>user interface (GPUI)"]
     end
     net(["Network"])
     files(["Files, registry,<br/>other programs"])
-    helper -->|starts, and watches| window
-    window -->|"1 byte: one of 9 requests"| helper
-    helper -->|"how things stand, or an error"| window
+    helper -->|starts and monitors| window
+    window -->|"1-byte request"| helper
+    helper -->|"state or error"| window
     helper --> reg
     window -. blocked .-x net
     window -. blocked .-x files
 ```
 
-- The **window** runs in an AppContainer, the mechanism behind Store apps and browser tabs. It is given no
-  capabilities, and so has no network. The kernel enforces that, whatever the code in there tries. A job object
-  keeps it from starting programs and ends it together with the helper.
-- The **helper** is the same file, started by you. It sets up the sandbox and then waits. A request is a single byte
-  out of a list of nine, so there is nothing to inject and no parser to attack. Anything else ends the conversation.
-- Every answer carries **how things stand now**, not what was asked for. A tick appears once a setting has been
-  saved.
+- The **window process** runs in an AppContainer without capabilities. Windows denies it access to the network, the file
+  system and the registry. A job object prevents it from starting other processes.
+- The **helper process** performs the few privileged operations. Requests consist of a single byte from a fixed list of
+  nine. Any other input closes the connection.
+- If the sandbox cannot be created, Studio reports the reason and does not start.
 
-> [!IMPORTANT]
-> No sandbox, no Studio. If it cannot be set up, Studio says why and does not start.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/studio-status.png">
+  <img src="assets/screenshots/studio-status-light.png" width="860" alt="Status panel in Studio: network blocked, running in a sandbox, keyboard installed">
+</picture>
 
-The interface adapts to its window from 480 pixels up, follows the light or dark mode of Windows, and keeps still if
-animation effects are turned off in Windows. Everything can be reached with <kbd>Tab</kbd>, and screen readers are
-told what it is.
+The interface supports light and dark mode, reduced motion, keyboard navigation and screen readers.
 
-## Why it is light
+## Performance and size
 
-The installer is 5.3 MB and puts 15.8 MB on the disk. Nine tenths of that is Studio, and Studio is not running. What
-counts while you work is this:[^measured]
+| Component | On disk | Private memory | Threads | Idle CPU |
+| --- | ---: | ---: | ---: | ---: |
+| Keyboard, per application | 0.36 MB | 0.05 MB | 0 | none |
+| Tray app | 0.46 MB | 3.6 MB | 1 | none |
+| Studio, window | 14.1 MB | 75 MB | 26 | about 1 % of one core |
+| Studio, helper | *(same file)* | 4.5 MB | 1 | none |
 
-| | On disk | Memory of its own | Threads | Processor when idle | Runs |
-| --- | ---: | ---: | ---: | ---: | --- |
-| **Keyboard**, per application | 0.36 MB | **0.05 MB** | **0** | none | while you type in that application |
-| **Feather** | 0.46 MB | 3.6 MB | 1 | none | if you want it |
-| **Studio**, window | 14.1 MB | 75 MB | 26 | about 1 % of one core | while it is open |
-| **Studio**, helper | *(same file)* | 4.5 MB | 1 | none | while it is open |
+<sub>Release builds, measured on one Windows 11 computer in December 2026.</sub>
 
-- **The keyboard is not a program.** There is no process, no service and nothing to start. Windows calls it when a
-  key arrives, and it returns.
-- **45 ns per key** for typical words, 0.7 µs with the buffer at its fullest. A screen at 120 Hz draws a new picture
-  every 8,300 µs.
-- **No allocations in the engine.** All it knows about a word fits in 640 bytes of fixed size.
-- **No tables to load.** The scheme is turned into a trie by the compiler and is part of the code.
-- **No file and no registry access while typing.** Settings are read when a text field gets the focus.
-- **No C++ runtime to install.** It is linked in, as is everything but Windows itself.
+- **Latency:** about 45 ns per key for typical words and 0.7 µs in the worst case.
+- **Engine state:** 640 bytes, fixed size, no heap allocation.
+- **While typing:** no file, registry or network access.
+- **Dependencies:** the C++ runtime is linked statically. Nothing needs to be installed separately.
 
-### What the bundle is made of
-
-Windows does not load programs, it maps them: an `.exe` or `.dll` is read page by page, when a page is first used.
-Code that never runs is never read, costs no memory, and slows nothing down. And most of Studio is its toolkit,
-[GPUI](https://gpui.rs), which draws straight on the graphics card:
+About 90 % of the installed size is Studio, which uses GPU rendering through [GPUI](https://gpui.rs):
 
 ```mermaid
 pie showData
-    title What Studio's 14 MB are, in MB
-    "GPUI: windows, layout, Direct3D" : 2.9
-    "Photo formats it never opens" : 2.9
+    title Studio executable by content (MB)
+    "GPUI (layout, Direct3D)" : 2.9
+    "Image decoders (GPUI dependency)" : 2.9
     "Tables and constants" : 1.8
-    "Drawing the icons (SVG)" : 1.2
-    "Shaping Sinhala text" : 1.1
+    "SVG rendering" : 1.2
+    "Text shaping" : 1.1
     "Regular expressions" : 0.9
-    "Screen reader support" : 0.3
-    "Studio itself" : 0.5
-    "Everything else" : 1.9
+    "Accessibility" : 0.3
+    "Studio" : 0.5
+    "Other" : 1.9
 ```
 
-The decoders for JPEG, WebP, EXR, TIFF and so on are part of GPUI and not optional. A web view would have made the
-file smaller and Studio heavier: it starts a browser, with several processes, and a browser is made for going online.
-One file that needs nothing installed, starts in about 0.2 s (0.6 s the first time) and can be cut off from the
-network was worth 14 MB.
-
-**The keyboard has none of this.** Of the 19 crates it is built from, 14 are Microsoft's bindings for Windows, 4 only
-do their work inside the compiler, and 1 erases memory. That last one is all the engine uses.
-
-[^measured]: Release builds on one Windows 11 computer, December 2026. "Memory of its own" is private memory; code is
-    shared between applications and not counted. For the keyboard it is what loading the DLL and creating its text
-    service adds to a process, which takes about 0.6 ms.
+Windows loads only the parts of a program that are used, so the size of Studio does not affect the memory use or speed
+of the keyboard. [Pihatu Mini](#editions) leaves Studio out.
 
 ## Privacy and security
 
-- **No network.** No update checks, no telemetry, no crash reports, no account. Networking crates are not allowed
-  into the keyboard, and a test sees to it. Studio is cut off by Windows. For new versions or help, visit this page
-  yourself.
-- **Nothing you type is written down.** No logs, no history, no learning. Only settings are stored.
-- **Buffers are erased** on every commit, reset, focus change and exit. This covers Pihatu's own memory. Text handed
-  to an application or to Windows is copied by them, and those copies are out of its reach.
-- **Password fields are off limits.** Pihatu steps aside for password and PIN fields, for fields that disable input
-  methods, and on the secure desktop (UAC, sign-in).
-- **No administrator rights** to run any of it. Windows asks for them to install, update and remove it.
-- **`unsafe` is kept to the edges:** COM, Win32 and the C interface, each use with its reason next to it. The engine
-  contains none.
-- **The typing guide** is a file on your computer without scripts, and tells the browser to load nothing.
+- **No network access.** There are no update checks, telemetry, crash reports or accounts. An automated test keeps
+  networking crates out of the keyboard, and Windows blocks network access for Studio.
+- **No typing history.** What you type is never logged or written to disk. Only settings are stored.
+- **Buffers are erased** after every commit, reset, focus change and exit.
+- **Password fields are excluded**, as are fields that disable input methods and the secure desktop (UAC and sign-in).
+- **No administrator rights** are needed at run time, only to install, update and uninstall.
+- **`unsafe` code** is limited to the COM, Win32 and C interfaces, and every use is documented.
 
 > [!WARNING]
-> An application that does not mark its password field cannot be recognised. When in doubt, switch to English with
-> <kbd>Win</kbd> + <kbd>Space</kbd> before typing a password.
+> Pihatu cannot recognise a password field if the application does not mark it as one. Text that has been passed to an
+> application or to Windows is outside Pihatu's control.
 
-Found a hole? Please do not open an issue. [SECURITY.md](SECURITY.md) says how to report it.
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
-## When something goes wrong
+## Error handling
 
-| | What Pihatu does |
+| Situation | Behaviour |
 | --- | --- |
-| A bug in the keyboard | Caught before it reaches the application. The key arrives as if Pihatu were not there |
-| An application refuses a change to its text | The word so far stays, and the key goes to the application |
-| A document closes in the middle of a word | Pihatu lets go of it |
-| A setting cannot be saved | Says what failed and what Windows says about it, and offers to try again. The control keeps showing what is the case |
-| A file is missing | Names it, and the folder it belongs in |
-| Studio's window crashes | The helper notices and tells you. The keyboard is not affected |
-| Studio is opened while it is closing | The new one waits its turn instead of giving up |
+| Internal error in the keyboard | Contained within the text service. The key is passed to the application unchanged |
+| The application rejects a text change | The word is committed as it is, and the key is passed on |
+| A setting cannot be saved | Studio shows the cause and offers to retry. Controls always show the actual state |
+| A program file is missing | The error message names the file and its expected location |
+| The Studio window crashes | The helper reports it. The keyboard is not affected |
 
-## Building
+## Building from source
 
-You need [Rust](https://rustup.rs), the Visual Studio build tools with a Windows SDK, and the
-[.NET SDK](https://dotnet.microsoft.com/download) 6 or later. No administrator rights.
+**Prerequisites:** [Rust](https://rustup.rs) 1.88 or later, Visual Studio Build Tools with a Windows SDK, and the
+[.NET SDK](https://dotnet.microsoft.com/download) 6 or later. Administrator rights are not required.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\build.ps1
 ```
 
+The script creates both installers and `SHA256SUMS.txt` in `dist`. [WiX](https://wixtoolset.org) is restored from NuGet
+automatically.
+
 ```mermaid
 flowchart LR
-    src["Sources"] --> x64["Keyboard and feather<br/>64-bit"]
-    src --> x86["Keyboard<br/>32-bit"]
+    src["Source code"] --> x64["Keyboard and tray app<br/>(64-bit)"]
+    src --> x86["Keyboard<br/>(32-bit)"]
     src --> st["Studio"]
-    ver{{"A version tagged<br/>on master"}} -.->|"GitHub Actions"| src
-    lock["Both lockfiles"] --> notices["Licences of all<br/>third-party code"]
-    x64 & x86 & st & notices --> wix["WiX<br/><i>from NuGet, by itself</i>"]
-    wix --> ice{"Windows' own<br/>checks pass?"}
-    ice -->|yes| msi["dist: Pihatu, Pihatu Mini<br/>and SHA256SUMS.txt"]
-    ice -->|no| stop["Build fails"]
+    lock["Lockfiles"] --> notices["Third-party<br/>notices"]
+    x64 & x86 & st & notices --> wix["WiX"]
+    wix --> ice{"MSI validation"}
+    ice -->|passed| msi["Pihatu, Pihatu Mini,<br/>SHA256SUMS.txt"]
+    ice -->|failed| stop["Build error"]
 ```
 
-The first time takes ten minutes or so. The results are in `dist`: both installers, and `SHA256SUMS.txt`.
-
-> [!NOTE]
-> GitHub does the same, in [`build.yml`](.github/workflows/build.yml), when a version is tagged **and** the tag is on
-> `master`. It keeps the installers and their checksums as artifacts, drafts a release, and then puts the
-> [website](.github/workflows/website.yml) online that offers these very installers.
-
-Single programs, while working on them:
+To build individual components:
 
 ```powershell
-cargo build --release -p pihatu-win                  # keyboard and feather
+cargo build --release -p pihatu-win                  # keyboard and tray app
 cd pihatu-studio; cargo build --release; cd ..       # Studio
 ```
 
-The programs find each other if they are in the same folder. To try the keyboard without the installer, register it
-from an administrator prompt with `regsvr32 pihatu.dll`, and remove it with `regsvr32 /u pihatu.dll`.
-
-> [!TIP]
-> To have Studio show where updates and help are to be found, set `repository` in `pihatu-studio/Cargo.toml` before
-> building.
+Releases are built by [GitHub Actions](.github/workflows/build.yml) from version tags on `master`. See
+[CONTRIBUTING.md](CONTRIBUTING.md#release-process) for the release process.
 
 ### Linux
 
-Releases are for Windows only at present. The sources for Linux are here and share the engine, but have not been run
-yet.
+Support for Linux is experimental. The IBus engine and the Fcitx5 addon compile but have not been tested, and no
+packages are available.
 
 <details>
 <summary><b>IBus</b></summary>
 <br>
 
-Needs the libibus development files (`libibus-1.0-dev` on Debian).
+Requires the libibus development files (`libibus-1.0-dev` on Debian).
 
 ```sh
 cargo build --release -p pihatu-linux --features ibus
@@ -572,7 +491,7 @@ ibus restart
 <summary><b>Fcitx5</b></summary>
 <br>
 
-Needs CMake and the Fcitx5 development files (`libfcitx5core-dev` on Debian).
+Requires CMake and the Fcitx5 development files (`libfcitx5core-dev` on Debian).
 
 ```sh
 cargo build --release -p pihatu-ffi
@@ -583,113 +502,60 @@ fcitx5 -rd
 
 </details>
 
-## Website
-
-The folder [`web`](web) is Pihatu's website, complete and ready to be put on any server. There is nothing to build:
-open `web/index.html` and it is there. The keyboard can be tried on its front page, with the same engine, compiled to
-32 KB of WebAssembly.
-
-- **It keeps the promises the app makes.** No cookies, no analytics, nothing from other servers, not even a font. A
-  content security policy makes the browser hold it to that.
-- **One feather, all the way down.** It drifts behind the picture of Studio, and what comes out below is the same
-  feather in other pictures, taken as it lands on the keyboard, shadow included. The cut is where nobody can see it.
-- **It falls gracefully.** The pictures of the fall load after everything else, and not at all if someone has turned
-  off animations or is saving data. The page is complete without them, and without scripts.
-- **It can be found.** Titles, descriptions, `robots.txt`, `sitemap.xml`, `llms.txt`, the data for search engines and
-  the picture for messengers are all written from what is on the pages, so they cannot say anything else.
-- **The pictures are Pihatu's own.** [`tools/feather`](tools/feather) draws the feather from a million strands and
-  follows the light through them.
-
-It is at <https://im-ushan-ikshana.github.io/pihatu-light-as-feather/>, and every tagged version goes there by itself.
-Should it move, the build learns that from GitHub Pages. The copy in this folder is told like this:
-
-```powershell
-tools\site.ps1 -Address https://pihatu.example
-```
-
-> [!TIP]
-> Afterwards, sign the website up in [Google Search Console](https://search.google.com/search-console) and
-> [Bing Webmaster Tools](https://www.bing.com/webmasters), and hand in the address of `sitemap.xml`. That is what gets
-> a new website into the index.
-
-`tools\site.ps1` also brings the engine and the download up to date, and is part of building the installer.
-[CONTRIBUTING.md](CONTRIBUTING.md#changing-the-website-or-a-legal-text) has the rest.
-
-## Tests
+## Testing
 
 ```sh
-cargo test --workspace                 # everything but Studio, on any platform
-cd pihatu-studio && cargo test         # Studio, on Windows
+cargo test --workspace                 # all crates except Studio
+cd pihatu-studio && cargo test         # Studio (Windows only)
 ```
 
-They leave the computer as they found it. Among other things they
+The test suite covers, among other things:
 
-- type every sequence of up to three letters and check that the Unicode that comes out is well formed;
-- take back whole words key by key, and compare with having typed less;
-- look into memory to see that buffers have been erased;
-- drive the keyboard through the real text services of Windows, password fields included;
-- register the keyboard and remove it again, with a scratch key in place of the computer's registry;
-- start a process in Studio's sandbox and have it try to reach the network, files, settings and other programs;
-- compare the key map, the typing guide, the website and all examples with what the engine does;
-- follow every link within the website, and see to it that nothing there comes from elsewhere.
+- well-formed Unicode output for every sequence of up to three letters
+- Backspace after every key of a word
+- erasure of buffers in memory
+- the text service running against the Windows Text Services Framework, including password fields
+- attempts to escape the Studio sandbox through the network, files, the registry and other processes
+- consistency of the key map, the typing guide, the website and all examples with the engine
 
 ## Project status
 
-Version 0.1.3. See the [changelog](CHANGELOG.md) for what is new.
+Current version: **0.1.4** ([changelog](CHANGELOG.md))
 
-- [x] Keyboard for Windows, 64-bit and 32-bit
-- [x] Studio, with practice, key map and settings
-- [x] An installer that also updates and removes, and a small one without Studio
-- [x] Website, with the keyboard to try
-- [ ] Used day to day in many applications. **Reports are welcome**
-- [ ] Signed installer
-- [ ] Linux: the IBus engine and the Fcitx5 addon compile, but have not been run
+- [x] Keyboard for 64-bit and 32-bit Windows applications
+- [x] Pihatu Studio
+- [x] Installers with update and uninstall support
+- [ ] Compatibility testing with a wider range of applications
+- [ ] Code-signed installers
+- [ ] Linux packages
 
 ## Contributing
 
-Pihatu gets better with every word that comes out wrong and is reported.
+Bug reports, compatibility reports and pull requests are welcome.
 
-| You want to | |
+| Topic | Where |
 | --- | --- |
-| Report a word that comes out wrong | [Open an issue](../../issues/new) with what you typed, what you got, and what you wanted |
-| Report an application Pihatu does not work in | The same, with its name and version |
-| Report a security problem | Privately, please: [SECURITY.md](SECURITY.md) |
-| Change the code, the scheme or the website | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Find help | [SUPPORT.md](SUPPORT.md) |
+| Incorrect transliteration, bugs, ideas | [Open an issue](../../issues/new/choose) |
+| Security vulnerabilities | [SECURITY.md](SECURITY.md) |
+| Development and pull requests | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Help and questions | [SUPPORT.md](SUPPORT.md) |
 
-Everyone is welcome who is welcoming to others. The [code of conduct](CODE_OF_CONDUCT.md) says what that means.
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
-## Terms, privacy and licence
+## Legal
 
-| | In short |
-| --- | --- |
-| [Licence](LICENSE) | MIT. Use it, change it, pass it on, and leave the notice in |
-| [Terms of use](TERMS.md) | Free for any purpose, without a guarantee. They take nothing away from the licence |
-| [Privacy policy](PRIVACY.md) | Pihatu collects nothing |
-| [Code of conduct](CODE_OF_CONDUCT.md) | The Contributor Covenant 2.1 |
-| [Security policy](SECURITY.md) | How to report a hole, and what is known |
+Pihatu is released under the [MIT licence](LICENSE). See also the [terms of use](TERMS.md) and the
+[privacy policy](PRIVACY.md).
 
-The first three are also in Studio, under *Legal*, and all of them are on the website.
-
-[MIT](LICENSE) © 2026 The Pihatu contributors. Use it, change it, pass it on.
-
-Studio contains GPUI (Apache-2.0) and other crates under permissive licences. The installer brings their notices
-along, as `THIRD-PARTY-NOTICES.txt`. They have to stay with `pihatu-studio.exe` wherever it goes.
+The licences of third-party components, including GPUI (Apache-2.0), are installed with Pihatu as
+`THIRD-PARTY-NOTICES.txt`.
 
 ## Acknowledgements
 
-- [GPUI](https://gpui.rs), by the makers of Zed, draws Studio.
-- [windows-rs](https://github.com/microsoft/windows-rs) lets Rust speak to Windows.
-- [WiX Toolset](https://wixtoolset.org) makes the installer.
-- [Yaldevi](https://github.com/mooniak/yaldevi-font), the typeface of the website, was drawn in Sri Lanka for Sinhala and
-  Latin alike.
-- The [Contributor Covenant](https://www.contributor-covenant.org) is our code of conduct.
-- The Singlish keyboards of the [m17n database](https://www.nongnu.org/m17n/) showed what people expect of `t` and
-  `th`.
-- [Marc Durdin](https://marc.durdin.net/2017/07/substituted-layouts-in-text-services-framework/) wrote down what
-  Windows does with the layout beneath an input method.
-
-<div align="center">
-<br>
-<sub>Light as a feather · පිහාටුවක් සේ සැහැල්ලු</sub>
-</div>
+- [GPUI](https://gpui.rs) by Zed Industries, the UI framework of Pihatu Studio
+- [windows-rs](https://github.com/microsoft/windows-rs) by Microsoft, the Rust bindings for Windows
+- [WiX Toolset](https://wixtoolset.org), used to build the installers
+- [Yaldevi](https://github.com/mooniak/yaldevi-font) by Mooniak, the typeface of the website
+- The [m17n project](https://www.nongnu.org/m17n/), whose Singlish input methods informed the key map
+- [Marc Durdin](https://marc.durdin.net/2017/07/substituted-layouts-in-text-services-framework/), for documenting
+  substitute layouts in the Text Services Framework

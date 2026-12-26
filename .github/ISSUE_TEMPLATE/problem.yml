@@ -1,21 +1,21 @@
-name: Something does not work
-description: The keyboard, the feather, Studio, the installer or the website misbehaves.
+name: Bug report
+description: Report a problem with the keyboard, the tray icon, Studio, the installer or the website.
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Issues are public, so please leave out anything private. For security problems, use "Report a vulnerability" instead.
+      value: Issues are public. Please do not include personal information. Report security vulnerabilities privately, as described in the security policy.
   - type: textarea
-    id: what
-    attributes: { label: What happens, and what should happen, description: Step by step, if you can. }
+    id: description
+    attributes: { label: Description, description: "Steps to reproduce, actual behaviour and expected behaviour" }
     validations: { required: true }
   - type: input
-    id: where
-    attributes: { label: Which application, description: "Name and version, if it only happens there" }
+    id: application
+    attributes: { label: Affected application, description: "Name and version, if the problem occurs in a specific application" }
   - type: input
     id: version
-    attributes: { label: Version of Pihatu, description: "And whether it is Pihatu or Pihatu Mini. Windows settings, Apps, Installed apps" }
+    attributes: { label: Pihatu version and edition, description: "See Windows Settings > Apps > Installed apps", placeholder: "0.1.4, Pihatu Mini" }
     validations: { required: true }
   - type: input
     id: windows
-    attributes: { label: Version of Windows, placeholder: Windows 11 25H2 }
+    attributes: { label: Windows version, placeholder: Windows 11 25H2 }

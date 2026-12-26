@@ -1,23 +1,21 @@
-# Help and contact
+# Support
 
-Pihatu is made by volunteers. There is no hotline, but there are people who care.
+## Troubleshooting
 
-## First aid
+- **Pihatu is not listed under Win+Space.** In Studio, open *Settings* and choose *Switch on*. In Pihatu Mini, open the menu of the tray icon and choose *Switch on or repair the keyboard*. If Pihatu is still missing, open the Windows settings, go to *Time & language*, *Language & region*, add Sinhala, and select Pihatu as its keyboard.
+- **Sinhala is listed twice, or punctuation keys type letters.** In Studio, open *Settings* and choose *Repair*. In Pihatu Mini, use the menu of the tray icon as described above.
+- **Pihatu does not work in an application that was already open.** Restart the application.
+- **You cannot find a letter.** The typing guide lists all letters. It is available from the tray icon and from Studio.
+- **You want to update Pihatu.** Pihatu does not check for updates. The website always offers the latest version.
 
-- **Pihatu does not show up under Win+Space.** Open Studio, go to *Settings*, and choose *Switch on*. In Pihatu Mini, click the feather next to the clock and choose *Switch on or repair the keyboard*. If it still does not show up, open the Windows settings at *Time & language*, *Language & region*, add Sinhala, and choose Pihatu among its keyboards.
-- **It shows up twice, or the full stop types a letter.** Choose *Repair* in Studio's settings, or the entry in the menu of the feather in Pihatu Mini.
-- **It does not work in an application that was already open.** Close the application and open it again.
-- **You cannot find a letter.** The typing guide has them all. It opens from the feather, and from Studio.
-- **You want another version.** Pihatu does not look for updates. Please visit its website now and then.
+## Reporting a problem
 
-## Ask, or report a mistake
+[Open an issue](../../issues/new/choose) and describe what you typed, the actual result and the expected result. If the problem occurs only in a specific application, include its name and version. Issues are public, so please do not include personal information.
 
-[Open an issue](../../issues/new/choose) and say what you typed, what you got, and what you wanted. Name the application if it only happens there. Issues are public, so please leave out anything private.
+## Confidential reports
 
-## In confidence
+Report security vulnerabilities and violations of the [code of conduct](CODE_OF_CONDUCT.md) through a [private report](../../security/advisories/new). Private reports are visible to the maintainers only. For conduct reports, begin the title with "Conduct".
 
-Security problems, and complaints under the [code of conduct](CODE_OF_CONDUCT.md), should not be public. [Send a private report](../../security/advisories/new) instead, which only the maintainers can see. If it is about conduct, begin the title with "Conduct".
+## Contributing
 
-## Lend a hand
-
-Words that come out wrong, applications Pihatu does not work in, better explanations, code: all of it helps. [Contributing](CONTRIBUTING.md) has the details.
+Information for contributors is available in the [contribution guide](CONTRIBUTING.md).
