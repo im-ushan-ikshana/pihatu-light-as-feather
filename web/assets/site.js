@@ -105,11 +105,11 @@ loadedPihatu.then(pihatu => {
   };
 
   /* ---- Opening ----
-     A crane flies up out of the valley and passes by. It loses a feather, which comes down into
-     its place in the layout. Afterwards the scroll position takes over. */
-  const wings = $(".crane"), FLIGHT = 5600, LOST = 0.6, DOWN = 3600, BEAT = 820, POSES = 20;
+     A crane flies up from behind the rock and passes by. It loses a feather, which falls out of
+     the picture into its place in the layout. Afterwards the scroll position takes over. */
+  const wings = $(".crane"), FLIGHT = 5600, LOST = 0.6, DOWN = 4400, BEAT = 820, POSES = 20;
   let crane = null, began = 0, lost = null, posed = -1;
-  // Position and size, relative to the place of the feather: [part of the time, x, y, size]
+  // Position and size, relative to a frame in the sky: [part of the time, x, y, size]
   const course = [[-0.2, -0.60, 0.46, 0.03], [0, -0.48, 0.38, 0.06], [0.3, -0.36, 0.18, 0.18], [0.62, 0.04, -0.14, 0.52], [1, 1.10, -0.80, 1.25], [1.2, 1.7, -1.15, 1.8]];
   const along = (t, axis) => {
     let i = 1;
@@ -121,7 +121,8 @@ loadedPihatu.then(pihatu => {
   };
   const fly = time => {
     began ||= time;
-    const t = (time - began) / FLIGHT, place = stops[0];
+    const t = (time - began) / FLIGHT;
+    const place = narrow.matches ? stops[0] : { x: width * 0.83, y: height * 0.35, size: Math.min(width * 0.38, height * 0.66, 704) };
     if (t >= 1) { crane = null; wings.style.visibility = "hidden"; return; }
     const at = t => ({ x: place.x + along(t, 1) * place.size, y: place.y + along(t, 2) * place.size, size: along(t, 3) * place.size });
     const here = at(t), next = at(t + 0.02);
@@ -158,7 +159,9 @@ loadedPihatu.then(pihatu => {
     while (i < stops.length - 2 && now > stops[i + 1].scroll) i++;
     const a = stops[i], b = stops[small ? i : i + 1];
     // It stays for a while, and crosses the page between two sections.
-    const k = small ? 0 : smooth(((now - a.scroll) / Math.max(1, b.scroll - a.scroll) - 0.26) / 0.74);
+    // From its first place it makes way for the headline that comes up.
+    const part = (now - a.scroll) / Math.max(1, b.scroll - a.scroll);
+    const k = small ? 0 : smooth(i ? (part - 0.26) / 0.74 : part * 1.75);
     // The last stop is fixed to the screenshot, which scrolls with the page.
     const end = b.page ? { x: b.page.x, y: b.page.y - scrollY } : b;
     const whole = mix(a.size, b.size, k), still = b.page ? 1 - k : 1;
@@ -194,6 +197,8 @@ loadedPihatu.then(pihatu => {
     fall.classList.toggle("near", !!pointer && Math.hypot(pointer.clientX - x, pointer.clientY - y) < size * 0.36);
     const tilt = sway * 2.2 + Math.max(-16, Math.min(16, speed / 160));
     fall.style.transform = `translate3d(${x - 50}px, ${y - 50}px, 0) scale(${size / 100}) rotate(${tilt}deg)`;
+    // No shadow up in the air: only once it is out of the picture, above the page.
+    shade.canvas.style.opacity = small ? 0 : 0.3 * smooth((down - 0.74) / 0.26);
     shade.canvas.style.transform = `translate(${3 + breath}px, ${9 + breath * 1.5}px)`;
   };
 

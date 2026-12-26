@@ -16,6 +16,8 @@
   --serif: Newsreader, Abhaya, "Nirmala UI", Georgia, serif;
   --sans: Yaldevi, "Segoe UI", system-ui, sans-serif;
   --edge: clamp(1.25rem, 5vw, 5.5rem);
+  /* Art gets its colours quickly. Afterwards it keeps them for a moment and loses them slowly. */
+  --colour: 0.7s ease; --fade: 2.6s ease 1.5s;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -89,21 +91,22 @@ code { font: 0.86em/1.5 ui-monospace, Consolas, monospace; }
 
 .front .top { --bar: #430619; position: fixed; inset: 0 0 auto; color: var(--white); }
 .editor .top { --bar: #5a0c2b; }
-.hero { --ground: radial-gradient(46rem 34rem at 78% 40%, #d8326f80, transparent), radial-gradient(90rem 60rem at 76% 38%, #a81d52 0%, var(--crimson) 30%, var(--deep) 74%, #3d0519 100%); display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: calc(max(100svh, 48rem) + 12rem); padding-top: clamp(6.5rem, 16svh, 11rem) !important; padding-bottom: 14rem !important; overflow: clip; color: var(--white); }
+.hero { --ground: radial-gradient(46rem 34rem at 78% 40%, #d8326f80, transparent), radial-gradient(90rem 60rem at 76% 38%, #a81d52 0%, var(--crimson) 30%, var(--deep) 74%, #3d0519 100%); display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: calc(max(100svh, 48rem) + 7rem); padding-top: clamp(6.5rem, 16svh, 11rem) !important; padding-bottom: 12rem !important; overflow: clip; color: var(--white); }
 .hero h1 { max-width: 9.5em; }
 .hero .lead { margin-top: 1.2rem; }
 .slot { position: absolute !important; z-index: 1 !important; width: var(--size); aspect-ratio: 1; }
-.hero .slot { --size: min(50vw, 86svh, 56rem); left: calc(73% - var(--size) / 2); top: calc(46svh - var(--size) / 2); animation: appear 1.2s ease-out 2.6s backwards; }
-.hero .scenery { position: absolute; z-index: 0; inset: auto 0 9rem; width: 100%; }
-.hero .scenery { --ink: url(images/scenery/valley-ink.webp); --vivid: url(images/scenery/valley.webp); --sides: linear-gradient(90deg, transparent 20%, #000 64%); --ends: linear-gradient(transparent, #000 26%); }
-.hero .scenery::before { -webkit-mask: none; mask: none; }
-.hero:is(:hover, .touched) .scenery::after { opacity: 1; }
+/* The feather lies across the lower edge of the picture, as if it had fallen out of it. */
+.hero .slot { --size: min(40vw, 64svh, 44rem); left: calc(60% - var(--size) / 2); bottom: calc(15.8rem - var(--size) / 2); animation: appear 1.2s ease-out 2.6s backwards; }
+.hero .scenery { position: absolute; z-index: 0; inset: auto 0 12rem auto; width: min(100%, 150svh); overflow: visible; }
+.hero .scenery { --ink: url(images/scenery/sigiriya-ink.webp); --vivid: url(images/scenery/sigiriya.webp); --sides: linear-gradient(90deg, transparent 20%, #000 64%); --ends: linear-gradient(transparent, #000 26%, #000 84%, transparent); }
+.hero .scenery::before { -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.hero:is(:hover, .touched) .scenery::after { opacity: 1; transition: opacity var(--colour); }
 /* The moving pictures: feather, crane and tufts */
-.fall, .crane, .slot, .down, .drop { filter: grayscale(1); transition: filter 0.6s; }
-.fall.near, body:has(.hero:is(:hover, .touched)) .fall, .hero:is(:hover, .touched) :is(.crane, .slot, .down), .land:has(.ground:is(:hover, .touched)) .drop { filter: none; }
+.fall, .crane, .slot, .down, .drop { filter: grayscale(1); transition: filter var(--fade); }
+.fall.near, body:has(.hero:is(:hover, .touched)) .fall, .hero:is(:hover, .touched) :is(.crane, .slot, .down), .land:has(.ground:is(:hover, .touched)) .drop { filter: none; transition: filter var(--colour); }
 .hero .scenery i:nth-child(1) { --x: 52%; --y: 50%; --s: 3rem; } .hero .scenery i:nth-child(2) { --x: 47%; --y: 54%; --s: 2.3rem; } .hero .scenery i:nth-child(3) { --x: 57%; --y: 55%; --s: 1.9rem; }
 /* The mist in the valley becomes the next section. */
-.hero::after { content: ""; position: absolute; z-index: 0; inset: auto 0 0; height: 15rem; background: linear-gradient(#f0d3dc00, #f0d3dc40 40%, #f0d3dcb8 74%, #f0d3dc); pointer-events: none; }
+.hero::after { content: ""; position: absolute; z-index: 0; inset: auto 0 0; height: 14rem; background: linear-gradient(#f0d3dc00, #f0d3dc40 40%, #f0d3dcb8 74%, #f0d3dc); pointer-events: none; }
 .crane { position: absolute !important; z-index: 1 !important; left: 0; top: 0; width: 100px; height: auto; max-width: none; transform-origin: 0 0; pointer-events: none; visibility: hidden; will-change: transform; }
 @keyframes appear { from { opacity: 0; } }
 
@@ -181,8 +184,8 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 .scene > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 /* Keyboard and feather, in ink and in colour */
 .scene .rest img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.scene .vivid-art { opacity: 0; transition: opacity 0.9s ease; }
-.ground:is(:hover, .touched) .vivid-art { opacity: 1; }
+.scene .vivid-art { opacity: 0; transition: opacity var(--fade); }
+.ground:is(:hover, .touched) .vivid-art { opacity: 1; transition: opacity var(--colour); }
 .scene .plate { -webkit-mask: linear-gradient(transparent, #000 35%); mask: linear-gradient(transparent, #000 35%); }
 .drop { position: absolute !important; z-index: 1 !important; left: 0; top: 0; width: 0; height: 0; pointer-events: none; visibility: hidden; }
 .landing .drop { visibility: visible; }
@@ -221,7 +224,7 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 }
 
 /* ---- Scenery ----
-   Hills with pagodas behind the page, and cranes that pass now and then. Like all art here it is
+   Hills with dagobas and palms behind the page, and cranes that pass now and then. Like all art here it is
    an ink drawing. Where somebody points at it, the same picture in colour comes on top. */
 .scenery { --ink: url(images/scenery/hills-ink.webp); --vivid: url(images/scenery/hills.webp); --sides: linear-gradient(90deg, transparent 34%, #000 78%); --ends: linear-gradient(transparent, #000 34%, #000 82%, transparent); position: fixed; z-index: -1; right: 0; bottom: 0; width: min(78vw, 120rem); aspect-ratio: 8 / 5; overflow: hidden; }
 .scenery.peak { --ink: url(images/scenery/peak-ink.webp); --vivid: url(images/scenery/peak.webp); }
@@ -232,16 +235,16 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 /* Twice, for a stronger ink */
 .scenery::before { background-image: var(--ink), var(--ink); }
 .editor .scenery::before, .hero .scenery::before { background-image: var(--ink), var(--ink), var(--ink); }
-.scenery::after { background-image: var(--vivid); opacity: 0; transition: opacity 0.9s ease; }
-.scenery:is(:hover, .touched)::after { opacity: 1; }
+.scenery::after { background-image: var(--vivid); opacity: 0; transition: opacity var(--fade); }
+.scenery:is(:hover, .touched)::after { opacity: 1; transition: opacity var(--colour); }
 /* It lies behind everything. Where nothing is in front of it, the pointer must get there. */
 .text, .editor, .text > .columns, .text main, .text article, .guide section, .editor main { pointer-events: none; }
 .text > :not(.columns), .editor > :not(main), .columns > :not(main), .prose > *, .guide section > *, .editor main > * { pointer-events: auto; }
 .editor h1, .editor main > .lead, .text .cover > * { width: fit-content; }
 .text .cover { pointer-events: none !important; }
 .text .cover > * { pointer-events: auto; }
-.scenery i { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 16 / 13; background: url(images/scenery/cranes-ink.webp) 0 0 / 2000% 100%; animation: pass var(--t) linear var(--d) infinite, beat var(--b) steps(20) infinite; pointer-events: none; }
-.scenery:is(:hover, .touched) i, .hero:is(:hover, .touched) .scenery i { background-image: url(images/scenery/cranes.webp); }
+.scenery i { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 16 / 13; background: url(images/scenery/cranes.webp) 0 0 / 2000% 100%; filter: grayscale(1); transition: filter var(--fade); animation: pass var(--t) linear var(--d) infinite, beat var(--b) steps(20) infinite; pointer-events: none; }
+.scenery:is(:hover, .touched) i, .hero:is(:hover, .touched) .scenery i { filter: none; transition: filter var(--colour); }
 .scenery i:nth-child(1) { --x: 72%; --y: 17%; --s: 5rem; --t: 74s; --d: -30s; --b: 1.5s; }
 .scenery i:nth-child(2) { --x: 66%; --y: 24%; --s: 3.6rem; --t: 79s; --d: -32s; --b: 1.35s; }
 .scenery i:nth-child(3) { --x: 79%; --y: 27%; --s: 3rem; --t: 88s; --d: -35s; --b: 1.6s; }
@@ -324,13 +327,13 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 .onward b { font-size: clamp(1.9rem, 4vw, 3.6rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .onward a:hover b { translate: -0.5rem 0; }
 .onward a + a:hover b { translate: 0.5rem 0; }
-.stream { position: absolute; z-index: -1; inset: 0; overflow: hidden; transition: --colour-prev 0.9s ease, --colour-next 0.9s ease; }
+.stream { position: absolute; z-index: -1; inset: 0; overflow: hidden; transition: --colour-prev var(--fade), --colour-next var(--fade); }
 .drawn { position: absolute; inset: 0; background: #e5e2da; }
 /* The drawing is always there. On top of it are the colours, one picture for each half. */
-.vivid { background: linear-gradient(100deg, #1fb2f7, #0fbbea 38%, #0cc0d4 66%, #14c6ac); -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--colour-prev)) 42%, rgb(0 0 0 / var(--colour-next)) 58%); mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--colour-prev)) 42%, rgb(0 0 0 / var(--colour-next)) 58%); visibility: hidden; transition: visibility 0s 0.9s; }
+.vivid { background: linear-gradient(100deg, #1fb2f7, #0fbbea 38%, #0cc0d4 66%, #14c6ac); -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--colour-prev)) 42%, rgb(0 0 0 / var(--colour-next)) 58%); mask-image: linear-gradient(90deg, rgb(0 0 0 / var(--colour-prev)) 42%, rgb(0 0 0 / var(--colour-next)) 58%); visibility: hidden; transition: visibility 0s 4.2s; }
 .onward:has(a:is(:hover, :focus-visible, .touched)) .vivid { visibility: visible; transition-delay: 0s; }
-.onward:has(.prev:is(:hover, :focus-visible, .touched)) .stream { --colour-prev: 1; }
-.onward:has(.next:is(:hover, :focus-visible, .touched)) .stream { --colour-next: 1; }
+.onward:has(.prev:is(:hover, :focus-visible, .touched)) .stream { --colour-prev: 1; transition: --colour-prev var(--colour), --colour-next var(--fade); }
+.onward:has(.next:is(:hover, :focus-visible, .touched)) .stream { --colour-next: 1; transition: --colour-prev var(--fade), --colour-next var(--colour); }
 .shimmer { position: absolute; inset: 0; overflow: hidden; }
 .shimmer i { position: absolute; inset: 0 0 0 -34rem; background: url(images/stream/light-1.webp) 0 0 / 34rem; opacity: 0.55; animation: flow 52s linear infinite; }
 .shimmer i + i { background-image: url(images/stream/light-2.webp); opacity: 0.32; animation-duration: 33s; }
@@ -571,7 +574,8 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
   .hero .scenery { width: 170vw; left: auto; right: -8vw; bottom: 8rem; }
   .hero::after { height: 11rem; }
   .text main:has(.guide) { grid-column: 1; }
-  .hero .slot { --size: min(112vw, 38rem); left: calc(54% - var(--size) / 2); top: calc(3.6rem - var(--size) * 0.07); }
+  .hero .down { display: none; }
+  .hero .slot { --size: min(112vw, 38rem); left: calc(54% - var(--size) / 2); top: calc(3.6rem - var(--size) * 0.07); bottom: auto; }
   .light > * { margin-left: 0; }
   .quiet { padding-top: 26rem !important; }
 }
@@ -581,6 +585,9 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
   .vivid { -webkit-mask-image: linear-gradient(rgb(0 0 0 / var(--colour-prev)) 42%, rgb(0 0 0 / var(--colour-next)) 58%); mask-image: linear-gradient(rgb(0 0 0 / var(--colour-prev)) 42%, rgb(0 0 0 / var(--colour-next)) 58%); }
   .letters { grid-template-columns: repeat(auto-fill, minmax(4.9rem, 1fr)); gap: 0.6rem; }
   .scenery i { scale: 0.75; }
+  /* The landscape has its own place below the text. */
+  .hero { padding-bottom: 120vw !important; }
+  .hero .scenery { --sides: linear-gradient(#000, #000); }
   .editor .scenery { display: none; } .editor .lead { max-width: none; }
   .top { padding-block: 0.9rem; }
   .paper { --left: 1.9rem; padding-right: 1.1rem; }
