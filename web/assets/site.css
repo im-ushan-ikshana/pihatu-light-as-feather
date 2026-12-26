@@ -126,7 +126,7 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 #count { flex: none; padding-left: 1rem; color: var(--crimson); font: 500 0.95rem/1.4 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 #count.full { font-weight: 700; }
 .try p { padding-top: 0.5rem; font-size: 1.05rem; line-height: var(--rule); }
-.terms a, .more a, .palette > p a { color: var(--accent); }
+.terms a, .more a:not(.button), .palette > p a { color: var(--accent); }
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; margin-top: 1.6rem; }
 .terms { margin-top: 1rem; font-size: 1rem; color: var(--muted); }
 
@@ -595,7 +595,8 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
   .cards .icon { position: static; margin-bottom: calc(var(--rule) - 2.6rem + var(--rule)); }
   .top nav { order: 1; flex-basis: 100%; margin: 0; }
   .top .button { margin-left: auto; }
-  .top ul { gap: 0 1.3rem; }
+  .top ul { flex-wrap: nowrap; justify-content: space-between; gap: 0 0.5rem; max-width: 24rem; }
+  .top li a { font-size: clamp(0.88rem, 4.2vw, 1.05rem); white-space: nowrap; }
   .editions { grid-template-columns: minmax(0, 1fr); }
   .bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pairs { gap: 1.2rem 1.6rem; }

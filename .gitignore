@@ -9,6 +9,9 @@ target/
 # checksums on the front page. In here each version would weigh 5 MB, for ever.
 /web/download/
 
+# Has an expiry date, so tools/site.ps1 writes it anew with every build
+/web/.well-known/
+
 # Left behind by editors, tools and systems
 .vs/
 .vscode/

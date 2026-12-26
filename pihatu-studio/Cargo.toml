@@ -7,7 +7,7 @@ license = "MIT"
 publish = false
 # Once this is set, Studio shows it as the address to visit for updates and help, and the website
 # links to it. `tools/site.ps1` can set both.
-# repository = "https://github.com/…"
+repository = "https://github.com/im-ushan-ikshana/pihatu-light-as-feather"
 # Where the website is. Search engines and links in messengers need to know.
 homepage = "https://im-ushan-ikshana.github.io/pihatu-light-as-feather"
 

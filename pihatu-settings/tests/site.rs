@@ -143,7 +143,8 @@ fn address(to: &str) -> Option<String> {
     let home = repository()?;
     Some(match to.strip_prefix("../../") {
         Some(rest) => format!("{home}/{rest}"),
-        None => format!("{home}/blob/main/{to}"),
+        // HEAD is the default branch, whatever its name.
+        None => format!("{home}/blob/HEAD/{to}"),
     })
 }
 
@@ -181,7 +182,7 @@ fn top(current: &str) -> String {
         ("help.html", "Support"),
     ];
     let source = repository();
-    entries.extend(source.as_deref().map(|source| (source, "Source")));
+    entries.extend(source.as_deref().map(|source| (source, "GitHub")));
     let mut html = String::from(
         "<header class=\"top\">\n  <a class=\"home\" href=\"index.html\"><img src=\"assets/images/pihatu.svg\" width=\"38\" height=\"38\" alt=\"\">Pihatu</a>\n  <nav aria-label=\"Website\"><ul>\n",
     );
