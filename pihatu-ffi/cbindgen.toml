@@ -1,0 +1,15 @@
+language = "C"
+include_guard = "PIHATU_H"
+cpp_compat = true
+documentation_style = "c99"
+usize_is_size_t = true
+header = """
+// Pihatu C ABI.
+// Generated from pihatu-ffi/src/lib.rs by cbindgen; do not edit. To regenerate:
+//     PIHATU_BLESS=1 cargo test -p pihatu-ffi --test header"""
+
+[export]
+include = ["PihatuOutput"]
+
+[fn]
+args = "auto"
