@@ -576,7 +576,9 @@ The licences of third-party components, including GPUI (Apache-2.0), are install
 - [GPUI](https://gpui.rs) by Zed Industries, the UI framework of Pihatu Studio
 - [windows-rs](https://github.com/microsoft/windows-rs) by Microsoft, the Rust bindings for Windows
 - [WiX Toolset](https://wixtoolset.org), used to build the installers
-- [Yaldevi](https://github.com/mooniak/yaldevi-font) by Mooniak, the typeface of the website
+- [Newsreader](https://github.com/productiontype/Newsreader) by Production Type, and
+  [Abhaya Libre](https://github.com/mooniak/abhaya-libre-font) and [Yaldevi](https://github.com/mooniak/yaldevi-font) by
+  Mooniak, the typefaces of the website
 - The [m17n project](https://www.nongnu.org/m17n/), whose Singlish input methods informed the key map
 - [Marc Durdin](https://marc.durdin.net/2017/07/substituted-layouts-in-text-services-framework/), for documenting
   substitute layouts in the Text Services Framework

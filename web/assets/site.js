@@ -1,32 +1,27 @@
-// Typing demo and scroll animation of the Pihatu website. Both are optional enhancements.
+// Typing demo, opening and scroll animation of the Pihatu website. Both are optional enhancements.
 // No data is stored or transmitted.
 "use strict";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---- Header: solid background after scrolling ---- */
-(() => {
-  const header = document.querySelector(".top");
-  const update = () => header.classList.toggle("raised", scrollY > 30);
-  addEventListener("scroll", update, { passive: true });
-  update();
-})();
-
 /* ---- Typing demo ---- */
 loadedPihatu.then(pihatu => {
   const input = document.getElementById("latin"), output = document.getElementById("sinhala");
   const count = document.getElementById("count");
+  let demo = !calm.matches, typed = false;
   const show = () => {
     const [text, removed] = pihatu.clean(input.value);
     if (removed) input.value = text;
     showSinhala(output, pihatu.convert(text));
-    count.textContent = `${text.length} / ${input.maxLength}`;
-    count.classList.toggle("full", text.length >= input.maxLength);
+    // Shown only while the user types.
+    const left = input.maxLength - text.length;
+    count.hidden = !typed || !text;
+    count.textContent = left ? `${left} left` : "Page full";
+    count.classList.toggle("full", !left);
   };
 
-  let demo = !calm.matches;
   input.addEventListener("focus", () => { if (demo) { demo = false; input.value = ""; } show(); });
-  input.addEventListener("input", () => { demo = false; show(); });
+  input.addEventListener("input", () => { demo = false; typed = true; show(); });
   show();
 
   // Automatic demo until the user focuses the input.
@@ -109,24 +104,70 @@ loadedPihatu.then(pihatu => {
     way.to = Math.max(to, way.from + 240);
   };
 
+  /* ---- Opening ----
+     A crane flies up out of the valley and passes by. It loses a feather, which comes down into
+     its place in the layout. Afterwards the scroll position takes over. */
+  const wings = $(".crane"), FLIGHT = 5600, LOST = 0.6, DOWN = 3600, BEAT = 820, POSES = 20;
+  let crane = null, began = 0, lost = null, posed = -1;
+  // Position and size, relative to the place of the feather: [part of the time, x, y, size]
+  const course = [[-0.2, -0.60, 0.46, 0.03], [0, -0.48, 0.38, 0.06], [0.3, -0.36, 0.18, 0.18], [0.62, 0.04, -0.14, 0.52], [1, 1.10, -0.80, 1.25], [1.2, 1.7, -1.15, 1.8]];
+  const along = (t, axis) => {
+    let i = 1;
+    while (i < course.length - 3 && t > course[i + 1][0]) i++;
+    const [p, a, b, q] = [-1, 0, 1, 2].map(n => axis === 3 ? Math.log(course[i + n][3]) : course[i + n][axis]);
+    const k = clamp((t - course[i][0]) / (course[i + 1][0] - course[i][0]));
+    const value = 0.5 * (2 * a + (b - p) * k + (2 * p - 5 * a + 4 * b - q) * k * k + (3 * a - p - 3 * b + q) * k * k * k);
+    return axis === 3 ? Math.exp(value) : value;
+  };
+  const fly = time => {
+    began ||= time;
+    const t = (time - began) / FLIGHT, place = stops[0];
+    if (t >= 1) { crane = null; wings.style.visibility = "hidden"; return; }
+    const at = t => ({ x: place.x + along(t, 1) * place.size, y: place.y + along(t, 2) * place.size, size: along(t, 3) * place.size });
+    const here = at(t), next = at(t + 0.02);
+    // It beats its wings more slowly while it glides past.
+    const pose = Math.floor((time - began) / BEAT % 1 * POSES);
+    if (pose !== posed) {
+      posed = pose;
+      const { width: w, height: h } = wings, brush = wings.getContext("2d");
+      brush.clearRect(0, 0, w, h);
+      brush.drawImage(crane, pose * w, 0, w, h, 0, 0, w, h);
+    }
+    const lift = Math.sin((time - began) / BEAT * 2 * Math.PI + 1.2) * here.size * 0.03;
+    const climb = Math.atan2(next.y - here.y, next.x - here.x) * 0.55;
+    wings.style.visibility = "visible";
+    wings.style.opacity = Math.min(1, t * 9);
+    wings.style.transform = `translate3d(${here.x}px, ${here.y + lift}px, 0) rotate(${climb}rad) scale(${here.size / 100}) translate(-50%, -50%)`;
+    if (!lost && t >= LOST) lost = { time, x: here.x - here.size * 0.16, y: here.y - here.size * 0.04, size: here.size * 0.2 };
+  };
+
+  // Where the pointer is: the feather gets its colours when somebody points at it.
+  let pointer = null;
+  for (const kind of ["pointermove", "pointerdown"]) addEventListener(kind, event => { pointer = event; }, { passive: true });
+
   /* ---- Fall ---- */
   let falling = null, shown = -1;
   const fallTo = (now, time, speed) => {
     const small = narrow.matches;
     const over = small ? now > stops[0].y + stops[0].size : now >= stops[stops.length - 1].scroll;
-    fall.style.opacity = over ? 0 : 1;
+    const waiting = began && !lost;
+    fall.style.opacity = over || waiting ? 0 : 1;
     if (over) return;
 
     let i = 0;
     while (i < stops.length - 2 && now > stops[i + 1].scroll) i++;
     const a = stops[i], b = stops[small ? i : i + 1];
-    const k = small ? 0 : smooth((now - a.scroll) / Math.max(1, b.scroll - a.scroll));
+    // It stays for a while, and crosses the page between two sections.
+    const k = small ? 0 : smooth(((now - a.scroll) / Math.max(1, b.scroll - a.scroll) - 0.26) / 0.74);
     // The last stop is fixed to the screenshot, which scrolls with the page.
     const end = b.page ? { x: b.page.x, y: b.page.y - scrollY } : b;
-    const size = mix(a.size, b.size, k), still = b.page ? 1 - k : 1;
+    const whole = mix(a.size, b.size, k), still = b.page ? 1 - k : 1;
 
     const sway = Math.sin(time / 1900), breath = Math.sin(time / 2700 + 1);
-    const turn = now / height * (small ? 26 : 17) + (sway + 1) * 1.6;
+    // After the crane has lost it: 0 up in the air, 1 in its place.
+    const down = lost ? clamp((time - lost.time) / DOWN) : 1, left = Math.pow(1 - down, 1.6);
+    const turn = now / height * (small ? 26 : 17) + (sway + 1) * 1.6 - left * 58;
+    const size = lost ? lost.size * Math.pow(whole / lost.size, 1 - left) : whole;
     const frame = ((Math.round(turn) % FRAMES) + FRAMES) % FRAMES;
     if (frame !== shown) {
       shown = frame;
@@ -135,15 +176,22 @@ loadedPihatu.then(pihatu => {
       feather.drawImage(falling[frame], 0, 0, side, side);
       // Shadow: the same frame, downscaled and tinted.
       shade.globalCompositeOperation = "source-over";
-      shade.clearRect(0, 0, 100, 100);
-      shade.drawImage(falling[frame], 0, 0, 100, 100);
+      shade.clearRect(0, 0, 320, 320);
+      shade.drawImage(falling[frame], 0, 0, 320, 320);
       shade.globalCompositeOperation = "source-in";
       shade.fillStyle = "#2a0312";
-      shade.fillRect(0, 0, 100, 100);
+      shade.fillRect(0, 0, 320, 320);
     }
     const swing = small ? 0 : Math.sin(now / height * 2.6) * width * 0.02 * still;
-    const x = mix(a.x, end.x, k) + swing + sway * size * 0.012;
-    const y = (small ? a.y - scrollY : mix(a.y, end.y, k)) + breath * size * 0.016;
+    let x = mix(a.x, end.x, k) + swing + sway * size * 0.012;
+    let y = (small ? a.y - scrollY : mix(a.y, end.y, k)) + breath * size * 0.016;
+    if (left) {
+      // It rocks from side to side on its way down.
+      const rock = Math.sin(down * 11) * left;
+      x = mix(x, lost.x, left) + rock * whole * 0.16;
+      y = mix(y, lost.y - scrollY, left) - Math.abs(rock) * whole * 0.05;
+    }
+    fall.classList.toggle("near", !!pointer && Math.hypot(pointer.clientX - x, pointer.clientY - y) < size * 0.36);
     const tilt = sway * 2.2 + Math.max(-16, Math.min(16, speed / 160));
     fall.style.transform = `translate3d(${x - 50}px, ${y - 50}px, 0) scale(${size / 100}) rotate(${tilt}deg)`;
     shade.canvas.style.transform = `translate(${3 + breath}px, ${9 + breath * 1.5}px)`;
@@ -216,6 +264,7 @@ loadedPihatu.then(pihatu => {
     now += (scrollY - now) * (1 - Math.exp(-dt * 5.5));
     if (Math.abs(scrollY - now) < 0.3) now = scrollY;
     speed += ((now - before) / dt - speed) * (1 - Math.exp(-dt * 4));
+    if (crane) fly(time);
     fallTo(now, time, speed);
     if (landing) landTo(now, time);
   };
@@ -223,7 +272,11 @@ loadedPihatu.then(pihatu => {
   // If an image fails to load, the static images remain visible.
   const size = narrow.matches ? "small-" : "";
   const loadFall = async () => {
+    // The opening is for those who are at the top, and only if it is ready in time.
+    const flight = scrollY < 60 ? fetchAll(["scenery/crane"]).catch(() => null) : null;
     const images = await fetchAll(numbered(`fall/${size}`));
+    crane = (await flight)?.[0] ?? null;
+    if (performance.now() > 2500 || scrollY > 60) crane = null;
     feather.canvas.width = feather.canvas.height = images[0].naturalWidth;
     falling = images;
     measure();

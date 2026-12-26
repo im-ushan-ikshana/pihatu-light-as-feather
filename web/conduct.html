@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Generated from CODE_OF_CONDUCT.md by pihatu-settings/tests/site.rs. Do not edit. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Code of conduct – Pihatu, the Sinhala keyboard</title>
@@ -21,7 +21,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A white feather on crimson, and the words: Type Sinhala the way it sounds">
+<meta property="og:image:alt" content="A white feather, a page of an exercise book, and the words: Type Sinhala the way it sounds">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="application-name" content="Pihatu">
 <meta name="theme-color" content="#99184a">
@@ -36,6 +36,7 @@
 <link rel="apple-touch-icon" href="assets/images/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/stream.js" defer></script>
 </head>
 <body class="text">
 <a class="skip" href="#main">Skip to the content</a>
@@ -48,11 +49,12 @@
   </ul></nav>
   <a class="button small" href="index.html#download">Download</a>
 </header>
-<div class="cover">
-  <h1>Code of conduct</h1>
-  <img src="assets/images/feather-small.webp" width="560" height="560" alt="">
-</div>
+<div class="scenery hills" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="columns">
+<header class="cover">
+  <h1>Code of conduct</h1>
+  <p>Standards for participation in the Pihatu project, and how to report violations.</p>
+</header>
 <nav class="inside" aria-label="On this page">
 <ul>
 <li><a href="#our-pledge">Our Pledge</a></li>
@@ -64,7 +66,7 @@
 <li><a href="#attribution">Attribution</a></li>
 </ul>
 </nav>
-<main id="main"><article>
+<main id="main"><article class="prose">
 <h2 id="our-pledge">Our Pledge</h2>
 <p>We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.</p>
 <p>We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.</p>
@@ -113,6 +115,14 @@
 <p>For answers to common questions about this code of conduct, see <a href="https://www.contributor-covenant.org/faq">the FAQ</a>. There are <a href="https://www.contributor-covenant.org/translations">translations</a>. The text is published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </article></main>
 </div>
+<nav class="onward" aria-label="Previous and next page">
+  <div class="stream" aria-hidden="true">
+    <div class="drawn"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+    <div class="drawn vivid"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+  </div>
+  <a class="prev" rel="prev" href="security.html"><small>Previous</small><b>Security policy</b><span>Reporting a vulnerability</span></a>
+  <a class="next" rel="next" href="licence.html"><small>Next</small><b>Licence</b><span>MIT, free for any purpose</span></a>
+</nav>
 <footer class="bottom">
   <div class="about">
     <p class="home"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</p>
@@ -131,7 +141,7 @@
   <nav aria-label="Project"><h2>Project</h2><ul>
     <li><a href="help.html">Support</a></li>
     <li><a href="security.html">Security</a></li>
-    <li><a href="conduct.html">Code of conduct</a></li>
+    <li><a href="conduct.html" aria-current="page">Code of conduct</a></li>
   </ul></nav>
   <p class="small-print">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
 </footer>

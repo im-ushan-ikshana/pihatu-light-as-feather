@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Self-contained file. The policy blocks scripts and all external requests. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!-- Generated from assets/guide.html by pihatu-settings/tests/site.rs. Do not edit. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Singlish typing chart: every Sinhala letter and its keys</title>
@@ -21,7 +21,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A white feather on crimson, and the words: Type Sinhala the way it sounds">
+<meta property="og:image:alt" content="A white feather, a page of an exercise book, and the words: Type Sinhala the way it sounds">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="application-name" content="Pihatu">
 <meta name="theme-color" content="#99184a">
@@ -35,112 +35,28 @@
 <link rel="icon" href="assets/images/pihatu.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/images/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
-<style>
-:root {
-  --page: #ffffff; --text: #09090b; --quiet: #62626b; --line: #e4e4e7; --soft: #f4f4f5;
-  --card: #ffffff; --accent: #99184a;
-  --sinhala: "Nirmala UI", "Iskoola Pota", "Noto Sans Sinhala", "Sinhala Sangam MN", sans-serif;
-  --latin: "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
-  --keys: Consolas, ui-monospace, "SF Mono", "DejaVu Sans Mono", monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #09090b; --text: #fafafa; --quiet: #a1a1aa; --line: #27272a; --soft: #1b1b1f;
-    --card: #0f0f12; --accent: #f0769f;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--page); color: var(--text); font: 1rem/1.6 var(--latin); }
-[lang="si"] { font-family: var(--sinhala); }
-main, header > div, nav > ul, footer { width: min(100% - 2rem, 72rem); margin-inline: auto; }
-
-header { padding: clamp(1.75rem, 6vw, 4rem) 0 clamp(1.25rem, 4vw, 2.25rem); }
-header > div { display: flex; align-items: center; gap: clamp(1rem, 3vw, 1.75rem); }
-header svg { flex: none; width: clamp(3.5rem, 11vw, 5.5rem); height: auto; }
-h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; }
-header p { margin: 0.4rem 0 0; color: var(--quiet); max-width: 38rem; }
-
-nav { position: sticky; top: 0; z-index: 1; background: var(--page); border-block: 1px solid var(--line); }
-nav > ul { display: flex; gap: 0.25rem; margin-block: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
-nav a { display: block; padding: 0.8rem 0.75rem; color: var(--quiet); font-size: 0.9rem; white-space: nowrap; text-decoration: none; border-bottom: 2px solid transparent; }
-nav a:hover, nav a:focus-visible { color: var(--text); border-color: var(--accent); }
-
-section { padding-top: clamp(2rem, 5vw, 3rem); }
-h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.01em; }
-h2 [lang="si"] { margin-left: 0.4rem; color: var(--quiet); font-size: 1.05rem; font-weight: 400; }
-section > p { margin: 0.25rem 0 0; color: var(--quiet); max-width: 44rem; }
-kbd { display: inline-block; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--soft); font: 0.85rem/1.5rem var(--keys); }
-
-.letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(6.75rem, 28vw), 1fr)); gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-.letters li { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.9rem 0.4rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); text-align: center; }
-.letters b { font-size: 2rem; font-weight: 400; line-height: 1.35; }
-.letters span { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
-/* Whole words need more room than single letters. */
-.words { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
-.words b { font-size: 1.75rem; }
-
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.75rem; margin-top: 1rem; }
-.rules article { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); }
-h3 { margin: 0; font-size: 1rem; }
-h3 [lang="si"] { color: var(--quiet); font-weight: 400; }
-.rules p { margin: 0.2rem 0 0.7rem; color: var(--quiet); font-size: 0.92rem; }
-dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.4rem 1rem; margin: 0; }
-dl div { display: flex; align-items: center; gap: 0.6rem; }
-dd { margin: 0; font-size: 1.35rem; }
-
-footer { padding: 2.5rem 0 3rem; color: var(--quiet); font-size: 0.9rem; }
-@media print {
-  nav { display: none; }
-  header, section { padding-top: 0.75rem; }
-  .letters li, .rules article { break-inside: avoid; }
-  .letters { grid-template-columns: repeat(8, 1fr); }
-  .words { grid-template-columns: repeat(4, 1fr); }
-}
-
-/* Colours and typeface of the website */
-@font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-latin.woff2) format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-sinhala.woff2) format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0D81-0DF4, U+200C-200D, U+25CC; }
-:root { --page: #fffafb; --text: #35091b; --quiet: #7a5262; --line: #35091b24; --soft: #f7e9ee; --card: #ffffff; --accent: #99184a; --sinhala: Yaldevi, "Nirmala UI", sans-serif; --latin: Yaldevi, "Segoe UI", system-ui, sans-serif; }
-@media (prefers-color-scheme: dark) { :root { --page: #1c0610; --text: #f9e8ee; --quiet: #cda6b4; --line: #ffffff24; --soft: #3a1024; --card: #280a18; --accent: #3ee9d2; } }
-body { font-size: 1.0625rem; } h1 { font-weight: 300; } .letters li, .rules article { border-radius: 0.9rem; }
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/stream.js" defer></script>
 </head>
-<body>
-<header>
-  <div>
-    <svg role="img" aria-label="A feather" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <defs>
-    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#B51F52"/>
-      <stop offset="1" stop-color="#650E2C"/>
-    </linearGradient>
-    <linearGradient id="vane" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFC247"/>
-      <stop offset="0.5" stop-color="#FFF1D6"/>
-      <stop offset="1" stop-color="#FFFFFF"/>
-    </linearGradient>
-    <mask id="cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
-      <rect width="256" height="256" fill="#fff"/>
-      <path fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" d="M60 200C88 152 134 106 192 60"/>
-      <path stroke="#000" stroke-width="3" stroke-linejoin="round"
-            d="M104 158L206 135L202 170ZM138 120L226 94L222 121ZM104 142L82 102L98 90ZM136 108L118 60L136 50Z"/>
-    </mask>
-  </defs>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#ground)"/>
-  <path mask="url(#cuts)" fill="url(#vane)"
-        d="M80 182C64 152 74 118 98 92C126 62 166 42 216 36C218 78 206 116 180 144C154 172 116 190 80 182Z"/>
-  <path fill="none" stroke="#FFC247" stroke-width="9" stroke-linecap="round" d="M44 222C54 206 64 194 76 180"/>
-</svg>
-    <div>
-      <h1>Pihatu typing guide <span lang="si">පිහාටු</span></h1>
-      <p>Type Sinhala the way it sounds, in Latin letters. This page lists every letter and the keys that make it. <a style="color: var(--accent)" href="editor.html">Type online</a> or <a style="color: var(--accent)" href="index.html#download">download Pihatu</a>.</p>
-    </div>
-  </div>
+<body class="text">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="home" href="index.html"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</a>
+  <nav aria-label="Website"><ul>
+    <li><a href="editor.html">Online editor</a></li>
+    <li><a href="guide.html" aria-current="page">Typing guide</a></li>
+    <li><a href="help.html">Support</a></li>
+  </ul></nav>
+  <a class="button small" href="index.html#download">Download</a>
 </header>
-<nav aria-label="Sections">
-  <ul>
+<div class="scenery ridges" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="columns">
+<header class="cover">
+  <h1>Typing guide</h1>
+  <p>Type Sinhala the way it sounds, in Latin letters. This page lists every letter and the keys that make it.</p>
+</header>
+<nav class="inside" aria-label="On this page">
+<ul>
     <li><a href="#basics">Basics</a></li>
     <li><a href="#vowels">Vowels</a></li>
     <li><a href="#vowel-signs">Vowel signs</a></li>
@@ -149,9 +65,9 @@ body { font-size: 1.0625rem; } h1 { font-weight: 300; } .letters li, .rules arti
     <li><a href="#signs">Signs</a></li>
     <li><a href="#joining">Joining letters</a></li>
     <li><a href="#words">Words to try</a></li>
-  </ul>
+</ul>
 </nav>
-<main>
+<main id="main"><article class="guide">
   <section id="basics">
     <h2>Basics</h2>
     <div class="rules">
@@ -327,7 +243,37 @@ body { font-size: 1.0625rem; } h1 { font-weight: 300; } .letters li, .rules arti
       <li><b lang="si">පිහාටු</b><span><kbd>pihaatu</kbd></span></li>
     </ul>
   </section>
-</main>
-<footer>This guide is part of Pihatu. It does not load content from third parties.</footer>
+</article></main>
+</div>
+<nav class="onward" aria-label="Previous and next page">
+  <div class="stream" aria-hidden="true">
+    <div class="drawn"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+    <div class="drawn vivid"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+  </div>
+  <a class="prev" rel="prev" href="editor.html"><small>Previous</small><b>Online editor</b><span>Type Sinhala in the browser</span></a>
+  <a class="next" rel="next" href="help.html"><small>Next</small><b>Support</b><span>Troubleshooting and contact</span></a>
+</nav>
+<footer class="bottom">
+  <div class="about">
+    <p class="home"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</p>
+    <p>Pihatu is open source software under the <a href="licence.html">MIT licence</a>. It is provided “as is”, without warranty. The contributors and code owners are not liable for errors or damage caused by the software.</p>
+  </div>
+  <nav aria-label="Product"><h2>Product</h2><ul>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="editor.html">Online editor</a></li>
+    <li><a href="guide.html" aria-current="page">Typing guide</a></li>
+  </ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul>
+    <li><a href="licence.html">MIT licence</a></li>
+    <li><a href="terms.html">Terms of use</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+  </ul></nav>
+  <nav aria-label="Project"><h2>Project</h2><ul>
+    <li><a href="help.html">Support</a></li>
+    <li><a href="security.html">Security</a></li>
+    <li><a href="conduct.html">Code of conduct</a></li>
+  </ul></nav>
+  <p class="small-print">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
+</footer>
 </body>
 </html>

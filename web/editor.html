@@ -21,7 +21,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A white feather on crimson, and the words: Type Sinhala the way it sounds">
+<meta property="og:image:alt" content="A white feather, a page of an exercise book, and the words: Type Sinhala the way it sounds">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="application-name" content="Pihatu">
 <meta name="theme-color" content="#99184a">
@@ -61,9 +61,11 @@
   <p class="lead">Type or paste Singlish and get Unicode Sinhala. The text is processed only in your browser and is never uploaded.</p>
   <noscript><p class="lead">The editor needs JavaScript.</p></noscript>
 
+  <div class="desk">
+  <div class="scenery evening" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="bench">
     <div class="pane">
-      <p class="bar"><label for="latin">Singlish</label> <span id="count">0 / 10,000</span></p>
+      <p class="bar"><label for="latin">Singlish</label> <span id="count" hidden></span></p>
       <textarea id="latin" maxlength="10000" placeholder="oyaata kohomadha" aria-describedby="count tips" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus></textarea>
       <p class="bar"><button id="clear" type="button" disabled>Clear</button></p>
     </div>
@@ -72,6 +74,7 @@
       <output id="sinhala" for="latin" lang="si" tabindex="0" aria-labelledby="result-label" aria-live="off"></output>
       <p class="bar"><button id="save" type="button" disabled>Save as text file</button> <button id="copy" class="button" type="button" disabled>Copy</button></p>
     </div>
+  </div>
   </div>
   <p id="note" role="status"></p>
   <ul id="tips">
@@ -165,6 +168,16 @@
     <p><a class="button" href="index.html#download">Download for Windows</a></p>
   </section>
 </main>
+<!-- onward -->
+<nav class="onward" aria-label="Previous and next page">
+  <div class="stream" aria-hidden="true">
+    <div class="drawn"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+    <div class="drawn vivid"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+  </div>
+  <a class="prev" rel="prev" href="index.html"><small>Previous</small><b>Pihatu</b><span>The Sinhala keyboard for Windows</span></a>
+  <a class="next" rel="next" href="guide.html"><small>Next</small><b>Typing guide</b><span>Every letter and its keys</span></a>
+</nav>
+<!-- /onward -->
 <!-- bottom -->
 <footer class="bottom">
   <div class="about">
@@ -173,7 +186,7 @@
   </div>
   <nav aria-label="Product"><h2>Product</h2><ul>
     <li><a href="index.html#download">Download</a></li>
-    <li><a href="editor.html">Online editor</a></li>
+    <li><a href="editor.html" aria-current="page">Online editor</a></li>
     <li><a href="guide.html">Typing guide</a></li>
   </ul></nav>
   <nav aria-label="Legal"><h2>Legal</h2><ul>
@@ -189,6 +202,7 @@
   <p class="small-print">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
 </footer>
 <!-- /bottom -->
+<script src="assets/stream.js" defer></script>
 <script src="assets/engine.js" defer></script>
 <script src="assets/pihatu.js" defer></script>
 <script src="assets/editor.js" defer></script>

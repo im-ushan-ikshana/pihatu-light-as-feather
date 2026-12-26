@@ -46,7 +46,9 @@
     const converted = convert(text);
     result = converted.join("");
     showSinhala(output, converted);
-    count.textContent = `${number.format(text.length)} / ${number.format(limit)}`;
+    // Shown only while there is text.
+    count.hidden = !text;
+    count.textContent = `${number.format(limit - text.length)} characters left`;
     count.classList.toggle("full", text.length >= limit * 0.95);
     for (const button of buttons) button.disabled = !text;
     unsaved = text !== "";

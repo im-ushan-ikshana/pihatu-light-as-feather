@@ -21,7 +21,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A white feather on crimson, and the words: Type Sinhala the way it sounds">
+<meta property="og:image:alt" content="A white feather, a page of an exercise book, and the words: Type Sinhala the way it sounds">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="application-name" content="Pihatu">
 <meta name="theme-color" content="#99184a">
@@ -77,22 +77,24 @@
   <a class="button small" href="index.html#download">Download</a>
 </header>
 <!-- /top -->
-<div class="fall" aria-hidden="true"><canvas class="shade" width="100" height="100"></canvas><canvas class="feather" width="800" height="800"></canvas></div>
+<div class="fall" aria-hidden="true"><canvas class="shade" width="320" height="320"></canvas><canvas class="feather" width="800" height="800"></canvas></div>
 
 <main id="main">
 <section class="hero" data-feather="73 44 100">
+  <div class="scenery" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="crane" width="480" height="390" aria-hidden="true"></canvas>
   <img class="slot" src="assets/images/feather.webp" width="1100" height="1100" alt="" fetchpriority="high">
-  <img class="down" src="assets/images/down-1.webp" width="180" height="180" alt="" style="--s: 5rem; --x: 60%; --y: 12%; --t: 9s; --o: .7; --b: 1.5px">
+  <img class="down" src="assets/images/down-1.webp" width="180" height="180" alt="" style="--s: 5rem; --x: 68%; --y: 11%; --t: 9s; --o: .7; --b: 1.5px">
   <img class="down" src="assets/images/down-3.webp" width="180" height="180" alt="" style="--s: 3rem; --x: 90%; --y: 80%; --t: 12s">
   <h1>Type Sinhala the way it sounds</h1>
   <p class="lead">Pihatu is a free Sinhala keyboard for Windows. Type in Singlish and get <span lang="si">සිංහල</span> in any app.</p>
-  <div class="try">
+  <div class="try paper">
     <output id="sinhala" for="latin" lang="si">ඔයාට කොහොමද</output>
     <div class="field">
-      <input id="latin" type="text" value="oyaata kohomadha" maxlength="60" aria-describedby="count" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
-      <span id="count">16 / 60</span>
+      <input id="latin" type="text" value="oyaata kohomadha" maxlength="60" aria-label="Type Singlish here" aria-describedby="count" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <span id="count" hidden></span>
     </div>
-    <p><label for="latin">Short live demo, up to 60 characters.</label> <a href="editor.html">Write longer texts in the online editor</a></p>
+    <p>Try it here, or write in the <a href="editor.html">online editor</a>.</p>
   </div>
   <p class="get"><a class="button" href="download/Pihatu-0.1.6-x64.msi" data-msi download>Download for Windows</a> <span>Free for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
   <p class="terms">Open source under the <a href="licence.html">MIT licence</a>. Provided without warranty or liability.</p>
@@ -131,7 +133,7 @@
   </dl>
 </section>
 
-<section class="quiet" data-feather="80 42 50">
+<section class="quiet" data-feather="85 40 42">
   <h2>What you type stays private</h2>
   <p class="lead">Pihatu works entirely offline and does not store what you type.</p>
   <ul class="promises">
@@ -147,9 +149,9 @@
   <h2>Open source and free of charge</h2>
   <p class="lead">Pihatu is developed by volunteers and published under the MIT licence.</p>
   <ul class="cards">
-    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg><h3>MIT licence</h3><p>You may use, modify and share Pihatu free of charge, for private and commercial purposes.</p><p><a href="licence.html">Read the licence</a></p></li>
-    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.500H3ZM12 10v4M12 16.900v.1"/></svg><h3>No warranty, no liability</h3><p>Pihatu is provided “as is”. The contributors and code owners are not liable for errors, data loss or other damage caused by the software.</p><p><a href="terms.html">Read the terms of use</a></p></li>
-    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 6.800a4.500 4.500 0 0 1 8 2.700C20 15.300 12 20 12 20Z"/></svg><h3>Contributions welcome</h3><p>Report a problem, suggest an improvement or contribute code. Every report helps.</p><p><a href="help.html">Get involved</a></p></li>
+    <li class="paper"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg><h3>MIT licence</h3><p>You may use, modify and share Pihatu free of charge, for private and commercial purposes.</p><p><a href="licence.html">Read the licence</a></p></li>
+    <li class="paper"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.500H3ZM12 10v4M12 16.900v.1"/></svg><h3>No warranty, no liability</h3><p>Pihatu is provided “as is”. The contributors and code owners are not liable for errors, data loss or other damage caused by the software.</p><p><a href="terms.html">Read the terms of use</a></p></li>
+    <li class="paper"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 6.800a4.500 4.500 0 0 1 8 2.700C20 15.300 12 20 12 20Z"/></svg><h3>Contributions welcome</h3><p>Report a problem, suggest an improvement or contribute code. Every report helps.</p><p><a href="help.html">Get involved</a></p></li>
   </ul>
 </section>
 
@@ -186,9 +188,10 @@
 
 <section class="land" id="download">
   <div class="ground"><div class="scene">
-    <img class="plate" src="assets/images/keyboard.webp" srcset="assets/images/keyboard-small.webp 1100w, assets/images/keyboard.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="Dark computer keyboard with Latin and Sinhala letters">
+    <img class="plate" src="assets/images/keyboard-ink.webp" srcset="assets/images/keyboard-ink-small.webp 1100w, assets/images/keyboard-ink.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="Dark computer keyboard with Latin and Sinhala letters">
+    <img class="plate vivid-art" src="assets/images/keyboard.webp" srcset="assets/images/keyboard-small.webp 1100w, assets/images/keyboard.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="">
     <canvas class="cast" width="480" height="300" aria-hidden="true"></canvas>
-    <img class="rest" src="assets/images/rest.webp" srcset="assets/images/rest-small.webp 1100w, assets/images/rest.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="White feather resting on the keyboard">
+    <div class="rest"><img src="assets/images/rest-ink.webp" srcset="assets/images/rest-ink-small.webp 1100w, assets/images/rest-ink.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt="White feather resting on the keyboard"><img class="vivid-art" src="assets/images/rest.webp" srcset="assets/images/rest-small.webp 1100w, assets/images/rest.webp 2200w" sizes="max(100vw, 74rem)" width="2200" height="1375" loading="lazy" alt=""></div>
   </div></div>
   <div class="drop" aria-hidden="true"><canvas></canvas></div>
   <h2>Get started in a minute</h2>
@@ -198,13 +201,13 @@
     <li><h3>Start typing</h3><p>Type by sound in any app. Use the same shortcut to switch back to your other keyboard.</p></li>
   </ol>
   <div class="editions">
-    <article class="main">
+    <article class="main paper">
       <h3>Pihatu <span data-version>0.1.6</span></h3>
       <p>The keyboard with everything around it.</p>
       <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Sinhala keyboard for all apps</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Tray icon and typing guide</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Pihatu Studio: practice, key map, settings</li></ul>
       <p><a class="button" href="download/Pihatu-0.1.6-x64.msi" data-msi download>Download</a> <span><span data-size>5.3</span> MB</span></p>
     </article>
-    <article>
+    <article class="paper">
       <h3>Pihatu Mini</h3>
       <p>Only what you need for typing.</p>
       <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Sinhala keyboard for all apps</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Tray icon and typing guide</li></ul>
@@ -219,6 +222,16 @@
   </details>
 </section>
 </main>
+<!-- onward -->
+<nav class="onward" aria-label="Previous and next page">
+  <div class="stream" aria-hidden="true">
+    <div class="drawn"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+    <div class="drawn vivid"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+  </div>
+  <a class="prev" rel="prev" href="privacy.html"><small>Previous</small><b>Privacy policy</b><span>No personal data is collected</span></a>
+  <a class="next" rel="next" href="editor.html"><small>Next</small><b>Online editor</b><span>Type Sinhala in the browser</span></a>
+</nav>
+<!-- /onward -->
 <!-- bottom -->
 <footer class="bottom">
   <div class="about">
@@ -243,6 +256,7 @@
   <p class="small-print">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
 </footer>
 <!-- /bottom -->
+<script src="assets/stream.js" defer></script>
 <script src="assets/engine.js" defer></script>
 <script src="assets/pihatu.js" defer></script>
 <script src="assets/landing.js" defer></script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Generated from SUPPORT.md by pihatu-settings/tests/site.rs. Do not edit. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Support – Pihatu, the Sinhala keyboard</title>
@@ -21,7 +21,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A white feather on crimson, and the words: Type Sinhala the way it sounds">
+<meta property="og:image:alt" content="A white feather, a page of an exercise book, and the words: Type Sinhala the way it sounds">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="application-name" content="Pihatu">
 <meta name="theme-color" content="#99184a">
@@ -36,6 +36,7 @@
 <link rel="apple-touch-icon" href="assets/images/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/stream.js" defer></script>
 </head>
 <body class="text">
 <a class="skip" href="#main">Skip to the content</a>
@@ -48,11 +49,12 @@
   </ul></nav>
   <a class="button small" href="index.html#download">Download</a>
 </header>
-<div class="cover">
-  <h1>Support</h1>
-  <img src="assets/images/feather-small.webp" width="560" height="560" alt="">
-</div>
+<div class="scenery hills" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="columns">
+<header class="cover">
+  <h1>Support</h1>
+  <p>Troubleshooting for Pihatu, and how to report a problem or contact the maintainers.</p>
+</header>
 <nav class="inside" aria-label="On this page">
 <ul>
 <li><a href="#troubleshooting">Troubleshooting</a></li>
@@ -61,7 +63,7 @@
 <li><a href="#contributing">Contributing</a></li>
 </ul>
 </nav>
-<main id="main"><article>
+<main id="main"><article class="prose">
 <h2 id="troubleshooting">Troubleshooting</h2>
 <ul>
 <li><strong>Pihatu is not listed under Win+Space.</strong> In Studio, open <em>Settings</em> and choose <em>Switch on</em>. In Pihatu Mini, open the menu of the tray icon and choose <em>Switch on or repair the keyboard</em>. If Pihatu is still missing, open the Windows settings, go to <em>Time &amp; language</em>, <em>Language &amp; region</em>, add Sinhala, and select Pihatu as its keyboard.</li>
@@ -80,6 +82,14 @@
 <p>Information for contributors is available in the contribution guide.</p>
 </article></main>
 </div>
+<nav class="onward" aria-label="Previous and next page">
+  <div class="stream" aria-hidden="true">
+    <div class="drawn"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+    <div class="drawn vivid"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+  </div>
+  <a class="prev" rel="prev" href="guide.html"><small>Previous</small><b>Typing guide</b><span>Every letter and its keys</span></a>
+  <a class="next" rel="next" href="security.html"><small>Next</small><b>Security policy</b><span>Reporting a vulnerability</span></a>
+</nav>
 <footer class="bottom">
   <div class="about">
     <p class="home"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</p>
@@ -96,7 +106,7 @@
     <li><a href="privacy.html">Privacy policy</a></li>
   </ul></nav>
   <nav aria-label="Project"><h2>Project</h2><ul>
-    <li><a href="help.html">Support</a></li>
+    <li><a href="help.html" aria-current="page">Support</a></li>
     <li><a href="security.html">Security</a></li>
     <li><a href="conduct.html">Code of conduct</a></li>
   </ul></nav>

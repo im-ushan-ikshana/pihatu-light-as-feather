@@ -22,6 +22,8 @@ struct Page {
     /// Text for the website only, before and after that of the source.
     before: &'static str,
     also: &'static str,
+    /// The landscape behind it.
+    scenery: &'static str,
 }
 
 const PAGES: [Page; 6] = [
@@ -32,6 +34,7 @@ const PAGES: [Page; 6] = [
         description: "Troubleshooting for Pihatu, and how to report a problem or contact the maintainers.",
         before: "",
         also: "",
+        scenery: "hills",
     },
     Page {
         source: "TERMS.md",
@@ -40,6 +43,7 @@ const PAGES: [Page; 6] = [
         description: "Terms of use for the Pihatu software, its website and the project's spaces.",
         before: "",
         also: "",
+        scenery: "lake",
     },
     Page {
         source: "PRIVACY.md",
@@ -48,6 +52,7 @@ const PAGES: [Page; 6] = [
         description: "Pihatu does not collect personal data. How the software and the website handle data.",
         before: "",
         also: "",
+        scenery: "peak",
     },
     Page {
         source: "LICENSE",
@@ -62,9 +67,12 @@ const PAGES: [Page; 6] = [
         also: "## Third-party software\n\n\
                The licence notices of all third-party components are installed with Pihatu in the \
                file THIRD-PARTY-NOTICES.txt.\n\n\
-               This website uses the typeface \
-               [Yaldevi](https://github.com/mooniak/yaldevi-font) by the Yaldevi Project Authors, \
-               licensed under the [SIL Open Font License](assets/fonts/OFL.txt).\n",
+               This website uses the typefaces \
+               [Newsreader](https://github.com/productiontype/Newsreader), \
+               [Abhaya Libre](https://github.com/mooniak/abhaya-libre-font) and \
+               [Yaldevi](https://github.com/mooniak/yaldevi-font), licensed under the \
+               [SIL Open Font License](assets/fonts/OFL.txt).\n",
+        scenery: "ridges",
     },
     Page {
         source: "CODE_OF_CONDUCT.md",
@@ -73,6 +81,7 @@ const PAGES: [Page; 6] = [
         description: "Standards for participation in the Pihatu project, and how to report violations.",
         before: "",
         also: "",
+        scenery: "hills",
     },
     Page {
         source: "SECURITY.md",
@@ -81,6 +90,7 @@ const PAGES: [Page; 6] = [
         description: "How to report a security vulnerability in Pihatu, the scope, and known limitations.",
         before: "",
         also: "",
+        scenery: "peak",
     },
 ];
 
@@ -186,7 +196,7 @@ fn top(current: &str) -> String {
     html + "  </ul></nav>\n  <a class=\"button small\" href=\"index.html#download\">Download</a>\n</header>"
 }
 
-fn bottom() -> String {
+fn bottom(current: &str) -> String {
     let mut project = vec![
         ("help.html", "Support"),
         ("security.html", "Security"),
@@ -219,7 +229,12 @@ fn bottom() -> String {
     for (name, links) in columns {
         let _ = writeln!(html, "  <nav aria-label=\"{name}\"><h2>{name}</h2><ul>");
         for (to, label) in links {
-            let _ = writeln!(html, "    <li><a href=\"{to}\">{label}</a></li>");
+            let here = if to == current {
+                " aria-current=\"page\""
+            } else {
+                ""
+            };
+            let _ = writeln!(html, "    <li><a href=\"{to}\"{here}>{label}</a></li>");
         }
         html += "  </ul></nav>\n";
     }
@@ -302,7 +317,7 @@ fn head(head: &Head) -> String {
          <meta property=\"og:image:type\" content=\"image/jpeg\">\n\
          <meta property=\"og:image:width\" content=\"1200\">\n\
          <meta property=\"og:image:height\" content=\"630\">\n\
-         <meta property=\"og:image:alt\" content=\"A white feather on crimson, and the words: Type Sinhala the way it sounds\">\n\
+         <meta property=\"og:image:alt\" content=\"A white feather, a page of an exercise book, and the words: Type Sinhala the way it sounds\">\n\
          <meta name=\"twitter:card\" content=\"summary_large_image\">\n\
          <meta name=\"application-name\" content=\"Pihatu\">\n\
          <meta name=\"theme-color\" content=\"#99184a\">\n",
@@ -526,42 +541,70 @@ fn manifest() -> String {
     )
 }
 
-/// The guide the programs contain, with a way back and a head of its own.
+/// The guide the programs contain, in the frame of the website.
 fn guide() -> String {
-    let mut html = read("assets/guide.html");
-    let facts = trail("guide.html", "Typing guide");
-    let head = head(&Head {
+    let guide = read("assets/guide.html");
+    let text = between(&guide, "<main>\n", "</main>");
+    let inside = between(&guide, "<nav aria-label=\"Sections\">\n  <ul>\n", "  </ul>");
+    framed(&Framed {
+        source: "assets/guide.html",
         file: "guide.html",
-        title: GUIDE.0,
-        description: GUIDE.1,
-        facts,
-    });
-    for (from, to) in [
-        ("<title>Pihatu typing guide</title>", format!("{head}\n{ICONS}")),
-        (
-            "and the keys that make it.</p>",
-            "and the keys that make it. <a style=\"color: var(--accent)\" href=\"editor.html\">Type online</a> or <a style=\"color: var(--accent)\" href=\"index.html#download\">download Pihatu</a>.</p>".to_owned(),
-        ),
-        (
-            "It is stored on your computer and does not load content from the internet.",
-            "It does not load content from third parties.".to_owned(),
-        ),
-        (
-            "</style>",
-            "\n/* Colours and typeface of the website */\n\
-             @font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-latin.woff2) format(\"woff2\"); font-weight: 200 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }\n\
-             @font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-sinhala.woff2) format(\"woff2\"); font-weight: 200 700; font-display: swap; unicode-range: U+0D81-0DF4, U+200C-200D, U+25CC; }\n\
-             :root { --page: #fffafb; --text: #35091b; --quiet: #7a5262; --line: #35091b24; --soft: #f7e9ee; --card: #ffffff; --accent: #99184a; --sinhala: Yaldevi, \"Nirmala UI\", sans-serif; --latin: Yaldevi, \"Segoe UI\", system-ui, sans-serif; }\n\
-             @media (prefers-color-scheme: dark) { :root { --page: #1c0610; --text: #f9e8ee; --quiet: #cda6b4; --line: #ffffff24; --soft: #3a1024; --card: #280a18; --accent: #3ee9d2; } }\n\
-             body { font-size: 1.0625rem; } h1 { font-weight: 300; } .letters li, .rules article { border-radius: 0.9rem; }\n\
-             </style>".to_owned(),
-        ),
-        ("default-src 'none'; style-src", "default-src 'none'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src".to_owned()),
-    ] {
-        assert_eq!(html.matches(from).count(), 1, "{from}");
-        html = html.replace(from, &to);
+        head: head(&Head {
+            file: "guide.html",
+            title: GUIDE.0,
+            description: GUIDE.1,
+            facts: trail("guide.html", "Typing guide"),
+        }),
+        title: "Typing guide",
+        deck: "Type Sinhala the way it sounds, in Latin letters. This page lists every letter and the \
+               keys that make it.",
+        scenery: "ridges",
+        kind: "guide",
+        inside,
+        text,
+    })
+}
+
+/// Shown for addresses that do not exist, from whatever folder. Links are complete for that
+/// reason, and the styles are looked for in two places.
+fn lost() -> String {
+    let mut text = String::from("<ul>\n");
+    for (file, title, about) in ORDER {
+        let _ = writeln!(text, "<li><a href=\"{file}\">{title}</a>: {about}</li>");
     }
-    html
+    text += "</ul>\n";
+    let mut html = framed(&Framed {
+        source: "a list of the pages",
+        file: "404.html",
+        head: "<title>Page not found – Pihatu</title>\n<meta name=\"robots\" content=\"noindex\">"
+            .to_owned(),
+        title: "Page not found",
+        deck: "The page may have been moved, or the address may be incorrect. These pages exist:",
+        scenery: "lake",
+        kind: "prose",
+        inside: "",
+        text: &text,
+    });
+    for (file, _, _) in ORDER {
+        html = html.replace(
+            &format!("href=\"{file}"),
+            &format!("href=\"{}", whole(file)),
+        );
+    }
+    let nothing = "<nav class=\"inside\" aria-label=\"On this page\">\n<ul>\n</ul>\n</nav>\n";
+    assert!(html.contains(nothing));
+    html = html.replace(nothing, "");
+    // Pictures would need the folder as well, unless they come from the styles.
+    html = html.replace(
+        "<img src=\"assets/images/pihatu.svg\" width=\"38\" height=\"38\" alt=\"\">",
+        "<i class=\"logo\"></i>",
+    );
+    let home = whole("");
+    let path = home.splitn(4, '/').nth(3).unwrap_or("");
+    html.replace(
+        "<link rel=\"stylesheet\" href=\"assets/site.css\">",
+        &format!("<link rel=\"stylesheet\" href=\"assets/site.css\">\n<link rel=\"stylesheet\" href=\"/{path}assets/site.css\">"),
+    )
 }
 
 fn page(page: &Page) -> String {
@@ -590,28 +633,117 @@ fn page(page: &Page) -> String {
     if list {
         text += "</ul>\n";
     }
+    framed(&Framed {
+        source: page.source,
+        file: page.file,
+        head: head(&Head {
+            file: page.file,
+            title: &format!("{} – Pihatu, the Sinhala keyboard", page.title),
+            description: page.description,
+            facts: trail(page.file, page.title),
+        }),
+        title: page.title,
+        deck: page.description,
+        scenery: page.scenery,
+        kind: "prose",
+        inside: &inside,
+        text: &text,
+    })
+}
+
+struct Framed<'a> {
+    source: &'a str,
+    file: &'a str,
+    head: String,
+    title: &'a str,
+    deck: &'a str,
+    scenery: &'a str,
+    kind: &'a str,
+    inside: &'a str,
+    text: &'a str,
+}
+
+/// The frame that all pages with text share.
+fn framed(page: &Framed) -> String {
     let mut html = read("pihatu-settings/tests/page.template.html");
     for (name, content) in [
         ("source", page.source),
-        (
-            "head",
-            &head(&Head {
-                file: page.file,
-                title: &format!("{} – Pihatu, the Sinhala keyboard", page.title),
-                description: page.description,
-                facts: trail(page.file, page.title),
-            }),
-        ),
+        ("head", &page.head),
         ("icons", ICONS),
+        (
+            "styles",
+            "<link rel=\"stylesheet\" href=\"assets/site.css\">",
+        ),
         ("title", page.title),
+        ("deck", page.deck),
+        ("scenery", page.scenery),
         ("top", &top(page.file)),
-        ("inside", &inside),
-        ("text", &text),
-        ("bottom", &bottom()),
+        ("inside", page.inside),
+        ("kind", page.kind),
+        ("text", page.text),
+        ("onward", &onward(page.file)),
+        ("bottom", &bottom(page.file)),
     ] {
         html = html.replace(&format!("{{{{{name}}}}}"), content);
     }
     html
+}
+
+/// The pages in the order in which they lead to each other, like those of a book.
+const ORDER: [(&str, &str, &str); 9] = [
+    ("index.html", "Pihatu", "The Sinhala keyboard for Windows"),
+    (
+        "editor.html",
+        "Online editor",
+        "Type Sinhala in the browser",
+    ),
+    ("guide.html", "Typing guide", "Every letter and its keys"),
+    ("help.html", "Support", "Troubleshooting and contact"),
+    (
+        "security.html",
+        "Security policy",
+        "Reporting a vulnerability",
+    ),
+    ("conduct.html", "Code of conduct", "How we work together"),
+    ("licence.html", "Licence", "MIT, free for any purpose"),
+    (
+        "terms.html",
+        "Terms of use",
+        "Software, website and community",
+    ),
+    (
+        "privacy.html",
+        "Privacy policy",
+        "No personal data is collected",
+    ),
+];
+
+/// Water, seen from above: koi, the light on it, lotus and bamboo from its edges, and a feather
+/// that floats.
+const WATER: &str = "<i class=\"koi\"></i><i class=\"koi\"></i><i class=\"koi\"></i><i class=\"koi\"></i><i class=\"koi\"></i><div class=\"shimmer\"><i></i><i></i></div><div class=\"lotus\"><i></i><i></i><i></i><i></i><i></i></div><div class=\"afloat\"><i></i></div><div class=\"bamboo\"></div>";
+
+/// Once in ink, and once in colour, which shows where somebody points.
+fn stream() -> String {
+    format!(
+        "  <div class=\"stream\" aria-hidden=\"true\">\n    <div class=\"drawn\">{WATER}</div>\n    <div class=\"drawn vivid\">{WATER}</div>\n  </div>\n"
+    )
+}
+
+/// Links to the page before and the page after.
+fn onward(file: &str) -> String {
+    let here = ORDER.iter().position(|page| page.0 == file).unwrap_or(0);
+    let link = |class: &str, label: &str, at: usize| {
+        let (file, title, about) = ORDER[at % ORDER.len()];
+        format!(
+            "  <a class=\"{class}\" rel=\"{class}\" href=\"{file}\"><small>{label}</small><b>{title}</b><span>{about}</span></a>\n"
+        )
+    };
+    format!(
+        "<nav class=\"onward\" aria-label=\"Previous and next page\">\n{}{}{}</nav>",
+        stream(),
+        link("prev", "Previous", here + ORDER.len() - 1),
+        link("next", "Next", here + 1)
+    )
 }
 
 /// Fills in the generated parts of a page that is otherwise written by hand.
@@ -639,7 +771,8 @@ fn front() -> String {
         &[
             ("meta", format!("{head}\n{ICONS}")),
             ("top", top("index.html")),
-            ("bottom", bottom()),
+            ("onward", onward("index.html")),
+            ("bottom", bottom("index.html")),
         ],
     )
 }
@@ -668,7 +801,8 @@ fn editor() -> String {
             ("meta", format!("{head}\n{ICONS}")),
             ("top", top("editor.html")),
             ("letters", palette()),
-            ("bottom", bottom()),
+            ("onward", onward("editor.html")),
+            ("bottom", bottom("editor.html")),
         ],
     )
 }
@@ -680,6 +814,7 @@ fn the_website_is_up_to_date() {
         PAGES.iter().map(|p| (p.file, Some(page(p)))).collect();
     files.extend([
         ("guide.html", Some(guide())),
+        ("404.html", Some(lost())),
         ("editor.html", Some(editor())),
         ("robots.txt", Some(robots())),
         ("sitemap.xml", sitemap()),
@@ -743,6 +878,10 @@ fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
                         assert!(may_leave, "{}: {to}", path.display());
                         continue;
                     }
+                    // From the root of the server, as on the 404 page
+                    let home = whole("");
+                    let folder = home.splitn(4, '/').nth(3).unwrap_or("");
+                    let to = to.strip_prefix(&format!("/{folder}")).unwrap_or(to);
                     let (file, id) = to.split_once('#').unwrap_or((to, ""));
                     if file.starts_with("download/") && !web.join("download").exists() {
                         // The installers are not kept with the source. `tools/site.ps1` puts them
@@ -815,7 +954,7 @@ fn the_examples_are_right() {
 /// page: the scripts do not use anything that could make that happen.
 #[test]
 fn the_scripts_treat_text_as_text() {
-    for file in ["site.js", "editor.js", "pihatu.js"] {
+    for file in ["site.js", "editor.js", "pihatu.js", "stream.js"] {
         let script = read(&format!("web/assets/{file}"));
         for forbidden in [
             "innerHTML",
