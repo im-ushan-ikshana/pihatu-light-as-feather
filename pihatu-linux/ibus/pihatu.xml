@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Install as /usr/share/ibus/component/pihatu.xml -->
+<component>
+  <name>org.freedesktop.IBus.Pihatu</name>
+  <description>Pihatu, Singlish to Sinhala</description>
+  <exec>/usr/libexec/ibus-engine-pihatu</exec>
+  <version>0.1.1</version>
+  <license>MIT</license>
+  <textdomain>pihatu</textdomain>
+  <engines>
+    <engine>
+      <name>pihatu</name>
+      <longname>Pihatu (පිහාටු)</longname>
+      <description>Type Sinhala phonetically in Latin letters</description>
+      <language>si</language>
+      <icon>pihatu</icon>
+      <layout>us</layout>
+      <symbol>පි</symbol>
+      <rank>50</rank>
+    </engine>
+  </engines>
+</component>
