@@ -1,0 +1,29 @@
+// Icon and version details shared by pihatu.dll and pihatu-tray.exe. Windows shows the
+// description in Task Manager and in the list of startup apps.
+#include <winver.h>
+
+1 ICON "../assets/pihatu.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION VERSION_COMMAS
+PRODUCTVERSION VERSION_COMMAS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0" // US English, Unicode
+        BEGIN
+            VALUE "CompanyName", "The Pihatu contributors"
+            VALUE "FileDescription", "Pihatu"
+            VALUE "FileVersion", VERSION_STRING
+            VALUE "LegalCopyright", "MIT License"
+            VALUE "ProductName", "Pihatu"
+            VALUE "ProductVersion", VERSION_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
