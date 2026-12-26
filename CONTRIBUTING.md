@@ -84,9 +84,26 @@ agree that your work is licensed under the [MIT licence](LICENSE).
    git push origin master v<version>
    ```
 
-5. The [Build](.github/workflows/build.yml) workflow creates both installers and a draft release. The
-   [Website](.github/workflows/website.yml) workflow then deploys the website with the new installers.
+5. The [Build](.github/workflows/build.yml) workflow creates both installers and a draft release. The website is then
+   [deployed](.github/workflows/deploy-website.yml) with the new installers.
 6. Test the installers from the draft release, then publish it.
 
-Builds run only for tags of the form `v1.2.3` that point to a commit on `master` and match the version in `Cargo.toml`.
-The website is never replaced by an older version.
+### Updating only the website
+
+Changes to the website that do not affect the app do not need a new build. Push a tag that starts with `web-`:
+
+```sh
+git tag web-2026-12-26
+git push origin master web-2026-12-26
+```
+
+The [Website](.github/workflows/website.yml) workflow rebuilds the website from this commit and keeps the installers that
+are currently online.
+
+| Tag | Builds the installers | Updates the website | Requirements |
+| --- | :---: | :---: | --- |
+| `v1.2.3` | ✓ | ✓ | On `master`, matches the version in `Cargo.toml` |
+| `web-*` | – | ✓ | On `master`, version in `Cargo.toml` already released |
+
+Pushes without a tag do not start any workflow, and the website is never replaced by an older version. The legal texts
+are also part of the app. If you change `TERMS.md` or `PRIVACY.md`, publish a new version.

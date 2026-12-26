@@ -1,13 +1,13 @@
-# Deploys the website of a successful build to GitHub Pages.
+# Deploys the website to GitHub Pages, after a release (build.yml) or a content update (website.yml).
 #
-# The website contains the installers of the same build, so downloads and checksums always match.
+# The website includes the installers, so downloads and checksums always match.
 # Runs on master, the only branch that may deploy to the github-pages environment.
-name: Website
+name: Deploy website
 run-name: Deploy website ${{ github.event.workflow_run.head_branch }}
 
 on:
   workflow_run:
-    workflows: [Build]
+    workflows: [Build, Website]
     types: [completed]
 
 permissions: {}
