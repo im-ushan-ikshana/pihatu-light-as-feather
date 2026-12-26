@@ -1,0 +1,21 @@
+name: Something does not work
+description: The keyboard, the feather, Studio, the installer or the website misbehaves.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public, so please leave out anything private. For security problems, use "Report a vulnerability" instead.
+  - type: textarea
+    id: what
+    attributes: { label: What happens, and what should happen, description: Step by step, if you can. }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Which application, description: "Name and version, if it only happens there" }
+  - type: input
+    id: version
+    attributes: { label: Version of Pihatu, description: "And whether it is Pihatu or Pihatu Mini. Windows settings, Apps, Installed apps" }
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes: { label: Version of Windows, placeholder: Windows 11 25H2 }

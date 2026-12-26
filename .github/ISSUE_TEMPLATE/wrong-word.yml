@@ -1,0 +1,22 @@
+name: A word comes out wrong
+description: You typed something, and got other letters than you wanted.
+labels: [scheme]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. One word is enough; please leave out anything private.
+  - type: input
+    id: typed
+    attributes: { label: What you typed, placeholder: kohomadha }
+    validations: { required: true }
+  - type: input
+    id: got
+    attributes: { label: What you got }
+    validations: { required: true }
+  - type: input
+    id: wanted
+    attributes: { label: What you wanted, placeholder: කොහොමද }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version of Pihatu, description: "Windows settings, Apps, Installed apps" }
