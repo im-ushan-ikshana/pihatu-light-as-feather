@@ -1,12 +1,12 @@
 //! The feather in the notification area: a way to open Studio, and the settings one might want
-//! to flip in passing.
+//! to flip in passing. In Pihatu Mini, which has no Studio, it also sees to the keyboard list.
 //!
 //! This is a convenience. Windows loads the keyboard itself (`pihatu.dll`) without any help
 //! from here, and what is typed never comes this way.
 //!
 //! The installer also calls on it for what concerns the account of whoever is installing:
 //!
-//! * `--set-up`: puts the keyboard under Win+Space and Studio on the desktop, and stays
+//! * `--set-up`: puts the keyboard under Win+Space, and Studio, if there, on the desktop; and stays
 //! * `--close`: closes the feather and Studio, for an update
 //! * `--clean-up`: closes them and removes all that Pihatu has stored in the account
 

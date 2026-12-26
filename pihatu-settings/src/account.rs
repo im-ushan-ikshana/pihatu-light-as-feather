@@ -12,7 +12,7 @@ use windows::core::{PCWSTR, w};
 use windows_registry::CURRENT_USER;
 
 use crate::error::{Doing, Error, Result, if_present};
-use crate::{STARTUP, Shortcut, guide, keyboard};
+use crate::{STARTUP, Shortcut, guide, has_studio, keyboard};
 
 /// Names by which Pihatu's programs find each other.
 pub const TRAY_CLASS: PCWSTR = w!("PihatuTray");
@@ -24,10 +24,11 @@ pub const STUDIO_MUTEX: PCWSTR = w!("Local\\PihatuStudio");
 /// How long to wait for a program to close, in milliseconds.
 const PATIENCE: u32 = 5000;
 
-/// Puts the keyboard under Win+Space and Studio on the desktop. One failing does not keep the
-/// other from being tried. COM must be initialised on the calling thread.
+/// Puts the keyboard under Win+Space, and Studio on the desktop if it is installed. If it is not,
+/// a shortcut to it may be left from when it was. One failing does not keep the other from being
+/// tried. COM must be initialised on the calling thread.
 pub fn set_up() -> Vec<Error> {
-    let shortcut = || Shortcut::on_desktop()?.set(true);
+    let shortcut = || Shortcut::on_desktop()?.set(has_studio());
     [keyboard::add(), shortcut()]
         .into_iter()
         .filter_map(Result::err)

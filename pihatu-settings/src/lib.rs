@@ -17,6 +17,6 @@ mod startup;
 
 pub use error::{Error, Result};
 pub use guide::open_guide;
-pub use programs::open_studio;
+pub use programs::{has_studio, open_studio};
 pub use shortcut::Shortcut;
 pub use startup::STARTUP;

@@ -6,6 +6,11 @@ use crate::error::{Doing, Error, Result};
 pub(crate) const TRAY: &str = "pihatu-tray.exe";
 pub(crate) const STUDIO: &str = "pihatu-studio.exe";
 
+/// Whether Studio is installed. Pihatu Mini does without it.
+pub fn has_studio() -> bool {
+    find(STUDIO).is_ok()
+}
+
 /// Opens Studio, or brings it to the front if it is open already.
 pub fn open_studio() -> Result<()> {
     Command::new(find(STUDIO)?)

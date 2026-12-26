@@ -4,10 +4,10 @@ Pihatu is made by volunteers. There is no hotline, but there are people who care
 
 ## First aid
 
-- **Pihatu does not show up under Win+Space.** Open Studio, go to *Settings*, and choose *Switch on*. If it still does not show up, open the Windows settings at *Time & language*, *Language & region*, add Sinhala, and choose Pihatu among its keyboards.
-- **It shows up twice, or the full stop types a letter.** Choose *Repair* in Studio's settings.
+- **Pihatu does not show up under Win+Space.** Open Studio, go to *Settings*, and choose *Switch on*. In Pihatu Mini, click the feather next to the clock and choose *Switch on or repair the keyboard*. If it still does not show up, open the Windows settings at *Time & language*, *Language & region*, add Sinhala, and choose Pihatu among its keyboards.
+- **It shows up twice, or the full stop types a letter.** Choose *Repair* in Studio's settings, or the entry in the menu of the feather in Pihatu Mini.
 - **It does not work in an application that was already open.** Close the application and open it again.
-- **You cannot find a letter.** The typing guide has them all. It opens from the feather and from Studio.
+- **You cannot find a letter.** The typing guide has them all. It opens from the feather, and from Studio.
 - **You want another version.** Pihatu does not look for updates. Please visit its website now and then.
 
 ## Ask, or report a mistake

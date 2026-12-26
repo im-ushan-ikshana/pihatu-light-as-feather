@@ -4,8 +4,8 @@ use std::fmt::Display;
 
 use pihatu_core::Repaya;
 use pihatu_settings::account::TRAY_CLASS;
-use pihatu_settings::keyboard::{repaya, set_repaya};
-use pihatu_settings::{STARTUP, open_guide, open_studio};
+use pihatu_settings::keyboard::{self, repaya, set_repaya};
+use pihatu_settings::{STARTUP, has_studio, open_guide, open_studio};
 use windows::Win32::Foundation::*;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::Threading::CreateMutexW;
@@ -31,15 +31,17 @@ enum Command {
     Guide,
     ModernRepaya,
     Startup,
+    Keyboard,
     Exit,
 }
 
 impl Command {
-    const ALL: [Self; 5] = [
+    const ALL: [Self; 6] = [
         Self::Studio,
         Self::Guide,
         Self::ModernRepaya,
         Self::Startup,
+        Self::Keyboard,
         Self::Exit,
     ];
 
@@ -53,6 +55,7 @@ impl Command {
             Self::Guide => w!("Typing guide"),
             Self::ModernRepaya => w!("Modern repaya (කර්ම)"),
             Self::Startup => w!("Start with Windows"),
+            Self::Keyboard => w!("Switch on or repair the keyboard"),
             Self::Exit => w!("Exit"),
         }
     }
@@ -62,7 +65,16 @@ impl Command {
         match self {
             Self::ModernRepaya => Ok(repaya()? == Repaya::Modern),
             Self::Startup => STARTUP.is_on(),
-            Self::Studio | Self::Guide | Self::Exit => Ok(false),
+            Self::Studio | Self::Guide | Self::Keyboard | Self::Exit => Ok(false),
+        }
+    }
+
+    /// The keyboard list is something for Studio, if there is one.
+    fn is_offered(self, studio: bool) -> bool {
+        match self {
+            Self::Studio => studio,
+            Self::Keyboard => !studio,
+            _ => true,
         }
     }
 
@@ -224,11 +236,11 @@ fn on_icon_clicked(window: HWND) {
     }
 }
 
-fn build_menu() -> Result<HMENU> {
+fn build_menu(studio: bool) -> Result<HMENU> {
     // SAFETY: the menu is live and the labels are constants.
     unsafe {
         let menu = CreatePopupMenu()?;
-        for command in Command::ALL {
+        for command in Command::ALL.into_iter().filter(|c| c.is_offered(studio)) {
             if matches!(command, Command::ModernRepaya | Command::Exit) {
                 AppendMenuW(menu, MF_SEPARATOR, 0, None)?;
             }
@@ -240,14 +252,19 @@ fn build_menu() -> Result<HMENU> {
             )?;
         }
         // Bold, as is customary for the main thing one can do here.
-        SetMenuDefaultItem(menu, Command::Studio as u32, 0)?;
+        let main = if studio {
+            Command::Studio
+        } else {
+            Command::Guide
+        };
+        SetMenuDefaultItem(menu, main as u32, 0)?;
         Ok(menu)
     }
 }
 
 /// Shows the menu next to the pointer and waits for a choice.
 fn choose(window: HWND) -> Result<Option<Command>> {
-    let menu = build_menu()?;
+    let menu = build_menu(has_studio())?;
     let mut pointer = POINT::default();
     // SAFETY: `window` and `menu` are live, and `pointer` is a local.
     unsafe {
@@ -278,6 +295,14 @@ fn carry_out(command: Command, window: HWND) {
             })
         }),
         Command::Startup => STARTUP.is_on().and_then(|on| STARTUP.set(!on)),
+        Command::Keyboard => keyboard::add().map(|()| {
+            // There is nothing to see here otherwise, unlike in Studio.
+            say(
+                Some(window),
+                "Pihatu is under Win+Space now. Apps that are open may have to be restarted first.",
+                MB_ICONINFORMATION,
+            );
+        }),
         Command::Exit => {
             // SAFETY: `window` is ours, and this is the thread that created it.
             if let Err(error) = unsafe { DestroyWindow(window) } {
@@ -299,14 +324,13 @@ fn report_all(window: Option<HWND>, problems: &[pihatu_settings::Error]) {
 }
 
 fn report(window: Option<HWND>, error: &impl Display) {
+    say(window, &error.to_string(), MB_ICONWARNING);
+}
+
+fn say(window: Option<HWND>, text: &str, icon: MESSAGEBOX_STYLE) {
     // SAFETY: `window` is ours and the strings outlive the call.
     unsafe {
-        MessageBoxW(
-            window,
-            &HSTRING::from(error.to_string()),
-            TITLE,
-            MB_ICONWARNING | MB_SETFOREGROUND,
-        );
+        MessageBoxW(window, &HSTRING::from(text), TITLE, icon | MB_SETFOREGROUND);
     }
 }
 
@@ -316,17 +340,21 @@ mod tests {
 
     #[test]
     fn the_menu_offers_every_command() {
-        let menu = build_menu().unwrap();
-        for command in Command::ALL {
-            assert_eq!(Command::from_id(command as i32), Some(command));
-            // SAFETY: the menu is live.
-            let state = unsafe { GetMenuState(menu, command as u32, MF_BYCOMMAND) };
-            assert_ne!(state, u32::MAX, "{command:?} is missing");
-            assert_eq!(state & MF_CHECKED.0 != 0, command.is_on().unwrap());
+        for studio in [true, false] {
+            let menu = build_menu(studio).unwrap();
+            for command in Command::ALL {
+                assert_eq!(Command::from_id(command as i32), Some(command));
+                // SAFETY: the menu is live.
+                let state = unsafe { GetMenuState(menu, command as u32, MF_BYCOMMAND) };
+                let there = state != u32::MAX;
+                assert_eq!(there, command.is_offered(studio), "{command:?}");
+                assert!(!there || (state & MF_CHECKED.0 != 0) == command.is_on().unwrap());
+            }
+            // SAFETY: the menu is live, and not used again.
+            unsafe { DestroyMenu(menu) }.unwrap();
         }
+        assert!(!has_studio(), "it is not next to this test");
         assert_eq!(Command::from_id(0), None);
-        // SAFETY: the menu is live, and not used again.
-        unsafe { DestroyMenu(menu) }.unwrap();
     }
 
     #[test]
