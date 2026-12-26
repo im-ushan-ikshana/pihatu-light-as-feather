@@ -22,6 +22,7 @@
 
 [**Download**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#download) ·
 [**Website**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/) ·
+[**Online editor**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html) ·
 [**Typing guide**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html) ·
 [**Report an issue**](../../issues/new/choose) ·
 [**Contributing**](CONTRIBUTING.md) ·
@@ -63,6 +64,7 @@ you type.
   - [Studio sandbox](#studio-sandbox)
 - [Performance and size](#performance-and-size)
 - [Privacy and security](#privacy-and-security)
+  - [Protection against malicious input](#protection-against-malicious-input)
 - [Error handling](#error-handling)
 - [Building from source](#building-from-source)
   - [Linux](#linux)
@@ -127,7 +129,8 @@ letters select a related letter, such as `n` for න and `N` for ණ. Caps Lock 
 | `ammaa` | අම්මා | | `gnaanaya` | ඥානය |
 
 The [typing guide](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html) lists every letter. It is also
-available offline from the tray icon and from Studio.
+available offline from the tray icon and from Studio. To type without installing anything, use the
+[online editor](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html).
 
 ### Letters
 
@@ -414,11 +417,26 @@ of the keyboard. [Pihatu Mini](#editions) leaves Studio out.
 - **Buffers are erased** after every commit, reset, focus change and exit.
 - **Password fields are excluded**, as are fields that disable input methods and the secure desktop (UAC and sign-in).
 - **No administrator rights** are needed at run time, only to install, update and uninstall.
+- **Input is treated as untrusted.** See [below](#protection-against-malicious-input).
 - **`unsafe` code** is limited to the COM, Win32 and C interfaces, and every use is documented.
 
 > [!WARNING]
 > Pihatu cannot recognise a password field if the application does not mark it as one. Text that has been passed to an
 > application or to Windows is outside Pihatu's control.
+
+### Protection against malicious input
+
+| Input | Handling |
+| --- | --- |
+| Key presses | The engine accepts only the letters `A` to `Z` and `a` to `z`. All output comes from fixed tables: Sinhala letters, the zero-width joiner, and Latin letters without a Sinhala equivalent |
+| Emoji and other Unicode characters | Complete the current word and are passed to the application unchanged. Pihatu does not process them |
+| Length | All buffers have a fixed size. A word is limited to 32 keys |
+| Text in Studio, the typing demo and the online editor | Invisible characters are removed: control characters, bidirectional overrides ("Trojan Source"), zero-width characters, tag characters and excessive combining marks |
+| Text on the website | Inserted as text, never as HTML. A content security policy blocks inline scripts and all other origins |
+| Messages between the processes of Studio | Requests are one byte from a fixed list. Replies are limited in length and must be valid UTF-8 |
+
+The tests feed every Unicode character and 300,000 random key events to the engine and check its output. Characters that
+merely look alike, such as Latin and Cyrillic letters, are not filtered.
 
 Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
@@ -516,11 +534,12 @@ The test suite covers, among other things:
 - erasure of buffers in memory
 - the text service running against the Windows Text Services Framework, including password fields
 - attempts to escape the Studio sandbox through the network, files, the registry and other processes
+- hostile input: every Unicode character, random key events, and texts with hidden characters
 - consistency of the key map, the typing guide, the website and all examples with the engine
 
 ## Project status
 
-Current version: **0.1.5** ([changelog](CHANGELOG.md))
+Current version: **0.1.6** ([changelog](CHANGELOG.md))
 
 - [x] Keyboard for 64-bit and 32-bit Windows applications
 - [x] Pihatu Studio
@@ -544,7 +563,9 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## Legal
 
-Pihatu is released under the [MIT licence](LICENSE). See also the [terms of use](TERMS.md) and the
+Pihatu is open source software, released under the [MIT licence](LICENSE). It is provided "as is", without warranty. To
+the extent permitted by law, the contributors and code owners are not liable for errors or damage caused by the software.
+See also the [terms of use](TERMS.md) and the
 [privacy policy](PRIVACY.md).
 
 The licences of third-party components, including GPUI (Apache-2.0), are installed with Pihatu as

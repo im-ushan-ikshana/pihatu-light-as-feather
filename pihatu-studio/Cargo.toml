@@ -1,7 +1,7 @@
 [package]
 name = "pihatu-studio"
 description = "Pihatu's window: practise typing, look up letters, change settings"
-version = "0.1.5"
+version = "0.1.6"
 edition = "2024"
 license = "MIT"
 publish = false

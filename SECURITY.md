@@ -25,6 +25,7 @@ Examples of issues that are in scope:
 - Access to the network, files, the registry or other processes from within the Studio sandbox
 - Crashes or code execution in applications that load the keyboard
 - Privilege escalation through the installer or installed files
+- Characters or text that make Pihatu produce unexpected output, or that are executed or interpreted as HTML on the website
 
 ## Known limitations
 

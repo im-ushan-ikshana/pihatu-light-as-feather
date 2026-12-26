@@ -3,6 +3,23 @@
 All notable changes to Pihatu are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com), and the project follows [Semantic Versioning](https://semver.org).
 
+## [0.1.6] - 2026-12-26
+
+### Added
+
+- Online editor on the website, for texts of up to 10,000 characters.
+
+### Changed
+
+- New design of the website. The typing demo shows its limit and links to the online editor.
+- The terms of use state more clearly that Pihatu is open source, is provided without warranty, and that contributors
+  and code owners are not liable for errors or damage.
+
+### Security
+
+- The practice area of Studio and the typing demo accepted invisible characters, such as those that reverse the
+  direction of text. A shared filter now removes them. The keyboard itself was not affected.
+
 ## [0.1.5] - 2026-12-26
 
 ### Fixed
