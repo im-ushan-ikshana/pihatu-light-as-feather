@@ -94,10 +94,13 @@ contributing you agree that your work is published under the [MIT licence](LICEN
 
    Only a tag like this one, on `master`, starts the [build](.github/workflows/build.yml). Anything else is ignored, and
    so is a tag that does not match the version.
-5. Download the installers from the draft of the release. Install them over the previous version, type in a few
-   applications, change from one edition to the other, and remove it again.
-6. Publish the draft, and put the artifact `website` on the server. It contains these installers and their checksums, so
-   take that and not the folder `web` from the source.
+5. The build makes both installers and the website. As soon as it is through, the [website](.github/workflows/website.yml)
+   goes online by itself, with these installers. The same installers are in the draft of the release: install them over
+   the previous version, type in a few applications, change from one edition to the other, and remove it again.
+6. Publish the draft.
 
-If the variable `SITE_ADDRESS` is set in the repository's settings (*Secrets and variables*, *Actions*, *Variables*), the
-website knows where it is, and comes with a sitemap and whole addresses for search engines and messengers.
+The website only ever moves on to a newer version. Running an old build again does not bring the old one back.
+
+Where the website is, the build learns from GitHub Pages, also if that changes to a domain of its own. As long as the
+repository is private, the website does not link to it, since nobody could follow. The first version tagged after it has
+become public does.
