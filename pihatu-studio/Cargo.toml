@@ -1,0 +1,55 @@
+[package]
+name = "pihatu-studio"
+description = "Pihatu's window: practise typing, look up letters, change settings"
+version = "0.1.2"
+edition = "2024"
+license = "MIT"
+publish = false
+# Once this is set, Studio shows it as the address to visit for updates and help, and the website
+# links to it. `tools/site.ps1` can set both.
+# repository = "https://github.com/…"
+# Where the website is. Search engines and links in messengers need to know.
+# homepage = "https://…"
+
+# A workspace of its own, and so a lockfile of its own: GPUI brings some 250 crates, none of
+# which have any business near the keyboard.
+[workspace]
+
+[target.'cfg(windows)'.dependencies]
+gpui = { version = "0.3", default-features = false }
+gpui_platform_windows = { version = "0.3", default-features = false, features = ["d3d11"] }
+pihatu-core = { path = "../pihatu-core" }
+pihatu-settings = { path = "../pihatu-settings" }
+zeroize = { version = "1.9", default-features = false, features = ["alloc"] }
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.101"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Isolation",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+embed-resource = "3"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
