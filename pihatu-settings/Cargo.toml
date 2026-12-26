@@ -7,8 +7,10 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
-[target.'cfg(windows)'.dependencies]
+[dependencies]
 pihatu-core.workspace = true
+
+[target.'cfg(windows)'.dependencies]
 windows-registry = "0.101"
 
 [target.'cfg(windows)'.dependencies.windows]

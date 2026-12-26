@@ -8,8 +8,6 @@
 //!
 //! These are checked in, and this test fails when they are out of date.
 
-#![cfg(windows)]
-
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 
