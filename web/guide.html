@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Self-contained file. The policy blocks scripts and all external requests. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Singlish typing chart: every Sinhala letter and its keys</title>
@@ -98,6 +98,13 @@ footer { padding: 2.5rem 0 3rem; color: var(--quiet); font-size: 0.9rem; }
   .letters { grid-template-columns: repeat(8, 1fr); }
   .words { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Colours and typeface of the website */
+@font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-latin.woff2) format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-sinhala.woff2) format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0D81-0DF4, U+200C-200D, U+25CC; }
+:root { --page: #fffafb; --text: #35091b; --quiet: #7a5262; --line: #35091b24; --soft: #f7e9ee; --card: #ffffff; --accent: #99184a; --sinhala: Yaldevi, "Nirmala UI", sans-serif; --latin: Yaldevi, "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --page: #1c0610; --text: #f9e8ee; --quiet: #cda6b4; --line: #ffffff24; --soft: #3a1024; --card: #280a18; --accent: #3ee9d2; } }
+body { font-size: 1.0625rem; } h1 { font-weight: 300; } .letters li, .rules article { border-radius: 0.9rem; }
 </style>
 </head>
 <body>
@@ -128,7 +135,7 @@ footer { padding: 2.5rem 0 3rem; color: var(--quiet); font-size: 0.9rem; }
 </svg>
     <div>
       <h1>Pihatu typing guide <span lang="si">පිහාටු</span></h1>
-      <p>Type Sinhala the way it sounds, in Latin letters. This page lists every letter and the keys that make it. <a style="color: inherit" href="index.html">Download Pihatu</a></p>
+      <p>Type Sinhala the way it sounds, in Latin letters. This page lists every letter and the keys that make it. <a style="color: var(--accent)" href="editor.html">Type online</a> or <a style="color: var(--accent)" href="index.html#download">download Pihatu</a>.</p>
     </div>
   </div>
 </header>

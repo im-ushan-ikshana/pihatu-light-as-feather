@@ -36,7 +36,7 @@
     "description": "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and never stores what you type.",
     "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Sinhala keyboard",
     "operatingSystem": "Windows 10, Windows 11", "processorRequirements": "x64",
-    "softwareVersion": "0.1.5", "datePublished": "2026-12-26", "fileSize": "5.3 MB", "downloadUrl": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/download/Pihatu-0.1.5-x64.msi",
+    "softwareVersion": "0.1.6", "datePublished": "2026-12-26", "fileSize": "5.3 MB", "downloadUrl": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/download/Pihatu-0.1.6-x64.msi",
     "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
     "license": "https://opensource.org/license/mit", "inLanguage": ["en", "si"],
     "featureList": ["Singlish typing, by sound", "Works offline", "No typing history", "Sinhala Unicode", "Practice window and key map"],
@@ -47,7 +47,8 @@
     "@type": "FAQPage", "@id": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#questions", "isPartOf": {"@id": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/#website"}, "mainEntity": [
       {"@type": "Question", "name": "How do I type Sinhala on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Install Pihatu, press the Windows key and Space, and select Pihatu. Then type phonetically in Latin letters: mata becomes මට and kohomadha becomes කොහොමද. Pihatu supports Windows 10 and 11."}},
       {"@type": "Question", "name": "What is Singlish typing?", "acceptedAnswer": {"@type": "Answer", "text": "Singlish typing means writing Sinhala by sound with Latin letters. For example, t is ට, th is ත, d is ඩ and dh is ද. Pihatu converts it to Unicode Sinhala as you type, so the text can be read on any device."}},
-      {"@type": "Question", "name": "Is Pihatu free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is released under the MIT licence."}},
+      {"@type": "Question", "name": "Is Pihatu free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is open source under the MIT licence and provided without warranty."}},
+      {"@type": "Question", "name": "Can I type Sinhala online without installing anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The online editor on this website converts Singlish to Sinhala in your browser. You can copy the text or save it as a file. Nothing you type is uploaded."}},
       {"@type": "Question", "name": "What is Pihatu Mini?", "acceptedAnswer": {"@type": "Answer", "text": "Pihatu Mini contains the keyboard and the tray icon, but not Pihatu Studio, the app for practising and settings. Typing is identical in both editions. You can switch at any time by installing the other edition. Your settings are kept."}},
       {"@type": "Question", "name": "Does it work without the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pihatu never connects to the internet. It does not store or transmit what you type, and it is inactive in password fields."}},
       {"@type": "Question", "name": "Do I need to learn a Sinhala keyboard layout?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pihatu uses the keys of a standard English keyboard. If you prefer the Wijesekara layout, you can use the one included in Windows alongside Pihatu."}},
@@ -69,10 +70,11 @@
 <header class="top">
   <a class="home" href="index.html"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</a>
   <nav aria-label="Website"><ul>
+    <li><a href="editor.html">Online editor</a></li>
     <li><a href="guide.html">Typing guide</a></li>
-    <li><a href="privacy.html">Privacy</a></li>
     <li><a href="help.html">Support</a></li>
   </ul></nav>
+  <a class="button small" href="index.html#download">Download</a>
 </header>
 <!-- /top -->
 <div class="fall" aria-hidden="true"><canvas class="shade" width="100" height="100"></canvas><canvas class="feather" width="800" height="800"></canvas></div>
@@ -86,11 +88,14 @@
   <p class="lead">Pihatu is a free Sinhala keyboard for Windows. Type in Singlish and get <span lang="si">සිංහල</span> in any app.</p>
   <div class="try">
     <output id="sinhala" for="latin" lang="si">ඔයාට කොහොමද</output>
-    <label for="latin">Try it here. This demo uses the same engine as the keyboard.</label>
-    <input id="latin" type="text" value="oyaata kohomadha" maxlength="120" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+    <div class="field">
+      <input id="latin" type="text" value="oyaata kohomadha" maxlength="60" aria-describedby="count" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <span id="count">16 / 60</span>
+    </div>
+    <p><label for="latin">Short live demo, up to 60 characters.</label> <a href="editor.html">Write longer texts in the online editor</a></p>
   </div>
-  <p class="get"><a class="button" href="download/Pihatu-0.1.5-x64.msi" data-msi download>Download for Windows</a> <span>Free for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
-  <p class="mini">Also available: <a href="download/Pihatu-Mini-0.1.5-x64.msi" data-msi download>Pihatu Mini</a>, the keyboard without Pihatu Studio, <span data-mini-size>1.1</span> MB</p>
+  <p class="get"><a class="button" href="download/Pihatu-0.1.6-x64.msi" data-msi download>Download for Windows</a> <span>Free for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
+  <p class="terms">Open source under the <a href="licence.html">MIT licence</a>. Provided without warranty or liability.</p>
 </section>
 
 <section class="ear" data-feather="84 47 58">
@@ -130,12 +135,22 @@
   <h2>What you type stays private</h2>
   <p class="lead">Pihatu works entirely offline and does not store what you type.</p>
   <ul class="promises">
-    <li><h3>No network access</h3><p>No update checks, no telemetry and no accounts. The keyboard contains no networking code.</p></li>
-    <li><h3>No typing history</h3><p>Only the current word is kept in memory. It is erased as soon as it is completed.</p></li>
-    <li><h3>Password fields excluded</h3><p>Pihatu is inactive in password and PIN fields and on the Windows sign-in screen.</p></li>
-    <li><h3>Open source</h3><p>Pihatu is released under the MIT licence.</p></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M2.500 9.500a14 14 0 0 1 4.500-2.800M10.500 5.600A14 14 0 0 1 21.500 9.500M6 13a9 9 0 0 1 3.200-2M14.500 11.200A9 9 0 0 1 18 13M9.500 16.500a4 4 0 0 1 5 0M12 20v.1"/></svg><h3>No network access</h3><p>No update checks, no telemetry and no accounts. The keyboard contains no networking code.</p></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.600-5.900M20 3.500v4h-4M12 8v4.500l3 1.500"/></svg><h3>No typing history</h3><p>Only the current word is kept in memory. It is erased as soon as it is completed.</p></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 11h13v9h-13ZM8.500 11V8a3.500 3.500 0 0 1 7 0v3M12 14.500v2"/></svg><h3>Password fields excluded</h3><p>Pihatu is inactive in password and PIN fields and on the Windows sign-in screen.</p></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500 19.500 6v6c0 4.500-3.200 7.200-7.500 8.700C7.700 19.200 4.500 16.500 4.500 12V6ZM8.700 12l2.300 2.300 4.300-4.500"/></svg><h3>Protected input</h3><p>The keyboard converts only the letters A to Z. Emoji and all other characters pass through unchanged.</p></li>
   </ul>
   <p class="more"><a href="privacy.html">Read the privacy policy</a></p>
+</section>
+
+<section class="open" id="open-source" data-feather="85 27 34">
+  <h2>Open source and free of charge</h2>
+  <p class="lead">Pihatu is developed by volunteers and published under the MIT licence.</p>
+  <ul class="cards">
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg><h3>MIT licence</h3><p>You may use, modify and share Pihatu free of charge, for private and commercial purposes.</p><p><a href="licence.html">Read the licence</a></p></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.500H3ZM12 10v4M12 16.900v.1"/></svg><h3>No warranty, no liability</h3><p>Pihatu is provided “as is”. The contributors and code owners are not liable for errors, data loss or other damage caused by the software.</p><p><a href="terms.html">Read the terms of use</a></p></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 6.800a4.500 4.500 0 0 1 8 2.700C20 15.300 12 20 12 20Z"/></svg><h3>Contributions welcome</h3><p>Report a problem, suggest an improvement or contribute code. Every report helps.</p><p><a href="help.html">Get involved</a></p></li>
+  </ul>
 </section>
 
 <section class="asked" id="questions" data-feather="83 46 42">
@@ -146,7 +161,9 @@
     <h3>What is Singlish typing?</h3>
     <p>Singlish typing means writing Sinhala by sound with Latin letters. For example, t is ට, th is ත, d is ඩ and dh is ද. Pihatu converts it to Unicode Sinhala as you type, so the text can be read on any device.</p>
     <h3>Is Pihatu free?</h3>
-    <p>Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is released under the MIT licence.</p>
+    <p>Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is open source under the MIT licence and provided without warranty.</p>
+    <h3>Can I type Sinhala online without installing anything?</h3>
+    <p>Yes. The online editor on this website converts Singlish to Sinhala in your browser. You can copy the text or save it as a file. Nothing you type is uploaded.</p>
     <h3>What is Pihatu Mini?</h3>
     <p>Pihatu Mini contains the keyboard and the tray icon, but not Pihatu Studio, the app for practising and settings. Typing is identical in both editions. You can switch at any time by installing the other edition. Your settings are kept.</p>
     <h3>Does it work without the internet?</h3>
@@ -180,30 +197,54 @@
     <li><h3>Press <kbd>Win</kbd> + <kbd>Space</kbd></h3><p>Select Pihatu from the list. Restart apps that were already open.</p></li>
     <li><h3>Start typing</h3><p>Type by sound in any app. Use the same shortcut to switch back to your other keyboard.</p></li>
   </ol>
-  <p class="get"><a class="button" href="download/Pihatu-0.1.5-x64.msi" data-msi download>Download Pihatu <span data-version>0.1.5</span></a> <span>Free for Windows 10 and 11, <span data-size>5.3</span> MB</span></p>
-  <p class="mini">Also available: <a href="download/Pihatu-Mini-0.1.5-x64.msi" data-msi download>Pihatu Mini</a>, the keyboard without Pihatu Studio, <span data-mini-size>1.1</span> MB</p>
+  <div class="editions">
+    <article class="main">
+      <h3>Pihatu <span data-version>0.1.6</span></h3>
+      <p>The keyboard with everything around it.</p>
+      <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Sinhala keyboard for all apps</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Tray icon and typing guide</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Pihatu Studio: practice, key map, settings</li></ul>
+      <p><a class="button" href="download/Pihatu-0.1.6-x64.msi" data-msi download>Download</a> <span><span data-size>5.3</span> MB</span></p>
+    </article>
+    <article>
+      <h3>Pihatu Mini</h3>
+      <p>Only what you need for typing.</p>
+      <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Sinhala keyboard for all apps</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500 10 17.500 19.500 7"/></svg>Tray icon and typing guide</li></ul>
+      <p><a class="button quiet-button" href="download/Pihatu-Mini-0.1.6-x64.msi" data-msi download>Download</a> <span><span data-mini-size>1.1</span> MB</span></p>
+    </article>
+  </div>
   <details>
     <summary>Windows shows an “unknown publisher” warning</summary>
     <p>The installers are not code-signed yet. To verify a download, run <code>Get-FileHash</code> on the file in PowerShell and compare the result with its SHA-256 checksum:</p>
-    <p>Pihatu:<br><code data-hash>D07E08675F2A9F0E6106295033C963A55ECA8F8DF4784D8F5C35C20C713AF3C1</code></p>
-    <p>Pihatu Mini:<br><code data-mini-hash>4A1BE94555965CAA8904E52011C234DC6F6EBA19AD902CC8E26742A00EB59C7E</code></p>
+    <p>Pihatu:<br><code data-hash>85F37B7420A9FBCECE5157C730B7F49BEF57E7CA0D8C97D014C4B5E2D418AA29</code></p>
+    <p>Pihatu Mini:<br><code data-mini-hash>23DBBD702B3CC54D1E1C3FAE3B299128DCE4FED4A53AAE48C902439044B70A62</code></p>
   </details>
 </section>
 </main>
 <!-- bottom -->
 <footer class="bottom">
-  <nav aria-label="Legal and help"><ul>
-    <li><a href="help.html">Support</a></li>
+  <div class="about">
+    <p class="home"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</p>
+    <p>Pihatu is open source software under the <a href="licence.html">MIT licence</a>. It is provided “as is”, without warranty. The contributors and code owners are not liable for errors or damage caused by the software.</p>
+  </div>
+  <nav aria-label="Product"><h2>Product</h2><ul>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="editor.html">Online editor</a></li>
+    <li><a href="guide.html">Typing guide</a></li>
+  </ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul>
+    <li><a href="licence.html">MIT licence</a></li>
     <li><a href="terms.html">Terms of use</a></li>
     <li><a href="privacy.html">Privacy policy</a></li>
-    <li><a href="licence.html">Licence</a></li>
-    <li><a href="conduct.html">Code of conduct</a></li>
-    <li><a href="security.html">Security</a></li>
   </ul></nav>
-  <p>© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
+  <nav aria-label="Project"><h2>Project</h2><ul>
+    <li><a href="help.html">Support</a></li>
+    <li><a href="security.html">Security</a></li>
+    <li><a href="conduct.html">Code of conduct</a></li>
+  </ul></nav>
+  <p class="small-print">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
 </footer>
 <!-- /bottom -->
 <script src="assets/engine.js" defer></script>
+<script src="assets/pihatu.js" defer></script>
 <script src="assets/landing.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>

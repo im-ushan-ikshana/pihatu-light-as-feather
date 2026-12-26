@@ -4,69 +4,48 @@
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* ---- Typing demo: the Pihatu engine compiled to WebAssembly ---- */
+/* ---- Header: solid background after scrolling ---- */
 (() => {
-  const input = document.getElementById("latin");
-  const output = document.getElementById("sinhala");
-  if (!input || typeof PIHATU_ENGINE !== "string" || !window.WebAssembly) return;
-
-  const code = Uint8Array.from(atob(PIHATU_ENGINE), c => c.charCodeAt(0));
-  WebAssembly.instantiate(code, {}).then(({ instance }) => {
-    const pihatu = instance.exports;
-    const engine = pihatu.pihatu_new();
-    // Layout of PihatuOutput, see pihatu-ffi/include/pihatu.h.
-    const SIZE = 289;
-    const answer = pihatu.memory.grow(1) * 65536;
-    const read = at => {
-      const bytes = new Uint8Array(pihatu.memory.buffer, at, SIZE);
-      return new TextDecoder().decode(bytes.subarray(0, bytes.indexOf(0)));
-    };
-
-    /** Returns the committed text and the word in progress. */
-    const type = keys => {
-      let done = "";
-      pihatu.pihatu_reset(engine);
-      for (const key of keys) {
-        const point = key.codePointAt(0);
-        const used = point < 128 && pihatu.pihatu_process_key(engine, point, 0, answer);
-        if (point >= 128) pihatu.pihatu_flush(engine, answer);
-        done += read(answer) + (used ? "" : key);
-      }
-      const word = keys.length ? read(answer + SIZE) : "";
-      pihatu.pihatu_output_clear(answer);
-      return [done, word];
-    };
-    const show = () => {
-      const [done, word] = type(input.value);
-      const underlined = document.createElement("u");
-      underlined.textContent = word;
-      output.replaceChildren(done, underlined);
-    };
-
-    let demo = !calm.matches;
-    const taken = () => { if (demo) { demo = false; input.value = ""; } show(); };
-    input.addEventListener("focus", taken);
-    input.addEventListener("input", () => { demo = false; show(); });
-    show();
-
-    // Automatic demo until the user focuses the input.
-    const lines = ["shrii laxkaa", "mata sixhala puluvan", "oyaata kohomadha"];
-    const pause = ms => new Promise(done => setTimeout(done, ms));
-    (async () => {
-      await pause(2600);
-      for (let i = 0; demo; i = (i + 1) % lines.length) {
-        const line = lines[i];
-        for (let n = 0; n <= line.length && demo; n++) {
-          input.value = line.slice(0, n);
-          show();
-          await pause(n ? 85 + Math.random() * 90 : 350);
-        }
-        // Pause while the demo is not visible.
-        do await pause(2600); while (demo && (document.hidden || output.getBoundingClientRect().bottom < 0));
-      }
-    })();
-  }).catch(() => { /* Keep the static example. */ });
+  const header = document.querySelector(".top");
+  const update = () => header.classList.toggle("raised", scrollY > 30);
+  addEventListener("scroll", update, { passive: true });
+  update();
 })();
+
+/* ---- Typing demo ---- */
+loadedPihatu.then(pihatu => {
+  const input = document.getElementById("latin"), output = document.getElementById("sinhala");
+  const count = document.getElementById("count");
+  const show = () => {
+    const [text, removed] = pihatu.clean(input.value);
+    if (removed) input.value = text;
+    showSinhala(output, pihatu.convert(text));
+    count.textContent = `${text.length} / ${input.maxLength}`;
+    count.classList.toggle("full", text.length >= input.maxLength);
+  };
+
+  let demo = !calm.matches;
+  input.addEventListener("focus", () => { if (demo) { demo = false; input.value = ""; } show(); });
+  input.addEventListener("input", () => { demo = false; show(); });
+  show();
+
+  // Automatic demo until the user focuses the input.
+  const lines = ["shrii laxkaa", "mata sixhala puluvan", "oyaata kohomadha"];
+  const pause = ms => new Promise(done => setTimeout(done, ms));
+  (async () => {
+    await pause(2600);
+    for (let i = 0; demo; i = (i + 1) % lines.length) {
+      const line = lines[i];
+      for (let n = 0; n <= line.length && demo; n++) {
+        input.value = line.slice(0, n);
+        show();
+        await pause(n ? 85 + Math.random() * 90 : 350);
+      }
+      // Pause while the demo is not visible.
+      do await pause(2600); while (demo && (document.hidden || output.getBoundingClientRect().bottom < 0));
+    }
+  })();
+}).catch(() => { /* Keep the static example. */ });
 
 /* ---- Feather animation ----
    Two image sequences: "fall" follows the scroll position until the feather is hidden behind the

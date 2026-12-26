@@ -11,17 +11,16 @@
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 
-use pihatu_core::{Engine, Key, Modifiers, Repaya};
+use pihatu_core::{Engine, Key, Kind, Modifiers, Repaya, mappings};
 use pihatu_settings::legal::{Block, Span, blocks, spans};
 
 struct Page {
     source: &'static str,
     file: &'static str,
     title: &'static str,
-    /// What it is called in the row at the bottom.
-    short: &'static str,
     description: &'static str,
-    /// Something to say on the website only.
+    /// Text for the website only, before and after that of the source.
+    before: &'static str,
     also: &'static str,
 }
 
@@ -30,32 +29,36 @@ const PAGES: [Page; 6] = [
         source: "SUPPORT.md",
         file: "help.html",
         title: "Support",
-        short: "Support",
         description: "Troubleshooting for Pihatu, and how to report a problem or contact the maintainers.",
+        before: "",
         also: "",
     },
     Page {
         source: "TERMS.md",
         file: "terms.html",
         title: "Terms of use",
-        short: "Terms of use",
         description: "Terms of use for the Pihatu software, its website and the project's spaces.",
+        before: "",
         also: "",
     },
     Page {
         source: "PRIVACY.md",
         file: "privacy.html",
         title: "Privacy policy",
-        short: "Privacy policy",
         description: "Pihatu does not collect personal data. How the software and the website handle data.",
+        before: "",
         also: "",
     },
     Page {
         source: "LICENSE",
         file: "licence.html",
         title: "Licence",
-        short: "Licence",
         description: "Pihatu is released under the MIT licence. Licence text and third-party software.",
+        before: "**Summary:** Pihatu is open source software. The MIT licence allows you to use, copy, \
+                 modify and distribute it free of charge, for private and commercial purposes. Pihatu \
+                 is provided without warranty. The contributors and code owners are not liable for \
+                 errors, data loss or other damage caused by the software. The licence text below is \
+                 legally binding.\n\n## MIT licence\n\n",
         also: "## Third-party software\n\n\
                The licence notices of all third-party components are installed with Pihatu in the \
                file THIRD-PARTY-NOTICES.txt.\n\n\
@@ -67,16 +70,16 @@ const PAGES: [Page; 6] = [
         source: "CODE_OF_CONDUCT.md",
         file: "conduct.html",
         title: "Code of conduct",
-        short: "Code of conduct",
         description: "Standards for participation in the Pihatu project, and how to report violations.",
+        before: "",
         also: "",
     },
     Page {
         source: "SECURITY.md",
         file: "security.html",
         title: "Security policy",
-        short: "Security",
         description: "How to report a security vulnerability in Pihatu, the scope, and known limitations.",
+        before: "",
         also: "",
     },
 ];
@@ -163,8 +166,8 @@ fn anchor(heading: &str) -> String {
 
 fn top(current: &str) -> String {
     let mut entries = vec![
+        ("editor.html", "Online editor"),
         ("guide.html", "Typing guide"),
-        ("privacy.html", "Privacy"),
         ("help.html", "Support"),
     ];
     let source = repository();
@@ -180,20 +183,73 @@ fn top(current: &str) -> String {
         };
         let _ = writeln!(html, "    <li><a href=\"{to}\"{here}>{label}</a></li>");
     }
-    html + "  </ul></nav>\n</header>"
+    html + "  </ul></nav>\n  <a class=\"button small\" href=\"index.html#download\">Download</a>\n</header>"
 }
 
 fn bottom() -> String {
-    let mut html =
-        String::from("<footer class=\"bottom\">\n  <nav aria-label=\"Legal and help\"><ul>\n");
-    for page in &PAGES {
-        let _ = writeln!(
-            html,
-            "    <li><a href=\"{}\">{}</a></li>",
-            page.file, page.short
-        );
+    let mut project = vec![
+        ("help.html", "Support"),
+        ("security.html", "Security"),
+        ("conduct.html", "Code of conduct"),
+    ];
+    let source = repository();
+    project.extend(source.as_deref().map(|source| (source, "Source code")));
+    let columns = [
+        (
+            "Product",
+            vec![
+                ("index.html#download", "Download"),
+                ("editor.html", "Online editor"),
+                ("guide.html", "Typing guide"),
+            ],
+        ),
+        (
+            "Legal",
+            vec![
+                ("licence.html", "MIT licence"),
+                ("terms.html", "Terms of use"),
+                ("privacy.html", "Privacy policy"),
+            ],
+        ),
+        ("Project", project),
+    ];
+    let mut html = String::from(
+        "<footer class=\"bottom\">\n  <div class=\"about\">\n    <p class=\"home\"><img src=\"assets/images/pihatu.svg\" width=\"38\" height=\"38\" alt=\"\">Pihatu</p>\n    <p>Pihatu is open source software under the <a href=\"licence.html\">MIT licence</a>. It is provided “as is”, without warranty. The contributors and code owners are not liable for errors or damage caused by the software.</p>\n  </div>\n",
+    );
+    for (name, links) in columns {
+        let _ = writeln!(html, "  <nav aria-label=\"{name}\"><h2>{name}</h2><ul>");
+        for (to, label) in links {
+            let _ = writeln!(html, "    <li><a href=\"{to}\">{label}</a></li>");
+        }
+        html += "  </ul></nav>\n";
     }
-    html + "  </ul></nav>\n  <p>© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>\n</footer>"
+    html + "  <p class=\"small-print\">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>\n</footer>"
+}
+
+/// All letters with their keys, for inserting them in the online editor.
+fn palette() -> String {
+    let mut html = String::new();
+    for (kind, name) in [
+        (Kind::Vowel, "Vowels"),
+        (Kind::Consonant, "Consonants"),
+        (Kind::Prenasalised, "Prenasalised"),
+        (Kind::Sign, "Signs"),
+    ] {
+        let mut seen = std::collections::HashSet::new();
+        let _ = writeln!(html, "    <h3>{name}</h3>\n    <div class=\"keys\">");
+        for mapping in mappings().filter(|mapping| mapping.kind == kind) {
+            if seen.insert(mapping.letter) {
+                let keys = [mapping.keys.0, mapping.keys.1].concat();
+                let _ = writeln!(
+                    html,
+                    "      <button type=\"button\" data-keys=\"{keys}\"><b lang=\"si\">{}</b><kbd>{keys}</kbd></button>",
+                    mapping.letter
+                );
+            }
+        }
+        html += "    </div>\n";
+    }
+    html
 }
 
 struct Head<'a> {
@@ -208,6 +264,11 @@ const FRONT: (&str, &str) = (
     "Pihatu: free Sinhala keyboard for Windows (Singlish typing)",
     "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that \
      works offline and never stores what you type.",
+);
+const EDITOR: (&str, &str) = (
+    "Type Sinhala online: Singlish to Sinhala converter",
+    "Free online editor: type or paste Singlish and get Unicode Sinhala. Copy the text or save it as \
+     a file. It runs in your browser, and nothing is uploaded.",
 );
 const GUIDE: (&str, &str) = (
     "Singlish typing chart: every Sinhala letter and its keys",
@@ -388,7 +449,7 @@ fn sitemap() -> Option<String> {
     let mut xml = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
-    for file in ["index.html", "guide.html"]
+    for file in ["index.html", "editor.html", "guide.html"]
         .into_iter()
         .chain(PAGES.iter().map(|page| page.file))
     {
@@ -424,8 +485,10 @@ fn for_language_models(front: &str) -> String {
     };
     let _ = write!(
         text,
-        "\n## Pages\n\n- [Front page]({}): what Pihatu is, a box to try it, and the downloads\n- [Typing guide]({}): {}\n",
+        "\n## Pages\n\n- [Front page]({}): what Pihatu is, a box to try it, and the downloads\n- [Online editor]({}): {}\n- [Typing guide]({}): {}\n",
         link("index.html"),
+        link("editor.html"),
+        EDITOR.1,
         link("guide.html"),
         GUIDE.1
     );
@@ -477,13 +540,23 @@ fn guide() -> String {
         ("<title>Pihatu typing guide</title>", format!("{head}\n{ICONS}")),
         (
             "and the keys that make it.</p>",
-            "and the keys that make it. <a style=\"color: inherit\" href=\"index.html\">Download Pihatu</a></p>".to_owned(),
+            "and the keys that make it. <a style=\"color: var(--accent)\" href=\"editor.html\">Type online</a> or <a style=\"color: var(--accent)\" href=\"index.html#download\">download Pihatu</a>.</p>".to_owned(),
         ),
         (
             "It is stored on your computer and does not load content from the internet.",
             "It does not load content from third parties.".to_owned(),
         ),
-        ("default-src 'none'; style-src", "default-src 'none'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src".to_owned()),
+        (
+            "</style>",
+            "\n/* Colours and typeface of the website */\n\
+             @font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-latin.woff2) format(\"woff2\"); font-weight: 200 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }\n\
+             @font-face { font-family: Yaldevi; src: url(assets/fonts/yaldevi-sinhala.woff2) format(\"woff2\"); font-weight: 200 700; font-display: swap; unicode-range: U+0D81-0DF4, U+200C-200D, U+25CC; }\n\
+             :root { --page: #fffafb; --text: #35091b; --quiet: #7a5262; --line: #35091b24; --soft: #f7e9ee; --card: #ffffff; --accent: #99184a; --sinhala: Yaldevi, \"Nirmala UI\", sans-serif; --latin: Yaldevi, \"Segoe UI\", system-ui, sans-serif; }\n\
+             @media (prefers-color-scheme: dark) { :root { --page: #1c0610; --text: #f9e8ee; --quiet: #cda6b4; --line: #ffffff24; --soft: #3a1024; --card: #280a18; --accent: #3ee9d2; } }\n\
+             body { font-size: 1.0625rem; } h1 { font-weight: 300; } .letters li, .rules article { border-radius: 0.9rem; }\n\
+             </style>".to_owned(),
+        ),
+        ("default-src 'none'; style-src", "default-src 'none'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src".to_owned()),
     ] {
         assert_eq!(html.matches(from).count(), 1, "{from}");
         html = html.replace(from, &to);
@@ -492,7 +565,7 @@ fn guide() -> String {
 }
 
 fn page(page: &Page) -> String {
-    let source = format!("{}\n\n{}", read(page.source), page.also);
+    let source = format!("{}{}\n\n{}", page.before, read(page.source), page.also);
     let (mut text, mut inside, mut list) = (String::new(), String::new(), false);
     for block in blocks(&source) {
         let item = matches!(block, Block::Item(_));
@@ -541,26 +614,63 @@ fn page(page: &Page) -> String {
     html
 }
 
-/// The front page is written by hand, but for these three.
+/// Fills in the generated parts of a page that is otherwise written by hand.
+fn by_hand(file: &str, parts: &[(&str, String)]) -> String {
+    let mut html = read(&format!("web/{file}"));
+    for (name, content) in parts {
+        let (from, to) = (format!("<!-- {name} -->\n"), format!("<!-- /{name} -->"));
+        let start = html.find(&from).unwrap() + from.len();
+        let end = html.find(&to).unwrap();
+        html.replace_range(start..end, &format!("{}\n", content.trim_end()));
+    }
+    html
+}
+
 fn front() -> String {
-    let mut html = read("web/index.html");
+    let facts = facts(&read("web/index.html"));
     let head = head(&Head {
         file: "index.html",
         title: FRONT.0,
         description: FRONT.1,
-        facts: facts(&html),
+        facts,
     });
-    for (name, content) in [
-        ("meta", format!("{head}\n{ICONS}")),
-        ("top", top("index.html")),
-        ("bottom", bottom()),
-    ] {
-        let (from, to) = (format!("<!-- {name} -->\n"), format!("<!-- /{name} -->"));
-        let start = html.find(&from).unwrap() + from.len();
-        let end = html.find(&to).unwrap();
-        html.replace_range(start..end, &format!("{content}\n"));
-    }
-    html
+    by_hand(
+        "index.html",
+        &[
+            ("meta", format!("{head}\n{ICONS}")),
+            ("top", top("index.html")),
+            ("bottom", bottom()),
+        ],
+    )
+}
+
+fn editor() -> String {
+    let facts = format!(
+        r##"{{"@context": "https://schema.org", "@graph": [
+{},
+{{"@type": "WebApplication", "name": "Pihatu online editor", "url": {}, "description": {},
+  "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and WebAssembly",
+  "isAccessibleForFree": true, "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, "inLanguage": ["en", "si"]}}
+]}}"##,
+        trail("editor.html", "Online editor"),
+        json(&whole("editor.html")),
+        json(EDITOR.1)
+    );
+    let head = head(&Head {
+        file: "editor.html",
+        title: EDITOR.0,
+        description: EDITOR.1,
+        facts,
+    });
+    by_hand(
+        "editor.html",
+        &[
+            ("meta", format!("{head}\n{ICONS}")),
+            ("top", top("editor.html")),
+            ("letters", palette()),
+            ("bottom", bottom()),
+        ],
+    )
 }
 
 #[test]
@@ -570,6 +680,7 @@ fn the_website_is_up_to_date() {
         PAGES.iter().map(|p| (p.file, Some(page(p)))).collect();
     files.extend([
         ("guide.html", Some(guide())),
+        ("editor.html", Some(editor())),
         ("robots.txt", Some(robots())),
         ("sitemap.xml", sitemap()),
         ("llms.txt", Some(for_language_models(&front))),
@@ -597,7 +708,7 @@ fn the_website_is_up_to_date() {
 fn titles_and_descriptions_fit() {
     let mut seen = std::collections::HashSet::new();
     let texts = PAGES.iter().map(|page| (page.title, page.description));
-    for (title, description) in texts.chain([FRONT, GUIDE]) {
+    for (title, description) in texts.chain([FRONT, GUIDE, EDITOR]) {
         assert!(title.chars().count() <= 60, "{title}");
         assert!(
             (50..=160).contains(&description.chars().count()),
@@ -662,8 +773,8 @@ fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
     }
     assert_eq!(
         pages,
-        PAGES.len() + 3,
-        "the front page, the guide and the 404 page are there, too"
+        PAGES.len() + 4,
+        "front page, editor, guide and 404 page"
     );
 }
 
@@ -698,4 +809,58 @@ fn the_examples_are_right() {
         examples += 1;
     }
     assert!(examples >= 10, "found only {examples}");
+}
+
+/// Text that visitors type or paste must never become markup or code, and must not leave the
+/// page: the scripts do not use anything that could make that happen.
+#[test]
+fn the_scripts_treat_text_as_text() {
+    for file in ["site.js", "editor.js", "pihatu.js"] {
+        let script = read(&format!("web/assets/{file}"));
+        for forbidden in [
+            "innerHTML",
+            "outerHTML",
+            "insertAdjacentHTML",
+            "document.write",
+            "createContextualFragment",
+            "DOMParser",
+            "srcdoc",
+            "eval(",
+            "new Function",
+            "setAttribute(\"on",
+            "javascript:",
+            "fetch(",
+            "XMLHttpRequest",
+            "WebSocket",
+            "sendBeacon",
+            "localStorage",
+            "sessionStorage",
+            "indexedDB",
+            "document.cookie",
+            "location.hash",
+            "location.search",
+            "location.href",
+            "postMessage",
+        ] {
+            assert!(!script.contains(forbidden), "{file}: {forbidden}");
+        }
+    }
+    for page in ["index.html", "editor.html"] {
+        let html = read(&format!("web/{page}"));
+        let policy = between(&html, "Content-Security-Policy\" content=\"", "\"");
+        assert!(
+            policy.starts_with("default-src 'none'; script-src 'self' 'wasm-unsafe-eval';"),
+            "{page}"
+        );
+        assert!(
+            !policy.contains("'unsafe-eval'") && !policy.contains('*') && !policy.contains("http"),
+            "{page}"
+        );
+        assert!(
+            !html.contains(" onclick=")
+                && !html.contains(" onload=")
+                && !html.contains(" onerror="),
+            "{page}"
+        );
+    }
 }

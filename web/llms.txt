@@ -2,7 +2,7 @@
 
 > Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and never stores what you type.
 
-Pihatu (පිහාටු, "feather") is version 0.1.5, for Windows 10 and 11 on x64 computers. It is free and open source under the MIT licence. It uses the Singlish scheme: letters are typed by sound, so t is ට, th is ත, d is ඩ and dh is ද.
+Pihatu (පිහාටු, "feather") is version 0.1.6, for Windows 10 and 11 on x64 computers. It is free and open source under the MIT licence. It uses the Singlish scheme: letters are typed by sound, so t is ට, th is ත, d is ඩ and dh is ද.
 
 ## Questions
 
@@ -16,7 +16,11 @@ Singlish typing means writing Sinhala by sound with Latin letters. For example, 
 
 ### Is Pihatu free?
 
-Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is released under the MIT licence.
+Yes. Pihatu is free for personal and commercial use. There are no advertisements, accounts or paid versions. It is open source under the MIT licence and provided without warranty.
+
+### Can I type Sinhala online without installing anything?
+
+Yes. The online editor on this website converts Singlish to Sinhala in your browser. You can copy the text or save it as a file. Nothing you type is uploaded.
 
 ### What is Pihatu Mini?
 
@@ -37,6 +41,7 @@ Pihatu is currently available for Windows on x64 computers only. Support for Lin
 ## Pages
 
 - [Front page](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/): what Pihatu is, a box to try it, and the downloads
+- [Online editor](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html): Free online editor: type or paste Singlish and get Unicode Sinhala. Copy the text or save it as a file. It runs in your browser, and nothing is uploaded.
 - [Typing guide](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html): How to type each Sinhala letter in Singlish: vowels, consonants, vowel signs, and how letters join. Free to use and print.
 - [Support](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/help.html): Troubleshooting for Pihatu, and how to report a problem or contact the maintainers.
 - [Terms of use](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/terms.html): Terms of use for the Pihatu software, its website and the project's spaces.

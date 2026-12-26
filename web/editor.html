@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Blocks all requests to other origins. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- meta -->
+<title>Type Sinhala online: Singlish to Sinhala converter</title>
+<meta name="description" content="Free online editor: type or paste Singlish and get Unicode Sinhala. Copy the text or save it as a file. It runs in your browser, and nothing is uploaded.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html">
+<meta property="og:url" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pihatu">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Type Sinhala online: Singlish to Sinhala converter">
+<meta property="og:description" content="Free online editor: type or paste Singlish and get Unicode Sinhala. Copy the text or save it as a file. It runs in your browser, and nothing is uploaded.">
+<meta property="og:image" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/assets/images/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white feather on crimson, and the words: Type Sinhala the way it sounds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="application-name" content="Pihatu">
+<meta name="theme-color" content="#99184a">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Pihatu", "item": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/"},
+  {"@type": "ListItem", "position": 2, "name": "Online editor", "item": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html"}
+]},
+{"@type": "WebApplication", "name": "Pihatu online editor", "url": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html", "description": "Free online editor: type or paste Singlish and get Unicode Sinhala. Copy the text or save it as a file. It runs in your browser, and nothing is uploaded.",
+  "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and WebAssembly",
+  "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": ["en", "si"]}
+]}
+</script>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/images/pihatu.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/images/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- /meta -->
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="editor">
+<a class="skip" href="#latin">Skip to the editor</a>
+<!-- top -->
+<header class="top">
+  <a class="home" href="index.html"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</a>
+  <nav aria-label="Website"><ul>
+    <li><a href="editor.html" aria-current="page">Online editor</a></li>
+    <li><a href="guide.html">Typing guide</a></li>
+    <li><a href="help.html">Support</a></li>
+  </ul></nav>
+  <a class="button small" href="index.html#download">Download</a>
+</header>
+<!-- /top -->
+<main id="main">
+  <h1>Type Sinhala online</h1>
+  <p class="lead">Type or paste Singlish and get Unicode Sinhala. The text is processed only in your browser and is never uploaded.</p>
+  <noscript><p class="lead">The editor needs JavaScript.</p></noscript>
+
+  <div class="bench">
+    <div class="pane">
+      <p class="bar"><label for="latin">Singlish</label> <span id="count">0 / 10,000</span></p>
+      <textarea id="latin" maxlength="10000" placeholder="oyaata kohomadha" aria-describedby="count tips" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus></textarea>
+      <p class="bar"><button id="clear" type="button" disabled>Clear</button></p>
+    </div>
+    <div class="pane result">
+      <p class="bar"><span id="result-label">Sinhala</span> <label class="switch"><input id="modern" type="checkbox"> Modern repaya, <span lang="si">කර්ම</span></label></p>
+      <output id="sinhala" for="latin" lang="si" tabindex="0" aria-labelledby="result-label" aria-live="off"></output>
+      <p class="bar"><button id="save" type="button" disabled>Save as text file</button> <button id="copy" class="button" type="button" disabled>Copy</button></p>
+    </div>
+  </div>
+  <p id="note" role="status"></p>
+  <ul id="tips">
+    <li>Put text in braces to keep it in Latin letters: <code>{Windows}</code></li>
+    <li>Use <kbd>q</kbd> to prevent two letters from combining: <kbd>kanqdha</kbd> <span lang="si">කන්ද</span></li>
+    <li>Your text is not saved. Copy it or save it as a file before you close the page.</li>
+  </ul>
+
+  <section class="palette" aria-labelledby="palette-title">
+    <h2 id="palette-title">Letters</h2>
+    <p>Select a letter to insert its keys. The <a href="guide.html">typing guide</a> explains conjunct letters.</p>
+<!-- letters -->
+    <h3>Vowels</h3>
+    <div class="keys">
+      <button type="button" data-keys="a"><b lang="si">අ</b><kbd>a</kbd></button>
+      <button type="button" data-keys="aa"><b lang="si">ආ</b><kbd>aa</kbd></button>
+      <button type="button" data-keys="A"><b lang="si">ඇ</b><kbd>A</kbd></button>
+      <button type="button" data-keys="AA"><b lang="si">ඈ</b><kbd>AA</kbd></button>
+      <button type="button" data-keys="i"><b lang="si">ඉ</b><kbd>i</kbd></button>
+      <button type="button" data-keys="ii"><b lang="si">ඊ</b><kbd>ii</kbd></button>
+      <button type="button" data-keys="u"><b lang="si">උ</b><kbd>u</kbd></button>
+      <button type="button" data-keys="uu"><b lang="si">ඌ</b><kbd>uu</kbd></button>
+      <button type="button" data-keys="R"><b lang="si">ඍ</b><kbd>R</kbd></button>
+      <button type="button" data-keys="RR"><b lang="si">ඎ</b><kbd>RR</kbd></button>
+      <button type="button" data-keys="e"><b lang="si">එ</b><kbd>e</kbd></button>
+      <button type="button" data-keys="E"><b lang="si">ඒ</b><kbd>E</kbd></button>
+      <button type="button" data-keys="ai"><b lang="si">ඓ</b><kbd>ai</kbd></button>
+      <button type="button" data-keys="o"><b lang="si">ඔ</b><kbd>o</kbd></button>
+      <button type="button" data-keys="O"><b lang="si">ඕ</b><kbd>O</kbd></button>
+      <button type="button" data-keys="au"><b lang="si">ඖ</b><kbd>au</kbd></button>
+    </div>
+    <h3>Consonants</h3>
+    <div class="keys">
+      <button type="button" data-keys="k"><b lang="si">ක</b><kbd>k</kbd></button>
+      <button type="button" data-keys="kh"><b lang="si">ඛ</b><kbd>kh</kbd></button>
+      <button type="button" data-keys="g"><b lang="si">ග</b><kbd>g</kbd></button>
+      <button type="button" data-keys="gh"><b lang="si">ඝ</b><kbd>gh</kbd></button>
+      <button type="button" data-keys="X"><b lang="si">ඞ</b><kbd>X</kbd></button>
+      <button type="button" data-keys="c"><b lang="si">ච</b><kbd>c</kbd></button>
+      <button type="button" data-keys="Ch"><b lang="si">ඡ</b><kbd>Ch</kbd></button>
+      <button type="button" data-keys="j"><b lang="si">ජ</b><kbd>j</kbd></button>
+      <button type="button" data-keys="jh"><b lang="si">ඣ</b><kbd>jh</kbd></button>
+      <button type="button" data-keys="kn"><b lang="si">ඤ</b><kbd>kn</kbd></button>
+      <button type="button" data-keys="gn"><b lang="si">ඥ</b><kbd>gn</kbd></button>
+      <button type="button" data-keys="t"><b lang="si">ට</b><kbd>t</kbd></button>
+      <button type="button" data-keys="T"><b lang="si">ඨ</b><kbd>T</kbd></button>
+      <button type="button" data-keys="d"><b lang="si">ඩ</b><kbd>d</kbd></button>
+      <button type="button" data-keys="D"><b lang="si">ඪ</b><kbd>D</kbd></button>
+      <button type="button" data-keys="N"><b lang="si">ණ</b><kbd>N</kbd></button>
+      <button type="button" data-keys="th"><b lang="si">ත</b><kbd>th</kbd></button>
+      <button type="button" data-keys="Th"><b lang="si">ථ</b><kbd>Th</kbd></button>
+      <button type="button" data-keys="dh"><b lang="si">ද</b><kbd>dh</kbd></button>
+      <button type="button" data-keys="Dh"><b lang="si">ධ</b><kbd>Dh</kbd></button>
+      <button type="button" data-keys="n"><b lang="si">න</b><kbd>n</kbd></button>
+      <button type="button" data-keys="p"><b lang="si">ප</b><kbd>p</kbd></button>
+      <button type="button" data-keys="ph"><b lang="si">ඵ</b><kbd>ph</kbd></button>
+      <button type="button" data-keys="b"><b lang="si">බ</b><kbd>b</kbd></button>
+      <button type="button" data-keys="bh"><b lang="si">භ</b><kbd>bh</kbd></button>
+      <button type="button" data-keys="m"><b lang="si">ම</b><kbd>m</kbd></button>
+      <button type="button" data-keys="f"><b lang="si">ෆ</b><kbd>f</kbd></button>
+      <button type="button" data-keys="y"><b lang="si">ය</b><kbd>y</kbd></button>
+      <button type="button" data-keys="r"><b lang="si">ර</b><kbd>r</kbd></button>
+      <button type="button" data-keys="l"><b lang="si">ල</b><kbd>l</kbd></button>
+      <button type="button" data-keys="L"><b lang="si">ළ</b><kbd>L</kbd></button>
+      <button type="button" data-keys="v"><b lang="si">ව</b><kbd>v</kbd></button>
+      <button type="button" data-keys="sh"><b lang="si">ශ</b><kbd>sh</kbd></button>
+      <button type="button" data-keys="S"><b lang="si">ෂ</b><kbd>S</kbd></button>
+      <button type="button" data-keys="s"><b lang="si">ස</b><kbd>s</kbd></button>
+      <button type="button" data-keys="h"><b lang="si">හ</b><kbd>h</kbd></button>
+    </div>
+    <h3>Prenasalised</h3>
+    <div class="keys">
+      <button type="button" data-keys="ng"><b lang="si">ඟ</b><kbd>ng</kbd></button>
+      <button type="button" data-keys="nj"><b lang="si">ඦ</b><kbd>nj</kbd></button>
+      <button type="button" data-keys="nd"><b lang="si">ඬ</b><kbd>nd</kbd></button>
+      <button type="button" data-keys="ndh"><b lang="si">ඳ</b><kbd>ndh</kbd></button>
+      <button type="button" data-keys="mb"><b lang="si">ඹ</b><kbd>mb</kbd></button>
+    </div>
+    <h3>Signs</h3>
+    <div class="keys">
+      <button type="button" data-keys="x"><b lang="si">ං</b><kbd>x</kbd></button>
+      <button type="button" data-keys="H"><b lang="si">ඃ</b><kbd>H</kbd></button>
+      <button type="button" data-keys="Q"><b lang="si">෴</b><kbd>Q</kbd></button>
+    </div>
+<!-- /letters -->
+  </section>
+
+  <section class="everywhere">
+    <h2>Type Sinhala in every app</h2>
+    <p>Pihatu for Windows brings the same typing to your browser, messenger and office apps. It is free, open source and works offline.</p>
+    <p><a class="button" href="index.html#download">Download for Windows</a></p>
+  </section>
+</main>
+<!-- bottom -->
+<footer class="bottom">
+  <div class="about">
+    <p class="home"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</p>
+    <p>Pihatu is open source software under the <a href="licence.html">MIT licence</a>. It is provided “as is”, without warranty. The contributors and code owners are not liable for errors or damage caused by the software.</p>
+  </div>
+  <nav aria-label="Product"><h2>Product</h2><ul>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="editor.html">Online editor</a></li>
+    <li><a href="guide.html">Typing guide</a></li>
+  </ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul>
+    <li><a href="licence.html">MIT licence</a></li>
+    <li><a href="terms.html">Terms of use</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+  </ul></nav>
+  <nav aria-label="Project"><h2>Project</h2><ul>
+    <li><a href="help.html">Support</a></li>
+    <li><a href="security.html">Security</a></li>
+    <li><a href="conduct.html">Code of conduct</a></li>
+  </ul></nav>
+  <p class="small-print">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
+</footer>
+<!-- /bottom -->
+<script src="assets/engine.js" defer></script>
+<script src="assets/pihatu.js" defer></script>
+<script src="assets/editor.js" defer></script>
+</body>
+</html>
