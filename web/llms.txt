@@ -2,7 +2,7 @@
 
 > Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and never stores what you type.
 
-Pihatu (පිහාටු, "feather") is version 0.1.4, for Windows 10 and 11 on x64 computers. It is free and open source under the MIT licence. It uses the Singlish scheme: letters are typed by sound, so t is ට, th is ත, d is ඩ and dh is ද.
+Pihatu (පිහාටු, "feather") is version 0.1.5, for Windows 10 and 11 on x64 computers. It is free and open source under the MIT licence. It uses the Singlish scheme: letters are typed by sound, so t is ට, th is ත, d is ඩ and dh is ද.
 
 ## Questions
 

@@ -5,6 +5,8 @@
 - **Pihatu is not listed under Win+Space.** In Studio, open *Settings* and choose *Switch on*. In Pihatu Mini, open the menu of the tray icon and choose *Switch on or repair the keyboard*. If Pihatu is still missing, open the Windows settings, go to *Time & language*, *Language & region*, add Sinhala, and select Pihatu as its keyboard.
 - **Sinhala is listed twice, or punctuation keys type letters.** In Studio, open *Settings* and choose *Repair*. In Pihatu Mini, use the menu of the tray icon as described above.
 - **Pihatu does not work in an application that was already open.** Restart the application.
+- **The installer or Windows lists applications that are using the keyboard.** You do not need to close them. Choose *Continue* in the installer, or *Ignore* when you uninstall Pihatu. Restart the applications afterwards.
+- **The installer shows the error 2803.** This affects updates with the installers up to version 0.1.4. Choose *OK*. The installation completes normally. Later versions do not show this error.
 - **You cannot find a letter.** The typing guide lists all letters. It is available from the tray icon and from Studio.
 - **You want to update Pihatu.** Pihatu does not check for updates. The website always offers the latest version.
 

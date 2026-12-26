@@ -3,6 +3,14 @@
 All notable changes to Pihatu are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com), and the project follows [Semantic Versioning](https://semver.org).
 
+## [0.1.5] - 2026-12-26
+
+### Fixed
+
+- Updating or removing Pihatu while applications were using the keyboard showed the error 2803. The installer now lists
+  these applications and continues without closing them. The error did not affect the result of the installation.
+- Silent updates (`/qn`) closed all applications that were using the keyboard.
+
 ## [0.1.4] - 2026-12-26
 
 ### Changed

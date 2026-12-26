@@ -100,9 +100,9 @@ Typing is identical in both editions. Installing one replaces the other and keep
 
 | Task | How |
 | --- | --- |
-| Update | Run the newer installer. Your settings are kept |
-| Uninstall | **Settings → Apps → Installed apps → Pihatu**. This also removes your settings and the desktop shortcut |
-| Silent installation | `msiexec /i Pihatu-<version>-x64.msi /qn` from an elevated prompt |
+| Update | Run the newer installer. Your settings are kept. Open applications use the new version after they have been restarted |
+| Uninstall | **Settings → Apps → Installed apps → Pihatu**. This also removes your settings and the desktop shortcut. If Windows lists applications that are using the keyboard, choose **Ignore** |
+| Silent installation | `msiexec /i Pihatu-<version>-x64.msi /qn` from an elevated prompt. Running applications are not closed |
 | Additional Windows users | The keyboard is installed for all users. Each user enables it in Studio under **Settings**, or in Pihatu Mini through the tray icon |
 
 ### Troubleshooting
@@ -520,7 +520,7 @@ The test suite covers, among other things:
 
 ## Project status
 
-Current version: **0.1.4** ([changelog](CHANGELOG.md))
+Current version: **0.1.5** ([changelog](CHANGELOG.md))
 
 - [x] Keyboard for 64-bit and 32-bit Windows applications
 - [x] Pihatu Studio
