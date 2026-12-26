@@ -2,15 +2,15 @@
 
 Effective: 26 December 2026
 
-**Summary:** Pihatu is free to use for any purpose under the MIT licence and is provided without warranty. Please respect other people in the project's spaces, and do not present modified versions as the original.
+**Summary:** Pihatu is open source software. It is free to use for any purpose under the MIT licence and is provided without warranty. The contributors and code owners are not liable for errors or damage caused by the software. Please respect other people in the project's spaces, and do not present modified versions as the original.
 
 ## Scope
 
 These terms apply to the Pihatu software (the keyboard, the tray app, Pihatu Studio and the typing guide), to the project's website, and to the places where the project is developed and discussed. "We" refers to the Pihatu contributors, and "you" to anyone who uses any of these.
 
-## Licence
+## Open source licence
 
-Pihatu is published under the [MIT licence](LICENSE). It allows you to use, copy, modify, distribute and sell the software for private and commercial purposes. These terms do not restrict those rights. If these terms and the licence conflict with regard to the software, the licence prevails.
+Pihatu is open source software, published under the [MIT licence](LICENSE). It allows you to use, copy, modify, distribute and sell the software for private and commercial purposes. These terms do not restrict those rights. If these terms and the licence conflict with regard to the software, the licence prevails.
 
 The licence requires that the copyright notice and the licence text are included with every copy. Pihatu also contains third-party software. The corresponding notices are installed with Pihatu in the file THIRD-PARTY-NOTICES.txt and must be included as well.
 
@@ -35,7 +35,9 @@ Pihatu is provided "as is", without warranty of any kind. We do not guarantee th
 
 ## Limitation of liability
 
-To the extent permitted by law, the Pihatu contributors are not liable for damages arising from the use of, or the inability to use, the software or the website. Rights that cannot be excluded by law, such as statutory consumer rights and liability for intent, remain unaffected.
+To the extent permitted by law, the contributors, maintainers, code owners and other copyright holders of Pihatu are not liable for any claim, damage or other liability arising from the software or the website, from their use, or from the inability to use them. This includes errors of the software, incorrect or lost text, loss of data, interruptions and incompatibility with other software. You use Pihatu at your own risk.
+
+Rights that cannot be excluded by law, such as statutory consumer rights and liability for intent, remain unaffected.
 
 ## Downloads
 

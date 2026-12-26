@@ -1,5 +1,5 @@
 <WixLocalization Culture="en-US" xmlns="http://wixtoolset.org/schemas/v4/wxl">
   <String Id="WelcomeDlgTitle" Overridable="no" Value="{\WixUI_Font_Bigger}Pihatu Mini for Windows" />
   <String Id="WelcomeDlgDescription" Overridable="no" Value="Type Sinhala the way it sounds, in any app.&#13;&#10;&#13;&#10;This installs the keyboard and the tray icon, without Pihatu Studio. No internet connection is required." />
-  <String Id="VerifyReadyDlgInstallText" Overridable="no" Value="Pihatu will be installed for everyone on this computer. Windows will ask for your permission, because a keyboard works in every app.&#13;&#10;&#13;&#10;Pihatu is free under the MIT licence, works offline and does not store what you type. The terms of use and the privacy policy are installed with it." />
+  <String Id="VerifyReadyDlgInstallText" Overridable="no" Value="Pihatu will be installed for everyone on this computer. Windows will ask for your permission, because a keyboard works in every app.&#13;&#10;&#13;&#10;Pihatu is open source under the MIT licence and provided without warranty. It works offline and does not store what you type. The terms of use and the privacy policy are installed with it." />
 </WixLocalization>
