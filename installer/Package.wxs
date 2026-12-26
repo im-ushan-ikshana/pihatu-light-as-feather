@@ -1,0 +1,113 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Two editions: Full, and Mini, which is the same without Studio. -->
+  <!-- The upgrade code is what makes a later version replace this one. It must never change. Both
+       editions have the same, so that installing one replaces the other. -->
+  <Package Name="$(Name)"
+           Manufacturer="The Pihatu contributors"
+           Version="$(Version)"
+           UpgradeCode="{6645B3C5-8C24-41CD-AC54-18A530D93850}"
+           Language="1033"
+           Scope="perMachine">
+    <SummaryInformation Description="Sinhala keyboard" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of Pihatu is already installed. To go back to this one, remove Pihatu in Settings first." />
+
+    <Property Id="WINDOWS">
+      <RegistrySearch Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+                      Name="CurrentMajorVersionNumber" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR WINDOWS" Message="Pihatu needs Windows 10 or later." />
+
+    <!-- An .exe by name only: that is what a shortcut to a program expects of its icon. -->
+    <Icon Id="Pihatu.exe" SourceFile="..\assets\pihatu.ico" />
+    <Property Id="ARPPRODUCTICON" Value="Pihatu.exe" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <Feature Id="Pihatu" Title="Pihatu" AllowAbsent="no">
+      <Component Directory="INSTALLFOLDER">
+        <File Id="Keyboard" Source="$(Files)\pihatu.dll" />
+      </Component>
+      <!-- For 32-bit applications. The same keyboard, not another one. -->
+      <Component Directory="X86FOLDER">
+        <File Id="Keyboard32" Source="$(Files)\x86\pihatu.dll" />
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Id="Tray" Source="$(Files)\pihatu-tray.exe" KeyPath="yes">
+          <Shortcut Id="TrayShortcut" Name="Pihatu" Description="Shows the feather next to the clock"
+                    Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER"
+                    Icon="Pihatu.exe" Advertise="yes" />
+        </File>
+      </Component>
+      <?if $(Edition) = "Full" ?>
+      <!-- No shortcut in the Start menu: Studio opens from the feather, or from the desktop. -->
+      <Component Directory="INSTALLFOLDER">
+        <File Id="Studio" Source="$(Files)\pihatu-studio.exe" />
+      </Component>
+      <?endif ?>
+      <Component Directory="INSTALLFOLDER">
+        <File Id="License" Source="$(Files)\LICENSE.txt" />
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Id="Notices" Source="$(Files)\THIRD-PARTY-NOTICES.txt" />
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Id="Terms" Source="$(Files)\TERMS.txt" />
+      </Component>
+      <Component Directory="INSTALLFOLDER">
+        <File Id="Privacy" Source="$(Files)\PRIVACY.txt" />
+      </Component>
+    </Feature>
+
+    <!-- Program Files, and no choice about it: Store apps can load the keyboard from there, and
+         nobody without administrator rights can tamper with it. -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Pihatu">
+        <Directory Id="X86FOLDER" Name="x86" />
+      </Directory>
+    </StandardDirectory>
+
+    <!-- The keyboard registers itself, through the functions Windows has for that. 64-bit goes last,
+         because the two share the entry that says where the icon is. -->
+    <CustomAction Id="Register32" Directory="INSTALLFOLDER" Execute="deferred" Impersonate="no" Return="check"
+                  ExeCommand="&quot;[SystemFolder]regsvr32.exe&quot; /s &quot;[#Keyboard32]&quot;" />
+    <CustomAction Id="Register64" Directory="INSTALLFOLDER" Execute="deferred" Impersonate="no" Return="check"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s &quot;[#Keyboard]&quot;" />
+    <CustomAction Id="UndoRegister32" Directory="INSTALLFOLDER" Execute="rollback" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[SystemFolder]regsvr32.exe&quot; /s /u &quot;[#Keyboard32]&quot;" />
+    <CustomAction Id="UndoRegister64" Directory="INSTALLFOLDER" Execute="rollback" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s /u &quot;[#Keyboard]&quot;" />
+    <!-- Should removing be called off, as when an update fails halfway: the files come back, and this
+         makes the keyboard work again. -->
+    <CustomAction Id="UndoUnregister32" Directory="INSTALLFOLDER" Execute="rollback" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[SystemFolder]regsvr32.exe&quot; /s &quot;[#Keyboard32]&quot;" />
+    <CustomAction Id="UndoUnregister64" Directory="INSTALLFOLDER" Execute="rollback" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s &quot;[#Keyboard]&quot;" />
+    <CustomAction Id="Unregister32" Directory="INSTALLFOLDER" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[SystemFolder]regsvr32.exe&quot; /s /u &quot;[#Keyboard32]&quot;" />
+    <CustomAction Id="Unregister64" Directory="INSTALLFOLDER" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]regsvr32.exe&quot; /s /u &quot;[#Keyboard]&quot;" />
+
+    <!-- What concerns the account of whoever is installing, and so runs as them, without
+         administrator rights. See pihatu-win/src/bin/pihatu-tray/main.rs. -->
+    <CustomAction Id="SetUpAccount" FileRef="Tray" ExeCommand="--set-up" Impersonate="yes" Return="asyncNoWait" />
+    <CustomAction Id="ClosePrograms" FileRef="Tray" ExeCommand="--close" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="CleanUpAccount" FileRef="Tray" ExeCommand="--clean-up" Impersonate="yes" Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="ClosePrograms" Before="InstallValidate" Condition="REMOVE=&quot;ALL&quot; AND UPGRADINGPRODUCTCODE" />
+      <Custom Action="CleanUpAccount" Before="InstallValidate" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <!-- Undoing goes backwards, so 64-bit is first here and last there. -->
+      <Custom Action="UndoUnregister64" Before="UndoUnregister32" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="UndoUnregister32" Before="Unregister64" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="Unregister64" Before="Unregister32" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="Unregister32" Before="RemoveFiles" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="UndoRegister32" After="InstallFiles" Condition="NOT Installed" />
+      <Custom Action="Register32" After="UndoRegister32" Condition="NOT REMOVE" />
+      <Custom Action="UndoRegister64" After="Register32" Condition="NOT Installed" />
+      <Custom Action="Register64" After="UndoRegister64" Condition="NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <UIRef Id="PihatuUI" />
+  </Package>
+</Wix>

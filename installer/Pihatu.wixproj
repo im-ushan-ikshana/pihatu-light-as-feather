@@ -1,0 +1,25 @@
+<!-- Turns what build.ps1 has gathered into an MSI. Run that instead of this.
+
+     WiX 5 on purpose: from version 6 on, those who earn money with what they build are asked to
+     pay a fee. NuGet fetches it; nothing needs to be installed but the .NET SDK. -->
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <OutputName>$(PihatuFile)</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <DefineConstants>Version=$(PihatuVersion);Files=$(PihatuFiles);Edition=$(PihatuEdition);Name=$(PihatuName)</DefineConstants>
+    <DebugType>none</DebugType>
+    <!-- Not all texts there are, but those of the edition. -->
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <!-- Windows' own checks of the MSI count as errors, but for two. One wants a dialog that lists
+         every program with a text field in it, and asks to close them all; see Dialogs.wxs. The
+         other has doubts about replacing a product of the same version, which is how one changes
+         from one edition to the other. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SuppressIces>ICE20;ICE61</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Texts.wxl;Texts.$(PihatuEdition).wxl" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>
