@@ -1,60 +1,60 @@
 # Privacy policy
 
-In effect since 26 December 2026.
+Effective: 26 December 2026
 
-**In short:** Pihatu collects nothing about you. What you type stays between you and the application you type it in.
+**Summary:** Pihatu does not collect any personal data. What you type is processed only on your computer.
 
-## The app
+## Software
 
-### What you type
+### Input
 
-Pihatu keeps the word you are typing in memory, at most 32 keys of it, because it needs them to work out the letters. When the word is finished, or you go elsewhere, it is erased. It is never written to disk, never logged and never sent. There is no history, no dictionary that learns from you, and no statistics.
+Pihatu keeps the current word, up to 32 keys, in memory in order to convert it to Sinhala. It is erased when the word is completed, when you switch to another field or application, and when Pihatu exits. Input is never written to disk, logged or transmitted. Pihatu does not keep a typing history and does not learn from your input.
 
-### Passwords
+### Password fields
 
-Pihatu steps aside in password and PIN fields, in fields that switch input methods off, and where Windows asks for permission or for you to sign in. An application that does not mark its password field as one cannot be recognised. In such a case, switch to another keyboard first.
+Pihatu is inactive in password and PIN fields, in fields that disable input methods, and on the secure Windows screens for permissions and sign-in. Fields that an application does not mark as password fields cannot be recognised. In such cases, switch to another keyboard first.
 
-### No network
+### Network
 
-Nothing in Pihatu goes online: no update checks, no usage reports, no crash reports, no account. The keyboard contains no code for it, and Windows blocks Studio from using the network at all.
+Pihatu does not connect to any network. There are no update checks, usage statistics, crash reports or user accounts. The keyboard contains no networking code, and Windows blocks network access for Pihatu Studio.
 
-### What is kept on your computer
+### Data stored on your computer
 
-- Your settings, in your part of the Windows registry: whether you want the modern repaya, and whether the feather starts when you sign in
-- Pihatu's place among your keyboards, which Windows keeps
-- A shortcut to Studio on your desktop, if you want one
-- A copy of the typing guide, once you have opened it
+- Your settings, in the Windows registry of your user account
+- The entry for Pihatu in the Windows keyboard list
+- A desktop shortcut for Pihatu Studio, if enabled
+- A copy of the typing guide, after you have opened it
 
-None of this says anything about what you type, and none of it reaches us. Removing Pihatu in the Windows settings deletes it from your account.
+This data contains nothing that you have typed and is not transmitted. Uninstalling Pihatu removes it from your user account.
 
-### What is out of our hands
+### Data processed by others
 
-- The application you type in receives your text. What it does with it is up to its makers.
-- Windows has its own features that may keep what is typed or copied, such as the clipboard history and its typing insights. You find them in the Windows settings. The *Copy* button in Studio uses the clipboard.
-- If an application crashes, Windows may save a picture of its memory. The word you were typing at that moment may be in it.
+- Applications receive the text that you type into them. Their own privacy policies apply.
+- Windows features such as clipboard history or typing insights may store text. They can be configured in the Windows settings. The *Copy* button in Pihatu Studio uses the clipboard.
+- If an application crashes, Windows may create a memory dump that contains the word being typed at that moment.
 
-## The website
+## Website
 
-The website sets no cookies, stores nothing in your browser, counts no visitors and loads nothing from anywhere else, not even its typeface. The box for trying Pihatu works inside the page. What you type there is not sent.
+The website does not use cookies, analytics or local storage, and does not load content from third parties. The typing demo runs entirely in your browser, and text entered there is not transmitted.
 
-As with every website, the server that delivers it has to know your internet address to answer, and whoever runs that server may keep a record for a while, to fend off attacks for example. We do not ask for these records and do not use them to find out who you are.
+As with any website, the hosting provider processes the IP address of visitors in order to deliver the pages, and may log it for security purposes. We do not have access to these logs.
 
-## When you write to us
+## Issues and discussions
 
-What you put into an issue or a discussion is public, and is kept by the service that hosts the project under its own privacy policy. Please do not include anything private. A single word is enough to show what comes out wrong.
+Content that you post in the project's issues and discussions is public and is subject to the privacy policy of the platform that hosts the project. Please do not post personal information.
 
 ## Children
 
-Pihatu may be used at any age. As it collects nothing, it collects nothing about children either.
+Pihatu does not collect data from anyone, including children.
 
 ## Your rights
 
-The law may give you the right to see, correct or delete what others hold about you, to object to its use, or to complain to an authority. We hold nothing that we could show, correct or delete. What you have published in the project's spaces you can edit or remove there yourself, or ask us to.
+Depending on where you live, you may have the right to access, correct or delete personal data, to object to its processing, or to lodge a complaint with a supervisory authority. We do not hold personal data about users of the software or the website. You can edit or delete content that you have posted in the project's spaces, or ask us to do so.
 
 ## Changes
 
-If this policy changes, so does the date at the top, and the [changelog](CHANGELOG.md) mentions it. Should Pihatu ever want to do more than this, it will ask you first.
+We may update this policy. The effective date is stated at the top of this page, and changes are listed in the [changelog](CHANGELOG.md).
 
-## Questions
+## Contact
 
-[Help and contact](SUPPORT.md) says where to ask. How Pihatu protects what you type, and how to report a hole in it, is in the [security policy](SECURITY.md).
+See [Support](SUPPORT.md). Security measures and the reporting of vulnerabilities are described in the [security policy](SECURITY.md).
