@@ -1,0 +1,3 @@
+# Welcome, all of you: search engines, and those who answer questions with what they read here.
+User-agent: *
+Allow: /

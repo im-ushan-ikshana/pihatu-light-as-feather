@@ -1,0 +1,46 @@
+# Pihatu
+
+> Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that works offline and keeps nothing you type.
+
+Pihatu (පිහාටු, "feather") is version 0.1.3, for Windows 10 and 11 on x64 computers. It is free and open source under the MIT licence. It uses the Singlish scheme: letters are typed by sound, so t is ට, th is ත, d is ඩ and dh is ද.
+
+## Questions
+
+### How do I type Sinhala on Windows?
+
+Install Pihatu, press the Windows key and Space, and choose Pihatu. Then type the word as you would say it, in Latin letters: mata becomes මට and kohomadha becomes කොහොමද. It works on Windows 10 and 11.
+
+### What is Singlish typing?
+
+Singlish here means Sinhala written with Latin letters, by sound. A plain t is ට and th is ත, d is ඩ and dh is ද. Pihatu turns it into Sinhala Unicode text while you type, so everyone can read it, on any device.
+
+### Is Pihatu free?
+
+Yes, for private use and for work. There are no ads, no account and no paid version. The source is open, under the MIT licence.
+
+### What is Pihatu Mini?
+
+The keyboard and the small icon next to the clock, without Studio, the window for practising. It types exactly the same and needs a fraction of the space. You can change your mind at any time: installing one replaces the other and keeps your settings.
+
+### Does it work without the internet?
+
+Yes, always. Pihatu never goes online. Nothing you type is stored or sent, and it steps aside in password fields.
+
+### Do I need to learn a Sinhala keyboard layout?
+
+No. You use the keys of an English keyboard, by sound. Whoever already knows the Wijesekara layout may prefer the one that comes with Windows; the two can be installed side by side.
+
+### Is there a version for Mac, Linux or phones?
+
+Not at present. Pihatu is for Windows on ordinary (x64) computers. The source for Linux exists, but has not been released.
+
+## Pages
+
+- [Front page](index.html): what Pihatu is, a box to try it, and the downloads
+- [Typing guide](guide.html): How to type each Sinhala letter in Singlish: vowels, consonants, vowel signs, and how letters join. Free to use and print.
+- [Help and contact](help.html): First aid for Pihatu, and where to ask or report something.
+- [Terms of use](terms.html): What you may do with Pihatu and this website, and what we cannot promise.
+- [Privacy policy](privacy.html): Pihatu collects nothing about you. What stays where, in plain words.
+- [Licence](licence.html): Pihatu is free software under the MIT licence. What that allows, and whose work it contains.
+- [Code of conduct](conduct.html): How we treat one another where people work on Pihatu together.
+- [Security](security.html): How to report a hole in Pihatu, and what is known.

@@ -1,0 +1,704 @@
+//! Writes what the website has that is not written by hand, and keeps it true:
+//!
+//! * the pages that only show a text, such as the terms, out of the files in the project's root
+//! * its copy of the typing guide
+//! * the top and bottom of the front page
+//! * what search engines, answer engines and messengers read: titles, descriptions, `robots.txt`,
+//!   `sitemap.xml`, `llms.txt` and so on. All of it repeats what is on the pages, and nothing else
+//!
+//! These are checked in, and this test fails when they are out of date.
+
+#![cfg(windows)]
+
+use std::fmt::Write;
+use std::path::{Path, PathBuf};
+
+use pihatu_core::{Engine, Key, Modifiers, Repaya};
+use pihatu_settings::legal::{Block, Span, blocks, spans};
+
+struct Page {
+    source: &'static str,
+    file: &'static str,
+    title: &'static str,
+    /// What it is called in the row at the bottom.
+    short: &'static str,
+    description: &'static str,
+    /// Something to say on the website only.
+    also: &'static str,
+}
+
+const PAGES: [Page; 6] = [
+    Page {
+        source: "SUPPORT.md",
+        file: "help.html",
+        title: "Help and contact",
+        short: "Help and contact",
+        description: "First aid for Pihatu, and where to ask or report something.",
+        also: "",
+    },
+    Page {
+        source: "TERMS.md",
+        file: "terms.html",
+        title: "Terms of use",
+        short: "Terms of use",
+        description: "What you may do with Pihatu and this website, and what we cannot promise.",
+        also: "",
+    },
+    Page {
+        source: "PRIVACY.md",
+        file: "privacy.html",
+        title: "Privacy policy",
+        short: "Privacy policy",
+        description: "Pihatu collects nothing about you. What stays where, in plain words.",
+        also: "",
+    },
+    Page {
+        source: "LICENSE",
+        file: "licence.html",
+        title: "Licence",
+        short: "Licence",
+        description: "Pihatu is free software under the MIT licence. What that allows, and whose work it contains.",
+        also: "## What others have made\n\n\
+               The keyboard and Studio contain work by others under licences that allow it. The \
+               installer brings all of their notices along, in a file called \
+               THIRD-PARTY-NOTICES.txt.\n\n\
+               This website is set in [Yaldevi](https://github.com/mooniak/yaldevi-font), a typeface \
+               by the Yaldevi Project Authors, under the \
+               [SIL Open Font License](assets/fonts/OFL.txt). The pictures of the feather and the \
+               keyboard were made for Pihatu, and are under the same licence as the rest of it.\n",
+    },
+    Page {
+        source: "CODE_OF_CONDUCT.md",
+        file: "conduct.html",
+        title: "Code of conduct",
+        short: "Code of conduct",
+        description: "How we treat one another where people work on Pihatu together.",
+        also: "",
+    },
+    Page {
+        source: "SECURITY.md",
+        file: "security.html",
+        title: "Security",
+        short: "Security",
+        description: "How to report a hole in Pihatu, and what is known.",
+        also: "",
+    },
+];
+
+fn root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("..")
+}
+
+fn read(path: &str) -> String {
+    let text = std::fs::read_to_string(root().join(path));
+    text.unwrap_or_else(|error| panic!("{path}: {error}"))
+        .replace("\r\n", "\n")
+}
+
+/// Something about the project that has to be known first: a line in Studio's Cargo.toml.
+fn setting(name: &str) -> Option<String> {
+    let manifest = read("pihatu-studio/Cargo.toml");
+    let line = manifest.lines().find(|line| line.starts_with(name))?;
+    Some(line.split('"').nth(1)?.trim_end_matches('/').to_owned())
+}
+
+/// Where the source is kept, once it is known.
+fn repository() -> Option<String> {
+    setting("repository")
+}
+
+/// The whole address of a page or file, once the website has one. Until then, how to get there
+/// from the front page.
+fn whole(file: &str) -> String {
+    let file = if file == "index.html" { "" } else { file };
+    match setting("homepage") {
+        Some(home) => format!("{home}/{file}"),
+        None => file.to_owned(),
+    }
+}
+
+fn escape(text: &str) -> String {
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+}
+
+/// From where a link leads in the project to where it leads on the website, if anywhere.
+fn address(to: &str) -> Option<String> {
+    if to.starts_with("https://") || to.starts_with("assets/") {
+        return Some(to.to_owned());
+    }
+    if let Some(page) = PAGES.iter().find(|page| page.source == to) {
+        return Some(page.file.to_owned());
+    }
+    let home = repository()?;
+    Some(match to.strip_prefix("../../") {
+        Some(rest) => format!("{home}/{rest}"),
+        None => format!("{home}/blob/main/{to}"),
+    })
+}
+
+fn inline(text: &str) -> String {
+    let mut html = String::new();
+    for span in spans(text) {
+        let text = escape(span.text());
+        html += &match span {
+            Span::Plain(_) => text,
+            Span::Strong(_) => format!("<strong>{text}</strong>"),
+            Span::Emphasis(_) => format!("<em>{text}</em>"),
+            Span::Code(_) => format!("<code>{text}</code>"),
+            Span::Link { to, .. } => match address(to) {
+                Some(to) => format!("<a href=\"{to}\">{text}</a>"),
+                None => text,
+            },
+        };
+    }
+    html
+}
+
+fn anchor(heading: &str) -> String {
+    let words = heading.to_lowercase();
+    let words = words.split(|c: char| !c.is_alphanumeric());
+    words
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>()
+        .join("-")
+}
+
+fn top(current: &str) -> String {
+    let mut entries = vec![
+        ("guide.html", "Typing guide"),
+        ("privacy.html", "Privacy"),
+        ("help.html", "Help"),
+    ];
+    let source = repository();
+    entries.extend(source.as_deref().map(|source| (source, "Source")));
+    let mut html = String::from(
+        "<header class=\"top\">\n  <a class=\"home\" href=\"index.html\"><img src=\"assets/images/pihatu.svg\" width=\"38\" height=\"38\" alt=\"\">Pihatu</a>\n  <nav aria-label=\"Website\"><ul>\n",
+    );
+    for (to, label) in entries {
+        let here = if to == current {
+            " aria-current=\"page\""
+        } else {
+            ""
+        };
+        let _ = writeln!(html, "    <li><a href=\"{to}\"{here}>{label}</a></li>");
+    }
+    html + "  </ul></nav>\n</header>"
+}
+
+fn bottom() -> String {
+    let mut html =
+        String::from("<footer class=\"bottom\">\n  <nav aria-label=\"Legal and help\"><ul>\n");
+    for page in &PAGES {
+        let _ = writeln!(
+            html,
+            "    <li><a href=\"{}\">{}</a></li>",
+            page.file, page.short
+        );
+    }
+    html + "  </ul></nav>\n  <p>© 2026 The Pihatu contributors. <span lang=\"si\">පිහාටු</span> means feather. This website sets no cookies, counts nobody, and loads nothing from elsewhere.</p>\n</footer>"
+}
+
+struct Head<'a> {
+    file: &'a str,
+    title: &'a str,
+    description: &'a str,
+    /// Facts for machines, as JSON.
+    facts: String,
+}
+
+const FRONT: (&str, &str) = (
+    "Pihatu: free Sinhala keyboard for Windows (Singlish typing)",
+    "Type Sinhala the way it sounds, in any Windows app. Pihatu is a free Singlish keyboard that \
+     works offline and keeps nothing you type.",
+);
+const GUIDE: (&str, &str) = (
+    "Singlish typing chart: every Sinhala letter and its keys",
+    "How to type each Sinhala letter in Singlish: vowels, consonants, vowel signs, and how letters \
+     join. Free to use and print.",
+);
+
+/// What is in the head of a page for others than its reader.
+fn head(head: &Head) -> String {
+    let (title, description) = (escape(head.title), escape(head.description));
+    let mut html = format!(
+        "<title>{title}</title>\n\
+         <meta name=\"description\" content=\"{description}\">\n\
+         <meta name=\"robots\" content=\"index, follow, max-image-preview:large, max-snippet:-1\">\n"
+    );
+    if setting("homepage").is_some() {
+        let _ = write!(
+            html,
+            "<link rel=\"canonical\" href=\"{0}\">\n<meta property=\"og:url\" content=\"{0}\">\n",
+            whole(head.file)
+        );
+    }
+    let _ = write!(
+        html,
+        "<meta property=\"og:type\" content=\"website\">\n\
+         <meta property=\"og:site_name\" content=\"Pihatu\">\n\
+         <meta property=\"og:locale\" content=\"en_GB\">\n\
+         <meta property=\"og:title\" content=\"{title}\">\n\
+         <meta property=\"og:description\" content=\"{description}\">\n\
+         <meta property=\"og:image\" content=\"{0}\">\n\
+         <meta property=\"og:image:type\" content=\"image/jpeg\">\n\
+         <meta property=\"og:image:width\" content=\"1200\">\n\
+         <meta property=\"og:image:height\" content=\"630\">\n\
+         <meta property=\"og:image:alt\" content=\"A white feather on crimson, and the words: Type Sinhala the way it sounds\">\n\
+         <meta name=\"twitter:card\" content=\"summary_large_image\">\n\
+         <meta name=\"application-name\" content=\"Pihatu\">\n\
+         <meta name=\"theme-color\" content=\"#99184a\">\n",
+        whole("assets/images/card.jpg")
+    );
+    html + &format!(
+        "<script type=\"application/ld+json\">\n{}\n</script>",
+        head.facts
+    )
+}
+
+const ICONS: &str = "<link rel=\"icon\" href=\"favicon.ico\" sizes=\"32x32\">\n\
+    <link rel=\"icon\" href=\"assets/images/pihatu.svg\" type=\"image/svg+xml\">\n\
+    <link rel=\"apple-touch-icon\" href=\"assets/images/icon-180.png\">\n\
+    <link rel=\"manifest\" href=\"site.webmanifest\">";
+
+/// A text in JSON that may stand in a page.
+fn json(text: &str) -> String {
+    let text = text.replace('\\', "\\\\").replace('"', "\\\"");
+    format!("\"{}\"", text.replace('<', "\\u003c").replace('\n', " "))
+}
+
+/// The way to a page from the front page, for search results to show.
+fn trail(file: &str, title: &str) -> String {
+    format!(
+        "{{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [\n  \
+         {{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Pihatu\", \"item\": {}}},\n  \
+         {{\"@type\": \"ListItem\", \"position\": 2, \"name\": {}, \"item\": {}}}\n]}}",
+        json(&match whole("index.html") {
+            home if home.is_empty() => "index.html".to_owned(),
+            home => home,
+        }),
+        json(title),
+        json(&whole(file))
+    )
+}
+
+/// The questions and answers on the front page, as plain text.
+fn questions(front: &str) -> Vec<(String, String)> {
+    let section = front.split("id=\"questions\"").nth(1).unwrap();
+    let section = section.split("</section>").next().unwrap();
+    let plain = |html: &str| {
+        assert!(!html.contains('<'), "answers are plain text: {html}");
+        html.trim().to_owned()
+    };
+    let mut all = Vec::new();
+    for rest in section.split("<h3>").skip(1) {
+        let (question, rest) = rest.split_once("</h3>").unwrap();
+        let answer = rest
+            .split_once("<p>")
+            .unwrap()
+            .1
+            .split_once("</p>")
+            .unwrap()
+            .0;
+        all.push((plain(question), plain(answer)));
+    }
+    all
+}
+
+/// What stands between two marks on the front page, such as the size of the download.
+fn between<'a>(html: &'a str, from: &str, to: &str) -> &'a str {
+    html.split_once(from).unwrap().1.split_once(to).unwrap().0
+}
+
+/// Pihatu, the website, and the questions, in the words of schema.org. No ratings: there are none.
+fn facts(front: &str) -> String {
+    let version = between(front, "<span data-version>", "<");
+    let size = between(front, "<span data-size>", "<");
+    let file = format!("download/Pihatu-{version}-x64.msi");
+    assert!(front.contains(&file));
+    let home = match whole("index.html") {
+        home if home.is_empty() => "./".to_owned(),
+        home => home,
+    };
+    let source = repository().map_or(String::new(), |source| {
+        format!("\n    \"sameAs\": {},", json(&source))
+    });
+    let asked: Vec<String> = questions(front)
+        .iter()
+        .map(|(question, answer)| {
+            format!(
+                "      {{\"@type\": \"Question\", \"name\": {}, \"acceptedAnswer\": {{\"@type\": \"Answer\", \"text\": {}}}}}",
+                json(question),
+                json(answer)
+            )
+        })
+        .collect();
+    format!(
+        r##"{{"@context": "https://schema.org", "@graph": [
+  {{
+    "@type": "WebSite", "@id": "{home}#website", "url": "{home}", "name": "Pihatu", "alternateName": ["පිහාටු", "Pihatu Sinhala keyboard"],
+    "inLanguage": "en"
+  }},
+  {{
+    "@type": "SoftwareApplication", "@id": "{home}#pihatu", "name": "Pihatu", "alternateName": "පිහාටු", "url": "{home}",{source}
+    "description": {description},
+    "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Sinhala keyboard",
+    "operatingSystem": "Windows 10, Windows 11", "processorRequirements": "x64",
+    "softwareVersion": "{version}", "datePublished": "{date}", "fileSize": "{size} MB", "downloadUrl": {download},
+    "isAccessibleForFree": true, "offers": {{"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+    "license": "https://opensource.org/license/mit", "inLanguage": ["en", "si"],
+    "featureList": ["Singlish typing, by sound", "Works offline", "Keeps nothing that is typed", "Sinhala Unicode", "Practice window and key map"],
+    "image": {card}, "screenshot": {screenshot},
+    "author": {{"@type": "Organization", "name": "The Pihatu contributors"}}
+  }},
+  {{
+    "@type": "FAQPage", "@id": "{home}#questions", "isPartOf": {{"@id": "{home}#website"}}, "mainEntity": [
+{asked}
+    ]
+  }}
+]}}"##,
+        description = json(FRONT.1),
+        date = released(),
+        download = json(&whole(&file)),
+        card = json(&whole("assets/images/card.jpg")),
+        screenshot = json(&whole("assets/images/studio.webp")),
+        asked = asked.join(",\n"),
+    )
+}
+
+/// When the current version came out, going by the changelog.
+fn released() -> String {
+    let changelog = read("CHANGELOG.md");
+    let latest = changelog
+        .lines()
+        .find(|line| line.starts_with("## ["))
+        .unwrap();
+    latest.rsplit(' ').next().unwrap().to_owned()
+}
+
+/// Everyone is welcome, and so are the machines that answer questions with what they read here.
+fn robots() -> String {
+    let mut text = String::from(
+        "# Welcome, all of you: search engines, and those who answer questions with what they read here.\n\
+         User-agent: *\nAllow: /\n",
+    );
+    if setting("homepage").is_some() {
+        let _ = write!(text, "\nSitemap: {}\n", whole("sitemap.xml"));
+    }
+    text
+}
+
+/// Only once the website has an address: a sitemap consists of whole addresses.
+fn sitemap() -> Option<String> {
+    setting("homepage")?;
+    let mut xml = String::from(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
+    );
+    for file in ["index.html", "guide.html"]
+        .into_iter()
+        .chain(PAGES.iter().map(|page| page.file))
+    {
+        let _ = writeln!(
+            xml,
+            "  <url><loc>{}</loc><lastmod>{}</lastmod></url>",
+            whole(file),
+            released()
+        );
+    }
+    Some(xml + "</urlset>\n")
+}
+
+/// The website in short, for language models. See https://llmstxt.org.
+fn for_language_models(front: &str) -> String {
+    let version = between(front, "<span data-version>", "<");
+    let mut text = format!(
+        "# Pihatu\n\n> {}\n\n\
+         Pihatu (පිහාටු, \"feather\") is version {version}, for Windows 10 and 11 on x64 computers. It is free and open \
+         source under the MIT licence. It uses the Singlish scheme: letters are typed by sound, so t is ට, th is ත, \
+         d is ඩ and dh is ද.\n\n## Questions\n",
+        FRONT.1
+    );
+    for (question, answer) in questions(front) {
+        let _ = write!(text, "\n### {question}\n\n{answer}\n");
+    }
+    let link = |file: &str| {
+        if file == "index.html" && setting("homepage").is_none() {
+            file.to_owned()
+        } else {
+            whole(file)
+        }
+    };
+    let _ = write!(
+        text,
+        "\n## Pages\n\n- [Front page]({}): what Pihatu is, a box to try it, and the downloads\n- [Typing guide]({}): {}\n",
+        link("index.html"),
+        link("guide.html"),
+        GUIDE.1
+    );
+    for page in &PAGES {
+        let _ = writeln!(
+            text,
+            "- [{}]({}): {}",
+            page.title,
+            link(page.file),
+            page.description
+        );
+    }
+    text
+}
+
+fn manifest() -> String {
+    format!(
+        r##"{{
+  "name": "Pihatu, the Sinhala keyboard",
+  "short_name": "Pihatu",
+  "description": {},
+  "lang": "en",
+  "start_url": "index.html",
+  "display": "browser",
+  "background_color": "#99184a",
+  "theme_color": "#99184a",
+  "icons": [
+    {{"src": "assets/images/icon-192.png", "sizes": "192x192", "type": "image/png"}},
+    {{"src": "assets/images/icon-512.png", "sizes": "512x512", "type": "image/png"}},
+    {{"src": "assets/images/icon-full-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}}
+  ]
+}}
+"##,
+        json(FRONT.1)
+    )
+}
+
+/// The guide the programs contain, with a way back and a head of its own.
+fn guide() -> String {
+    let mut html = read("assets/guide.html");
+    let facts = trail("guide.html", "Typing guide");
+    let head = head(&Head {
+        file: "guide.html",
+        title: GUIDE.0,
+        description: GUIDE.1,
+        facts,
+    });
+    for (from, to) in [
+        ("<title>Pihatu typing guide</title>", format!("{head}\n{ICONS}")),
+        (
+            "and the keys that make it.</p>",
+            "and the keys that make it. <a style=\"color: inherit\" href=\"index.html\">Get the keyboard</a></p>".to_owned(),
+        ),
+        ("default-src 'none'; style-src", "default-src 'none'; img-src 'self'; manifest-src 'self'; connect-src 'self'; style-src".to_owned()),
+    ] {
+        assert_eq!(html.matches(from).count(), 1, "{from}");
+        html = html.replace(from, &to);
+    }
+    html
+}
+
+fn page(page: &Page) -> String {
+    let source = format!("{}\n\n{}", read(page.source), page.also);
+    let (mut text, mut inside, mut list) = (String::new(), String::new(), false);
+    for block in blocks(&source) {
+        let item = matches!(block, Block::Item(_));
+        if item != list {
+            text += if item { "<ul>\n" } else { "</ul>\n" };
+            list = item;
+        }
+        let _ = match block {
+            // It is the title of the page already.
+            Block::Heading(1, _) => Ok(()),
+            Block::Heading(level, heading) => {
+                let (id, heading) = (anchor(&heading), escape(&heading));
+                if level == 2 {
+                    let _ = writeln!(inside, "<li><a href=\"#{id}\">{heading}</a></li>");
+                }
+                writeln!(text, "<h{level} id=\"{id}\">{heading}</h{level}>")
+            }
+            Block::Paragraph(paragraph) => writeln!(text, "<p>{}</p>", inline(&paragraph)),
+            Block::Item(item) => writeln!(text, "<li>{}</li>", inline(&item)),
+        };
+    }
+    if list {
+        text += "</ul>\n";
+    }
+    let mut html = read("pihatu-settings/tests/page.template.html");
+    for (name, content) in [
+        ("source", page.source),
+        (
+            "head",
+            &head(&Head {
+                file: page.file,
+                title: &format!("{} – Pihatu, the Sinhala keyboard", page.title),
+                description: page.description,
+                facts: trail(page.file, page.title),
+            }),
+        ),
+        ("icons", ICONS),
+        ("title", page.title),
+        ("top", &top(page.file)),
+        ("inside", &inside),
+        ("text", &text),
+        ("bottom", &bottom()),
+    ] {
+        html = html.replace(&format!("{{{{{name}}}}}"), content);
+    }
+    html
+}
+
+/// The front page is written by hand, but for these three.
+fn front() -> String {
+    let mut html = read("web/index.html");
+    let head = head(&Head {
+        file: "index.html",
+        title: FRONT.0,
+        description: FRONT.1,
+        facts: facts(&html),
+    });
+    for (name, content) in [
+        ("meta", format!("{head}\n{ICONS}")),
+        ("top", top("index.html")),
+        ("bottom", bottom()),
+    ] {
+        let (from, to) = (format!("<!-- {name} -->\n"), format!("<!-- /{name} -->"));
+        let start = html.find(&from).unwrap() + from.len();
+        let end = html.find(&to).unwrap();
+        html.replace_range(start..end, &format!("{content}\n"));
+    }
+    html
+}
+
+#[test]
+fn the_website_is_up_to_date() {
+    let front = front();
+    let mut files: Vec<(&str, Option<String>)> =
+        PAGES.iter().map(|p| (p.file, Some(page(p)))).collect();
+    files.extend([
+        ("guide.html", Some(guide())),
+        ("robots.txt", Some(robots())),
+        ("sitemap.xml", sitemap()),
+        ("llms.txt", Some(for_language_models(&front))),
+        ("site.webmanifest", Some(manifest())),
+        ("index.html", Some(front)),
+    ]);
+    for (file, content) in files {
+        let path = root().join("web").join(file);
+        if std::env::var_os("PIHATU_BLESS").is_some() {
+            match &content {
+                Some(content) => std::fs::write(&path, content).unwrap(),
+                None => _ = std::fs::remove_file(&path),
+            }
+        }
+        let checked_in = std::fs::read_to_string(&path).ok();
+        assert!(
+            checked_in.map(|text| text.replace("\r\n", "\n")) == content,
+            "web/{file} is out of date; run: PIHATU_BLESS=1 cargo test -p pihatu-settings --test site"
+        );
+    }
+}
+
+/// Search engines cut off what is longer, and every page needs a title and description of its own.
+#[test]
+fn titles_and_descriptions_fit() {
+    let mut seen = std::collections::HashSet::new();
+    let texts = PAGES.iter().map(|page| (page.title, page.description));
+    for (title, description) in texts.chain([FRONT, GUIDE]) {
+        assert!(title.chars().count() <= 60, "{title}");
+        assert!(
+            (50..=160).contains(&description.chars().count()),
+            "{description}"
+        );
+        assert!(
+            seen.insert(title) && seen.insert(description),
+            "{title}: twice"
+        );
+    }
+}
+
+/// Every link within the website leads somewhere, and no picture, script or font comes from
+/// anywhere else.
+#[test]
+fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
+    let web = root().join("web");
+    let mut pages = 0;
+    for entry in std::fs::read_dir(&web).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().is_none_or(|extension| extension != "html") {
+            continue;
+        }
+        pages += 1;
+        let html = std::fs::read_to_string(&path).unwrap();
+        assert!(html.contains("default-src 'none'"), "{}", path.display());
+        for (attribute, may_leave) in [("href=\"", true), ("src=\"", false), ("srcset=\"", false)] {
+            for rest in html.split(attribute).skip(1) {
+                for to in rest.split('"').next().unwrap().split(", ") {
+                    let to = to.split(' ').next().unwrap();
+                    if to.starts_with("https://") {
+                        assert!(may_leave, "{}: {to}", path.display());
+                        continue;
+                    }
+                    let (file, id) = to.split_once('#').unwrap_or((to, ""));
+                    if file.starts_with("download/") && !web.join("download").exists() {
+                        // The installers are not kept with the source. `tools/site.ps1` puts them
+                        // there, and then runs this again.
+                        assert!(
+                            file.contains(env!("CARGO_PKG_VERSION")),
+                            "{to} is an old one"
+                        );
+                        continue;
+                    }
+                    let target = if file.is_empty() {
+                        path.clone()
+                    } else {
+                        web.join(file)
+                    };
+                    assert!(target.exists(), "{}: {to} is not there", path.display());
+                    if !id.is_empty() {
+                        let there = std::fs::read_to_string(&target).unwrap();
+                        assert!(
+                            there.contains(&format!("id=\"{id}\"")),
+                            "{}: {to}",
+                            path.display()
+                        );
+                    }
+                }
+            }
+        }
+    }
+    assert_eq!(
+        pages,
+        PAGES.len() + 3,
+        "the front page, the guide and the 404 page are there, too"
+    );
+}
+
+/// Wherever the front page shows keys and then Sinhala, that is what the keyboard makes of them.
+#[test]
+fn the_examples_are_right() {
+    let html = read("web/index.html");
+    let mut examples = 0;
+    for rest in html.split("<kbd>").skip(1) {
+        let Some((keys, after)) = rest.split_once("</kbd>") else {
+            panic!("{rest}")
+        };
+        // Up to the next key, or the end of what it belongs to.
+        let ends = ["</div>", "</p>", "</h3>"];
+        let end = ends.iter().filter_map(|end| after.find(end)).min();
+        let after = &after[..end.unwrap_or(after.len())];
+        let Some((_, sinhala)) = after.split_once("lang=\"si\">") else {
+            continue;
+        };
+        let sinhala = sinhala.split('<').next().unwrap();
+        let mut engine = Engine::new(Repaya::Traditional);
+        // Single letters are shown as they look with an a.
+        let full = if sinhala.chars().count() == 1 {
+            format!("{keys}a")
+        } else {
+            keys.to_owned()
+        };
+        for key in full.chars() {
+            let _ = engine.process_key(Key::Char(key), Modifiers::default());
+        }
+        assert_eq!(engine.preedit(), sinhala, "{keys}");
+        examples += 1;
+    }
+    assert!(examples >= 10, "found only {examples}");
+}
