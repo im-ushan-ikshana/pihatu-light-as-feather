@@ -11,12 +11,11 @@
     <DebugType>none</DebugType>
     <!-- Not all texts there are, but those of the edition. -->
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
-    <!-- Windows' own checks of the MSI count as errors, but for two. One wants a dialog that lists
-         every program with a text field in it, and asks to close them all; see Dialogs.wxs. The
-         other has doubts about replacing a product of the same version, which is how one changes
-         from one edition to the other. -->
+    <!-- The MSI validation of Windows is part of the build. ICE61 is suppressed because it warns
+         about replacing a product of the same version, which is how users switch between the
+         editions. -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <SuppressIces>ICE20;ICE61</SuppressIces>
+    <SuppressIces>ICE61</SuppressIces>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Texts.wxl;Texts.$(PihatuEdition).wxl" />

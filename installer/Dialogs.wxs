@@ -1,10 +1,6 @@
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Fragment>
-    <!-- Welcome, install, done. The dialogs are WiX's own.
-
-         Left out is the one for files in use. Windows loads the keyboard into every program with a
-         text field, so on removal it would ask to close nearly everything. Without it, Windows
-         removes what it can and asks for a restart if something is left. -->
+    <!-- Welcome, install, done. The dialogs are those of WiX, except for FilesInUse. -->
     <UI Id="PihatuUI">
       <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="9" />
       <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="14" />
@@ -34,10 +30,46 @@
                Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed" />
       <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
 
+      <!-- Windows Installer looks for a dialog of this name when files are in use, and reports the
+           internal error 2803 if there is none. That is the rule when updating or removing Pihatu,
+           because Windows loads the keyboard into every app with a text field. Nothing has to be
+           closed: files in use are moved aside and deleted at the next restart of Windows.
+
+           During an update it appears twice, first for the new version and then for the removal of
+           the previous one. The properties make it say so. -->
+      <Property Id="InUseTitle" Value="The keyboard is in use" />
+      <Property Id="InUseText" Value="The following apps have loaded the keyboard. The change takes effect in each of them after you restart it." />
+      <Dialog Id="FilesInUse" Width="370" Height="270" Title="[ProductName] Setup" KeepModeless="yes">
+        <Control Id="Continue" Type="PushButton" X="236" Y="243" Width="56" Height="17" Default="yes" Text="&amp;Continue">
+          <Publish Property="InUseTitle" Value="Removing the previous version" Order="1" />
+          <Publish Property="InUseText" Value="The following apps still use the previous version. Its files are deleted when you next restart Windows." Order="2" />
+          <Publish Event="EndDialog" Value="Ignore" Order="3" />
+        </Control>
+        <Control Id="Retry" Type="PushButton" X="20" Y="243" Width="72" Height="17" Text="&amp;Refresh list">
+          <Publish Event="EndDialog" Value="Retry" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="Cancel">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Transparent="yes" NoPrefix="yes" Text="{\WixUI_Font_Title}[InUseTitle]" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="You can continue without closing any apps." />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="370" Height="0" />
+        <Control Id="Text" Type="Text" X="20" Y="55" Width="330" Height="30" NoPrefix="yes" Text="[InUseText]" />
+        <Control Id="List" Type="ListBox" X="20" Y="92" Width="330" Height="130" Property="FileInUseProcess" Sunken="yes" TabSkip="yes" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="370" Height="0" />
+      </Dialog>
+
       <!-- 1722 is all Windows has to say if registering fails, and it says it badly. -->
       <Error Id="1722" Message="Windows couldn't register the Pihatu keyboard, so nothing has been installed. Restarting Windows and trying again may help. If it doesn't, please report this with the text that follows: action [2], location [3], command [4]." />
     </UI>
     <UIRef Id="WixUI_Common" />
+
+    <!-- Shows the dialog FilesInUse, and never closes apps. By default, a silent update would close
+         all apps that have loaded the keyboard. -->
+    <Property Id="MSIRESTARTMANAGERCONTROL" Value="DisableShutdown" />
+    <!-- Restarting the apps is enough; Windows does not have to be restarted. -->
+    <Property Id="REBOOT" Value="ReallySuppress" />
 
     <WixVariable Id="WixUIDialogBmp" Value="dialog.bmp" />
     <WixVariable Id="WixUIBannerBmp" Value="banner.bmp" />
