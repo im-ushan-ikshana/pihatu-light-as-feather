@@ -14,7 +14,7 @@ body:
     attributes: { label: Affected application, description: "Name and version, if the problem occurs in a specific application" }
   - type: input
     id: version
-    attributes: { label: Pihatu version and edition, description: "See Windows Settings > Apps > Installed apps", placeholder: "0.1.6, Pihatu Mini" }
+    attributes: { label: Pihatu version and edition, description: "See Windows Settings > Apps > Installed apps", placeholder: "0.1.7, Pihatu Mini" }
     validations: { required: true }
   - type: input
     id: windows

@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Security or conduct report
+    url: https://im-ushan-ikshana.github.io/pihatu-light-as-feather/help.html#confidential-reports
+    about: Please report these by email, not in a public issue.

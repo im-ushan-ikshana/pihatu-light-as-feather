@@ -26,6 +26,7 @@
 [**Typing guide**](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html) ·
 [**Report an issue**](../../issues/new/choose) ·
 [**Contributing**](CONTRIBUTING.md) ·
+[**Contact**](mailto:ushan.ikshana.here@gmail.com) ·
 [**Changelog**](CHANGELOG.md)
 
 <br>
@@ -438,7 +439,7 @@ of the keyboard. [Pihatu Mini](#editions) leaves Studio out.
 The tests feed every Unicode character and 300,000 random key events to the engine and check its output. Characters that
 merely look alike, such as Latin and Cyrillic letters, are not filtered.
 
-Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+Please report vulnerabilities by email to [ushan.ikshana.here@gmail.com](mailto:ushan.ikshana.here@gmail.com), as described in [SECURITY.md](SECURITY.md).
 
 ## Error handling
 
@@ -539,7 +540,7 @@ The test suite covers, among other things:
 
 ## Project status
 
-Current version: **0.1.6** ([changelog](CHANGELOG.md))
+Current version: **0.1.7** ([changelog](CHANGELOG.md))
 
 - [x] Keyboard for 64-bit and 32-bit Windows applications
 - [x] Pihatu Studio

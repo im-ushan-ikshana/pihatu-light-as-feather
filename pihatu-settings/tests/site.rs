@@ -134,7 +134,10 @@ fn escape(text: &str) -> String {
 
 /// From where a link leads in the project to where it leads on the website, if anywhere.
 fn address(to: &str) -> Option<String> {
-    if to.starts_with("https://") || to.starts_with("assets/") {
+    if ["https://", "mailto:", "assets/"]
+        .iter()
+        .any(|start| to.starts_with(start))
+    {
         return Some(to.to_owned());
     }
     if let Some(page) = PAGES.iter().find(|page| page.source == to) {
@@ -203,6 +206,9 @@ fn bottom(current: &str) -> String {
         ("security.html", "Security"),
         ("conduct.html", "Code of conduct"),
     ];
+    let support = read("SUPPORT.md");
+    let contact = format!("mailto:{}", between(&support, "(mailto:", ")"));
+    project.push((&contact, "Contact"));
     let source = repository();
     project.extend(source.as_deref().map(|source| (source, "Source code")));
     let columns = [
@@ -875,7 +881,7 @@ fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
             for rest in html.split(attribute).skip(1) {
                 for to in rest.split('"').next().unwrap().split(", ") {
                     let to = to.split(' ').next().unwrap();
-                    if to.starts_with("https://") {
+                    if to.starts_with("https://") || to.starts_with("mailto:") {
                         assert!(may_leave, "{}: {to}", path.display());
                         continue;
                     }

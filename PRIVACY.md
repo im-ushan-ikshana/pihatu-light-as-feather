@@ -43,13 +43,17 @@ As with any website, the hosting provider processes the IP address of visitors i
 
 Content that you post in the project's issues and discussions is public and is subject to the privacy policy of the platform that hosts the project. Please do not post personal information.
 
+## Email
+
+If you write to us, we use your address and your message only to handle your request. The mailbox is provided by Google (Gmail), whose privacy policy applies to it as well.
+
 ## Children
 
 Pihatu does not collect data from anyone, including children.
 
 ## Your rights
 
-Depending on where you live, you may have the right to access, correct or delete personal data, to object to its processing, or to lodge a complaint with a supervisory authority. We do not hold personal data about users of the software or the website. You can edit or delete content that you have posted in the project's spaces, or ask us to do so.
+Depending on where you live, you may have the right to access, correct or delete personal data, to object to its processing, or to lodge a complaint with a supervisory authority. Apart from emails that you send us, we do not hold personal data about users of the software or the website. You can edit or delete content that you have posted in the project's spaces, or ask us to do so.
 
 ## Changes
 
@@ -57,4 +61,4 @@ We may update this policy. The effective date is stated at the top of this page,
 
 ## Contact
 
-See [Support](SUPPORT.md). Security measures and the reporting of vulnerabilities are described in the [security policy](SECURITY.md).
+Write to [ushan.ikshana.here@gmail.com](mailto:ushan.ikshana.here@gmail.com), or see [Support](SUPPORT.md). Security measures and the reporting of vulnerabilities are described in the [security policy](SECURITY.md).

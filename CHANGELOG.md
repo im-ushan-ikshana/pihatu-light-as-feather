@@ -3,6 +3,21 @@
 All notable changes to Pihatu are documented in this file. The format is based on
 [Keep a Changelog](https://keepachangelog.com), and the project follows [Semantic Versioning](https://semver.org).
 
+## [0.1.7] - 2026-12-26
+
+### Added
+
+- Contact by email, for questions and confidential reports. The address is in the support page, the security policy, the
+  code of conduct, the terms of use and the privacy policy.
+- Published releases on GitHub.
+
+### Changed
+
+- New design of the website. All pages share one layout, lead to each other and are illustrated with drawings of Sri
+  Lankan landscapes that gain colour when you point at them.
+- The website links to the source code.
+- The privacy policy describes how emails are handled.
+
 ## [0.1.6] - 2026-12-26
 
 ### Added

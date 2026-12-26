@@ -75,8 +75,8 @@ agree that your work is licensed under the [MIT licence](LICENSE).
 1. Update the version in `Cargo.toml` and `pihatu-studio/Cargo.toml`, and run `cargo update --workspace` in both
    workspaces.
 2. Update `CHANGELOG.md` and the version in the README.
-3. Run all tests on a local Windows computer. Some integration tests need an interactive desktop, which hosted runners do
-   not provide.
+3. Run all tests on a local Windows computer, and test the installers that `installer/build.ps1` creates. Some
+   integration tests need an interactive desktop, which hosted runners do not provide.
 4. Commit the changes, then create and push the version tag:
 
    ```sh
@@ -84,9 +84,8 @@ agree that your work is licensed under the [MIT licence](LICENSE).
    git push origin master v<version>
    ```
 
-5. The [Build](.github/workflows/build.yml) workflow creates both installers and a draft release. The website is then
+5. The [Build](.github/workflows/build.yml) workflow creates both installers and publishes the release. The website is then
    [deployed](.github/workflows/deploy-website.yml) with the new installers.
-6. Test the installers from the draft release, then publish it.
 
 ### Updating only the website
 

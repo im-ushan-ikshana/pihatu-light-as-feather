@@ -6,8 +6,8 @@ Security fixes are provided for the latest release.
 
 ## Reporting a vulnerability
 
-Please do not report security vulnerabilities in public issues. Use GitHub's
-[private vulnerability reporting](../../security/advisories/new) instead, and include
+Please do not report security vulnerabilities in public issues. Send an email to
+[ushan.ikshana.here@gmail.com](mailto:ushan.ikshana.here@gmail.com) instead, and include
 
 - the affected version,
 - a description of the problem and its impact,

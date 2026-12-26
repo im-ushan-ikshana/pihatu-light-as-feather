@@ -16,7 +16,11 @@
 
 ## Confidential reports
 
-Report security vulnerabilities and violations of the [code of conduct](CODE_OF_CONDUCT.md) through a [private report](../../security/advisories/new). Private reports are visible to the maintainers only. For conduct reports, begin the title with "Conduct".
+Report security vulnerabilities and violations of the [code of conduct](CODE_OF_CONDUCT.md) by email to [ushan.ikshana.here@gmail.com](mailto:ushan.ikshana.here@gmail.com), not in a public issue. For conduct reports, begin the subject with "Conduct".
+
+## Contact
+
+For questions that do not belong in a public issue, write to [ushan.ikshana.here@gmail.com](mailto:ushan.ikshana.here@gmail.com).
 
 ## Contributing
 

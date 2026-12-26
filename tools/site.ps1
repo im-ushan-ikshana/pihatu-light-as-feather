@@ -89,9 +89,10 @@ $source = Select-String -Path $manifest -Pattern '^repository = "(.+)"'
 $site = Select-String -Path $manifest -Pattern '^homepage = "(.+)"'
 if ($source -and $site) {
     New-Item web/.well-known -ItemType Directory -Force | Out-Null
-    $contact, $home_ = $source.Matches[0].Groups[1].Value, $site.Matches[0].Groups[1].Value
+    $home_ = $site.Matches[0].Groups[1].Value
+    $contact = (Select-String -Path SECURITY.md -Pattern 'mailto:[^)\s]+').Matches[0].Value
     $expires = (Get-Date).ToUniversalTime().AddMonths(11).ToString('yyyy-MM-ddT00:00:00Z')
-    [IO.File]::WriteAllText("$folder/web/.well-known/security.txt", ("Contact: $contact/security/advisories/new",
+    [IO.File]::WriteAllText("$folder/web/.well-known/security.txt", ("Contact: $contact",
             "Expires: $expires", "Policy: $home_/security.html", 'Preferred-Languages: en, si', "Canonical: $home_/.well-known/security.txt", '') -join "`n")
 }
 if (-not $site) { Write-Host 'No website address set: canonical URLs and the sitemap are omitted. See -Address.' }

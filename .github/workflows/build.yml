@@ -164,7 +164,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Draft release
+    name: Release
     needs: [check, linux, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -200,11 +200,12 @@ jobs:
             cat installers/SHA256SUMS.txt
             echo '```'
           } > notes.md
-      # The draft is published manually after testing.
-      - name: Create draft release
+      # Runs only if all jobs before it have passed. The new version becomes the latest release.
+      - name: Publish release
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" installers/* --clobber
+            gh release edit "$TAG" --draft=false --latest
           else
-            gh release create "$TAG" installers/* --draft --verify-tag --title "Pihatu $VERSION" --notes-file notes.md
+            gh release create "$TAG" installers/* --latest --verify-tag --title "Pihatu $VERSION" --notes-file notes.md
           fi

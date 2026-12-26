@@ -57,4 +57,4 @@ We may update these terms. The effective date is stated at the top of this page,
 
 ## Contact
 
-See [Support](SUPPORT.md).
+Write to [ushan.ikshana.here@gmail.com](mailto:ushan.ikshana.here@gmail.com), or see [Support](SUPPORT.md).

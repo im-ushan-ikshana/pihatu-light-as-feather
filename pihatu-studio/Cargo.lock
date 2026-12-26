@@ -1713,14 +1713,14 @@ checksum = "5be167a7af36ee22fe3115051bc51f6e6c7054c9348e28deb4f49bd6f705a315"
 
 [[package]]
 name = "pihatu-core"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "zeroize",
 ]
 
 [[package]]
 name = "pihatu-settings"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "pihatu-core",
  "windows 0.101.0",
@@ -1729,7 +1729,7 @@ dependencies = [
 
 [[package]]
 name = "pihatu-studio"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "embed-resource",
  "gpui",
