@@ -1,11 +1,9 @@
-# Puts the website online that a build has made, together with the installers of that build. So
-# what the website offers is always the latest version, and the checksums on it are those of the
-# files behind its buttons.
+# Deploys the website of a successful build to GitHub Pages.
 #
-# It follows the workflow "Build", and thus only a version tagged on master. It runs on master
-# itself, which is the only branch GitHub allows to publish here.
+# The website contains the installers of the same build, so downloads and checksums always match.
+# Runs on master, the only branch that may deploy to the github-pages environment.
 name: Website
-run-name: Website of ${{ github.event.workflow_run.head_branch }}
+run-name: Deploy website ${{ github.event.workflow_run.head_branch }}
 
 on:
   workflow_run:
@@ -20,13 +18,13 @@ concurrency:
 
 jobs:
   prepare:
-    name: Take it from the build
+    name: Prepare
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      actions: read # for the artifacts of the build
-      pages: read # for the address
+      actions: read # download artifacts
+      pages: read # website address
     outputs:
       go: ${{ steps.compare.outputs.go }}
       version: ${{ steps.compare.outputs.version }}
@@ -35,7 +33,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       BUILD: ${{ github.event.workflow_run.id }}
     steps:
-      # A tag that is not on master ends in a build that has made nothing, and that is no mistake.
+      # Skipped builds succeed without artifacts.
       - id: look
         run: |
           count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD/artifacts?name=website" --jq '[.artifacts[] | select(.expired | not)] | length')
@@ -56,12 +54,12 @@ jobs:
           online=$(curl --silent --fail --location "$address" | version_of || true)
           echo "version=$new" >> "$GITHUB_OUTPUT"
           echo "address=${address%/}" >> "$GITHUB_OUTPUT"
-          # Running an old build again must not bring an old version back.
+          # Never replace the website with an older version.
           if [ -n "$online" ] && [ "$(printf '%s\n' "$new" "$online" | sort --version-sort | tail -n 1)" != "$new" ]; then
-            echo "::warning title=The website stays as it is::It has $online, which is newer than $new."
+            echo "::warning title=Deployment skipped::The website already offers version $online, which is newer than $new."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
-            echo "From ${online:-nothing} to $new"
+            echo "Current version: ${online:-none}, new version: $new"
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.compare.outputs.go == 'true'
@@ -71,14 +69,14 @@ jobs:
           include-hidden-files: true # .well-known
 
   publish:
-    name: Publish
+    name: Deploy
     needs: prepare
     if: needs.prepare.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       pages: write
-      id-token: write # proves to Pages where this comes from
+      id-token: write # verify the origin of the deployment
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -86,8 +84,8 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-  look-at-it:
-    name: Do its buttons lead to this build?
+  verify:
+    name: Verify downloads
     needs: [prepare, publish]
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -96,7 +94,7 @@ jobs:
       VERSION: ${{ needs.prepare.outputs.version }}
     steps:
       - run: |
-          # It takes a moment until everyone gets the new one.
+          # Wait until the new version is served.
           for _ in $(seq 40); do
             curl --silent --fail "$ADDRESS/?$RANDOM" > page.html || true
             grep -q "<span data-version>$VERSION<" page.html && break
@@ -111,4 +109,4 @@ jobs:
             promised=$(sed -n "s/.*<code $mark>\([0-9A-F]*\)<.*/\1/p" page.html | tr 'A-F' 'a-f')
             echo "$promised  $file" | sha256sum --check --strict
           done
-          echo "[$ADDRESS]($ADDRESS) offers version $VERSION, and the checksums are right." >> "$GITHUB_STEP_SUMMARY"
+          echo "[$ADDRESS]($ADDRESS) serves version $VERSION. All checksums match." >> "$GITHUB_STEP_SUMMARY"

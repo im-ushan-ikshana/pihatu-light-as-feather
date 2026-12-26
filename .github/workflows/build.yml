@@ -1,18 +1,15 @@
-# Builds both installers, and the website that offers them, when a version on master is tagged, and
-# only then. After that, website.yml puts the website online.
+# Builds the installers and the website for a release.
 #
-#     git tag v0.1.3 && git push origin master v0.1.3
-#
-# GitHub starts this for a tag, but cannot be told that the tag has to be on master: listed next
-# to each other, tags and branches would mean either of them. So the first job looks, and unless
-# both are the case, nothing else runs.
+# Runs for version tags only. GitHub cannot combine tag and branch filters, so the first job
+# verifies that the tagged commit is on master and that the tag matches the version in Cargo.toml.
+# Otherwise the remaining jobs are skipped.
 name: Build
 
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
 
-# A job may read the source. Whatever else it needs, it says itself.
+# Least privilege: jobs request additional permissions individually.
 permissions:
   contents: read
 
@@ -22,12 +19,12 @@ concurrency:
 
 jobs:
   check:
-    name: A version on master?
+    name: Verify tag
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
-      pages: read # for the address of the website
+      pages: read # website address
     outputs:
       go: ${{ steps.look.outputs.go }}
       version: ${{ steps.look.outputs.version }}
@@ -35,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # all of the history, to see what master consists of
+          fetch-depth: 0 # full history for the ancestry check
           persist-credentials: true
       - id: look
         env:
@@ -43,18 +40,18 @@ jobs:
         run: |
           git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
           if ! git merge-base --is-ancestor HEAD refs/remotes/origin/master; then
-            echo "::warning title=Nothing is built::$TAG is not on master. If it should be, push master and run this again."
+            echo "::warning title=Build skipped::$TAG does not point to a commit on master."
             echo "go=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
           if [ "v$version" != "$TAG" ]; then
-            echo "::error title=Which version is it?::The tag says $TAG, but Cargo.toml says $version."
+            echo "::error title=Version mismatch::The tag is $TAG, but the version in Cargo.toml is $version."
             exit 1
           fi
           echo "go=true" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      # Search engines and messengers need whole addresses.
+      # Needed for canonical URLs, the sitemap and link previews.
       - id: pages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,18 +59,18 @@ jobs:
           if address=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url); then
             echo "address=$address" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning title=No website::GitHub Pages is not switched on, so the website does not know its address."
+            echo "::warning title=GitHub Pages is disabled::The website is built without absolute URLs."
           fi
 
-  # Releases are for Windows only at present. This keeps the place, and always passes.
+  # Placeholder until Linux packages are available. Always passes.
   linux:
-    name: Linux (not built yet)
+    name: Linux
     needs: check
     if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: echo "Nothing to do. The sources for Linux are in pihatu-linux, but have not been released yet."
+      - run: echo "Linux packages are not built yet."
 
   windows:
     name: Windows
@@ -83,7 +80,7 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
-      actions: write # for the artifacts
+      actions: write # upload artifacts
     defaults:
       run:
         shell: pwsh
@@ -93,31 +90,31 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false # what is built here has no business with them
+          persist-credentials: false
 
-      - name: Rust
+      - name: Install Rust
         run: |
           rustup toolchain install stable --profile minimal --component clippy --component rustfmt
           rustup default stable
           rustc --version
 
-      - name: Format and lints
+      - name: Check formatting and lints
         run: |
           cargo fmt --check
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cargo clippy --locked --workspace --all-targets -- -D warnings
 
-      - name: Tests of the engine, its C interface and the website
+      - name: Run platform-independent tests
         run: |
           cargo test --locked -p pihatu-core -p pihatu-ffi
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cargo test --locked -p pihatu-settings --test site
 
-      # These need a Windows with a desktop, a keyboard list and text services, which GitHub's
-      # computers may not have in full. They show what they find, but do not hold up the build.
-      # Run them on a real computer before tagging.
-      - name: Tests that depend on Windows
+      # These tests need an interactive desktop and text services, which hosted runners may not
+      # provide. Failures are reported but do not fail the build.
+      - name: Run Windows integration tests
         continue-on-error: true
+        timeout-minutes: 30
         run: |
           cargo test --locked -p pihatu-settings -p pihatu-win
           $first = $LASTEXITCODE
@@ -126,21 +123,21 @@ jobs:
           Pop-Location
           if ($first) { exit $first }
 
-      - name: Where the project and its website are
+      - name: Configure website address
         env:
           SITE: ${{ needs.check.outputs.address }}
           PRIVATE: ${{ github.event.repository.private }}
         run: |
           $where = @{}
           if ($env:SITE) { $where.Address = $env:SITE }
-          # As long as the repository is private, links to it would only lead visitors to an error.
+          # Visitors cannot open links to a private repository.
           if ($env:PRIVATE -ne 'true') { $where.Repository = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY" }
           if ($where.Count) { ./tools/site.ps1 @where -RememberOnly }
 
-      - name: Installers, checksums and website
+      - name: Build installers and website
         run: ./installer/build.ps1
 
-      - name: Show the checksums
+      - name: Summarise checksums
         run: |
           $rows = Get-Content dist/SHA256SUMS.txt | ForEach-Object {
               $sum, $file = $_ -split '  ', 2
@@ -158,22 +155,22 @@ jobs:
             dist/SHA256SUMS.txt
           if-no-files-found: error
 
-      # Complete, with these very installers and their checksums. website.yml puts it online.
+      # Deployed by website.yml.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: website
           path: web/
-          include-hidden-files: true # .nojekyll and .well-known
+          include-hidden-files: true # .well-known
           if-no-files-found: error
 
   release:
-    name: Draft of the release
+    name: Draft release
     needs: [check, linux, windows]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # for the release
-      actions: read # for the artifacts
+      contents: write # create the release
+      actions: read # download artifacts
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -187,15 +184,15 @@ jobs:
         with:
           name: installers
           path: installers
-      - name: Compare the checksums, and write down what is new
+      - name: Verify checksums and create release notes
         run: |
           (cd installers && sha256sum --check --strict SHA256SUMS.txt)
           {
             awk -v head="## [$VERSION]" 'index($0, head) == 1 { on = 1; next } /^## \[/ { on = 0 } on' CHANGELOG.md
-            echo "### Which one?"
+            echo "### Downloads"
             echo
-            echo "- \`Pihatu-$VERSION-x64.msi\`: everything, with Studio to practise in"
-            echo "- \`Pihatu-Mini-$VERSION-x64.msi\`: only the keyboard and the feather next to the clock"
+            echo "- \`Pihatu-$VERSION-x64.msi\`: keyboard, tray icon and Pihatu Studio"
+            echo "- \`Pihatu-Mini-$VERSION-x64.msi\`: keyboard and tray icon only"
             echo
             echo "### SHA-256"
             echo
@@ -203,8 +200,8 @@ jobs:
             cat installers/SHA256SUMS.txt
             echo '```'
           } > notes.md
-      # A draft, for someone to install it once before everyone can. Publishing it is one click.
-      - name: Draft
+      # The draft is published manually after testing.
+      - name: Create draft release
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" installers/* --clobber
