@@ -27,8 +27,8 @@ impl Studio {
 
         let writing = card(theme).child(field(
             "Repaya",
-            "How an r before another letter is written. Open apps follow when you next click \
-             into a text field.",
+            "Spelling of an r before another consonant. Open apps apply a change when you next \
+             click into a text field.",
             self.saving(&[
                 Request::SetModernRepaya(true),
                 Request::SetModernRepaya(false),
@@ -60,8 +60,8 @@ impl Studio {
         ));
         let opening = card(theme)
             .child(self.tick(
-                "Show the feather at sign-in",
-                "Next to the clock, with a menu to open Studio.",
+                "Show the tray icon at sign-in",
+                "Provides quick settings and opens Studio.",
                 startup,
                 Request::SetStartup,
                 theme,
@@ -70,7 +70,7 @@ impl Studio {
             .child(separator(theme))
             .child(self.tick(
                 "Desktop shortcut",
-                "Another way to open Studio, besides the feather.",
+                "Opens Studio without the tray icon.",
                 shortcut,
                 Request::SetShortcut,
                 theme,
@@ -79,20 +79,19 @@ impl Studio {
         let (color, value, detail) = match (keyboard_installed, keyboard_added) {
             (Some(true), Some(false)) => (
                 theme.muted_foreground,
-                "Installed, but not switched on",
-                "It is on this computer, but not yet among your keyboards.",
+                "Installed, but not enabled",
+                "The keyboard is installed but not in your keyboard list yet.",
             ),
             (Some(true), _) => (
                 theme.success,
                 "Ready",
-                "Press Win+Space in any app to switch to Pihatu. If it is listed twice there, or \
-                 the full stop types a letter, repair it.",
+                "Press Win+Space in any app to switch to Pihatu. Choose Repair if Sinhala is listed \
+                 twice or punctuation keys type letters.",
             ),
             (Some(false), _) => (
                 theme.muted_foreground,
                 "Not installed",
-                "You can practise here. To type Sinhala in other apps, install Pihatu with its \
-                 installer.",
+                "You can practise in Studio. To type Sinhala in other apps, run the Pihatu installer.",
             ),
             (None, _) if self.pending.is_some() => (theme.muted_foreground, "Checking", ""),
             (None, _) => (
@@ -141,7 +140,7 @@ impl Studio {
                         quiet(theme)
                             .flex_1()
                             .min_w(px(200.))
-                            .child("Every letter and its keys, to keep open or print."),
+                            .child("Printable reference of all letters and their keys."),
                     )
                     .child(
                         button("guide", "Open typing guide", Some(Icon::Book), theme).on_click(
@@ -156,20 +155,20 @@ impl Studio {
             .gap_6()
             .child(title(
                 "Settings",
-                "For your account only. Changes are saved right away.",
+                "Settings apply to your user account and are saved immediately.",
                 theme,
             ))
             .child(group(
-                "Writing",
-                "What the letters look like.",
+                "Spelling",
+                "How conjunct letters are written.",
                 writing,
                 layout,
                 theme,
             ))
             .child(separator(theme))
             .child(group(
-                "Opening Studio",
-                "Studio itself never starts by itself.",
+                "Access",
+                "Studio does not start automatically.",
                 opening,
                 layout,
                 theme,
@@ -177,7 +176,7 @@ impl Studio {
             .child(separator(theme))
             .child(group(
                 "Keyboard",
-                "What types Sinhala in your other apps.",
+                "Status of the Pihatu keyboard in Windows.",
                 keyboard,
                 layout,
                 theme,

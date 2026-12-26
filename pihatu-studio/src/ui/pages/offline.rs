@@ -6,32 +6,32 @@ use crate::ui::layout::{GAP, Layout};
 use crate::ui::parts::{card, heading, icon, quiet, title};
 use crate::ui::theme::Theme;
 
-/// Where to go for updates and help. Taken from Cargo.toml, and empty if it is not set there.
-const HOME_PAGE: &str = env!("CARGO_PKG_REPOSITORY");
+/// The website, for updates and support. Taken from Cargo.toml, and empty if it is not set there.
+const HOME_PAGE: &str = env!("CARGO_PKG_HOMEPAGE");
 
 const PROMISES: [(Icon, &str, &str); 4] = [
     (
         Icon::Shield,
         "Blocked by Windows",
-        "Studio runs in a sandbox that has no permission to use the network. Windows itself blocks \
-         anything it could try to send.",
+        "Studio runs in a sandbox without permission to use the network. Windows blocks every \
+         attempt to connect.",
     ),
     (
         Icon::Eye,
-        "Nothing is reported",
-        "No update checks, no telemetry, no crash reports, no account. There is nobody at the other \
-         end.",
+        "No data collection",
+        "No update checks, no telemetry, no crash reports and no accounts.",
     ),
     (
         Icon::Lock,
-        "Locked in",
-        "The sandbox also keeps Studio away from your files and from other programs. If it can't be \
-         set up, Studio doesn't start.",
+        "Isolated",
+        "The sandbox also prevents access to your files and to other programs. Studio does not start \
+         without it.",
     ),
     (
         Icon::Keyboard,
-        "The keyboard too",
-        "It contains no network code, saves nothing you type, and stays out of password fields.",
+        "Offline keyboard",
+        "The keyboard contains no networking code, does not store what you type, and is inactive in \
+         password fields.",
     ),
 ];
 
@@ -81,8 +81,8 @@ impl Studio {
             .flex_col()
             .gap_6()
             .child(title(
-                "Offline, always",
-                "Pihatu never starts a network task. Not now and not in the background.",
+                "Offline",
+                "Pihatu does not use the network, neither while you work nor in the background.",
                 theme,
             ))
             .child(
@@ -93,11 +93,10 @@ impl Studio {
                     .children(PROMISES.map(promise)),
             )
             .child(
-                card(theme).p_5().gap_3().child(heading("Updates and help")).child(
+                card(theme).p_5().gap_3().child(heading("Updates and support")).child(
                     quiet(theme).max_w(px(680.)).child(
-                        "Because nothing here goes online, Pihatu can't tell you about new versions. \
-                         When you want one, or need help, please visit Pihatu's GitHub page yourself, \
-                         in your browser.",
+                        "Pihatu does not check for updates. For new versions and support, please open the \
+                         Pihatu website in your browser.",
                     ),
                 )
                 .children(address),

@@ -92,7 +92,7 @@ impl Studio {
             .gap_6()
             .child(title(
                 "Legal",
-                "What you may do with Pihatu, and what it does with your data: nothing.",
+                "Terms of use, privacy policy and licence.",
                 theme,
             ))
             .child(choose)

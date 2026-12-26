@@ -1,6 +1,6 @@
 <!-- What the dialogs say, where WiX's own words would not tell people much.
      What differs between the editions is in Texts.Full.wxl and Texts.Mini.wxl. -->
 <WixLocalization Culture="en-US" xmlns="http://wixtoolset.org/schemas/v4/wxl">
-  <String Id="ExitDialogTitle" Overridable="no" Value="{\WixUI_Font_Bigger}All done" />
+  <String Id="ExitDialogTitle" Overridable="no" Value="{\WixUI_Font_Bigger}Installation complete" />
   <String Id="ExitDialogDescription" Overridable="no" Value="Choose Finish to close this window." />
 </WixLocalization>

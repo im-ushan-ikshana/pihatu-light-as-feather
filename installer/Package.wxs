@@ -34,7 +34,7 @@
       </Component>
       <Component Directory="INSTALLFOLDER">
         <File Id="Tray" Source="$(Files)\pihatu-tray.exe" KeyPath="yes">
-          <Shortcut Id="TrayShortcut" Name="Pihatu" Description="Shows the feather next to the clock"
+          <Shortcut Id="TrayShortcut" Name="Pihatu" Description="Shows the Pihatu icon in the notification area"
                     Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER"
                     Icon="Pihatu.exe" Advertise="yes" />
         </File>
