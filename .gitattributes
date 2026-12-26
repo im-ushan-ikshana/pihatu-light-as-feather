@@ -1,0 +1,19 @@
+# The same bytes on every computer. The programs contain the guide and the legal texts, and tests
+# compare them with what the engine writes.
+* text=auto eol=lf
+
+*.bmp  binary
+*.ico  binary
+*.jpg  binary
+*.msi  binary
+*.png  binary
+*.webp binary
+*.woff2 binary
+
+# Written by programs; not worth reading in a comparison
+Cargo.lock                    -diff
+web/assets/engine.js          -diff linguist-generated
+web/assets/landing.js         linguist-generated
+assets/guide.html             linguist-generated
+web/guide.html                linguist-generated
+pihatu-ffi/include/pihatu.h   linguist-generated

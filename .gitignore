@@ -1,0 +1,32 @@
+# What Cargo builds, here and in the folders that are workspaces of their own
+target/
+
+# What installer/build.ps1 and CMake build
+/dist/
+/build/
+
+# The installers offered on the website. tools/site.ps1 puts them there, together with their
+# checksums on the front page. In here each version would weigh 5 MB, for ever.
+/web/download/
+
+# Left behind by editors, tools and systems
+.vs/
+.vscode/
+.idea/
+*.swp
+*.bak
+*.orig
+*.rej
+*.log
+*.pdb
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Never to be shared
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+.claude/settings.local.json
