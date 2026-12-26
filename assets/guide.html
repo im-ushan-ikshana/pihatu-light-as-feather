@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One file, no scripts, no fonts or pictures from elsewhere. This line makes the browser hold it to that. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Pihatu typing guide</title>
+<style>
+:root {
+  --page: #ffffff; --text: #09090b; --quiet: #62626b; --line: #e4e4e7; --soft: #f4f4f5;
+  --card: #ffffff; --accent: #99184a;
+  --sinhala: "Nirmala UI", "Iskoola Pota", "Noto Sans Sinhala", "Sinhala Sangam MN", sans-serif;
+  --latin: "Segoe UI", system-ui, -apple-system, "Noto Sans", sans-serif;
+  --keys: Consolas, ui-monospace, "SF Mono", "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #09090b; --text: #fafafa; --quiet: #a1a1aa; --line: #27272a; --soft: #1b1b1f;
+    --card: #0f0f12; --accent: #f0769f;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--page); color: var(--text); font: 1rem/1.6 var(--latin); }
+[lang="si"] { font-family: var(--sinhala); }
+main, header > div, nav > ul, footer { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+header { padding: clamp(1.75rem, 6vw, 4rem) 0 clamp(1.25rem, 4vw, 2.25rem); }
+header > div { display: flex; align-items: center; gap: clamp(1rem, 3vw, 1.75rem); }
+header svg { flex: none; width: clamp(3.5rem, 11vw, 5.5rem); height: auto; }
+h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; }
+header p { margin: 0.4rem 0 0; color: var(--quiet); max-width: 38rem; }
+
+nav { position: sticky; top: 0; z-index: 1; background: var(--page); border-block: 1px solid var(--line); }
+nav > ul { display: flex; gap: 0.25rem; margin-block: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+nav a { display: block; padding: 0.8rem 0.75rem; color: var(--quiet); font-size: 0.9rem; white-space: nowrap; text-decoration: none; border-bottom: 2px solid transparent; }
+nav a:hover, nav a:focus-visible { color: var(--text); border-color: var(--accent); }
+
+section { padding-top: clamp(2rem, 5vw, 3rem); }
+h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.01em; }
+h2 [lang="si"] { margin-left: 0.4rem; color: var(--quiet); font-size: 1.05rem; font-weight: 400; }
+section > p { margin: 0.25rem 0 0; color: var(--quiet); max-width: 44rem; }
+kbd { display: inline-block; padding: 0 0.4rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--soft); font: 0.85rem/1.5rem var(--keys); }
+
+.letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(6.75rem, 28vw), 1fr)); gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.letters li { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 0.9rem 0.4rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); text-align: center; }
+.letters b { font-size: 2rem; font-weight: 400; line-height: 1.35; }
+.letters span { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+/* Whole words need more room than single letters. */
+.words { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
+.words b { font-size: 1.75rem; }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.rules article { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); }
+h3 { margin: 0; font-size: 1rem; }
+h3 [lang="si"] { color: var(--quiet); font-weight: 400; }
+.rules p { margin: 0.2rem 0 0.7rem; color: var(--quiet); font-size: 0.92rem; }
+dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.4rem 1rem; margin: 0; }
+dl div { display: flex; align-items: center; gap: 0.6rem; }
+dd { margin: 0; font-size: 1.35rem; }
+
+footer { padding: 2.5rem 0 3rem; color: var(--quiet); font-size: 0.9rem; }
+@media print {
+  nav { display: none; }
+  header, section { padding-top: 0.75rem; }
+  .letters li, .rules article { break-inside: avoid; }
+  .letters { grid-template-columns: repeat(8, 1fr); }
+  .words { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <svg role="img" aria-label="A feather" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B51F52"/>
+      <stop offset="1" stop-color="#650E2C"/>
+    </linearGradient>
+    <linearGradient id="vane" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFC247"/>
+      <stop offset="0.5" stop-color="#FFF1D6"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <mask id="cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <path fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" d="M60 200C88 152 134 106 192 60"/>
+      <path stroke="#000" stroke-width="3" stroke-linejoin="round"
+            d="M104 158L206 135L202 170ZM138 120L226 94L222 121ZM104 142L82 102L98 90ZM136 108L118 60L136 50Z"/>
+    </mask>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#ground)"/>
+  <path mask="url(#cuts)" fill="url(#vane)"
+        d="M80 182C64 152 74 118 98 92C126 62 166 42 216 36C218 78 206 116 180 144C154 172 116 190 80 182Z"/>
+  <path fill="none" stroke="#FFC247" stroke-width="9" stroke-linecap="round" d="M44 222C54 206 64 194 76 180"/>
+</svg>
+    <div>
+      <h1>Pihatu typing guide <span lang="si">පිහාටු</span></h1>
+      <p>Type Sinhala the way it sounds, in Latin letters. This page lists every letter and the keys that make it.</p>
+    </div>
+  </div>
+</header>
+<nav aria-label="Sections">
+  <ul>
+    <li><a href="#basics">Basics</a></li>
+    <li><a href="#vowels">Vowels</a></li>
+    <li><a href="#vowel-signs">Vowel signs</a></li>
+    <li><a href="#consonants">Consonants</a></li>
+    <li><a href="#prenasalised">Prenasalised</a></li>
+    <li><a href="#signs">Signs</a></li>
+    <li><a href="#joining">Joining letters</a></li>
+    <li><a href="#words">Words to try</a></li>
+  </ul>
+</nav>
+<main>
+  <section id="basics">
+    <h2>Basics</h2>
+    <div class="rules">
+      <article>
+        <h3>Switch to Pihatu</h3>
+        <p>On Windows press <kbd>Win</kbd> + <kbd>Space</kbd>. On Linux use the input method menu of IBus or Fcitx5.</p>
+      </article>
+      <article>
+        <h3>Type what you hear</h3>
+        <p>A plain <kbd>t</kbd> or <kbd>d</kbd> is the hard <span lang="si">ට</span> <span lang="si">ඩ</span>. With an <kbd>h</kbd> it is the soft <span lang="si">ත</span> <span lang="si">ද</span>.</p>
+      </article>
+      <article>
+        <h3>Capitals matter</h3>
+        <p>Shift picks the other letter: <kbd>n</kbd> <span lang="si">න</span> and <kbd>N</kbd> <span lang="si">ණ</span>, <kbd>l</kbd> <span lang="si">ල</span> and <kbd>L</kbd> <span lang="si">ළ</span>. Caps Lock is ignored.</p>
+      </article>
+      <article>
+        <h3>Words finish themselves</h3>
+        <p>The underlined word is done when you press Space, Enter or a punctuation mark. Until then Backspace takes back one key at a time.</p>
+      </article>
+    </div>
+  </section>
+  <section id="vowels">
+    <h2>Vowels <span lang="si">ස්වර</span></h2>
+    <p>At the start of a word, or after another vowel.</p>
+    <ul class="letters">
+      <li><b lang="si">අ</b><span><kbd>a</kbd></span></li>
+      <li><b lang="si">ආ</b><span><kbd>aa</kbd></span></li>
+      <li><b lang="si">ඇ</b><span><kbd>A</kbd><kbd>ae</kbd></span></li>
+      <li><b lang="si">ඈ</b><span><kbd>AA</kbd><kbd>Aa</kbd><kbd>aee</kbd></span></li>
+      <li><b lang="si">ඉ</b><span><kbd>i</kbd></span></li>
+      <li><b lang="si">ඊ</b><span><kbd>ii</kbd><kbd>I</kbd><kbd>ee</kbd></span></li>
+      <li><b lang="si">උ</b><span><kbd>u</kbd></span></li>
+      <li><b lang="si">ඌ</b><span><kbd>uu</kbd><kbd>U</kbd><kbd>oo</kbd></span></li>
+      <li><b lang="si">ඍ</b><span><kbd>R</kbd><kbd>Ru</kbd></span></li>
+      <li><b lang="si">ඎ</b><span><kbd>RR</kbd><kbd>Ruu</kbd></span></li>
+      <li><b lang="si">එ</b><span><kbd>e</kbd></span></li>
+      <li><b lang="si">ඒ</b><span><kbd>E</kbd><kbd>ea</kbd></span></li>
+      <li><b lang="si">ඓ</b><span><kbd>ai</kbd></span></li>
+      <li><b lang="si">ඔ</b><span><kbd>o</kbd></span></li>
+      <li><b lang="si">ඕ</b><span><kbd>O</kbd><kbd>oe</kbd></span></li>
+      <li><b lang="si">ඖ</b><span><kbd>au</kbd></span></li>
+    </ul>
+  </section>
+  <section id="vowel-signs">
+    <h2>Vowel signs <span lang="si">පිලි</span></h2>
+    <p>The same vowels after a consonant, here <kbd>k</kbd>. Without a vowel the consonant keeps its al-lakuna.</p>
+    <ul class="letters">
+      <li><b lang="si">ක්</b><span><kbd>k</kbd></span></li>
+      <li><b lang="si">ක</b><span><kbd>ka</kbd></span></li>
+      <li><b lang="si">කා</b><span><kbd>kaa</kbd></span></li>
+      <li><b lang="si">කැ</b><span><kbd>kA</kbd><kbd>kae</kbd></span></li>
+      <li><b lang="si">කෑ</b><span><kbd>kAA</kbd><kbd>kAa</kbd><kbd>kaee</kbd></span></li>
+      <li><b lang="si">කි</b><span><kbd>ki</kbd></span></li>
+      <li><b lang="si">කී</b><span><kbd>kii</kbd><kbd>kI</kbd><kbd>kee</kbd></span></li>
+      <li><b lang="si">කු</b><span><kbd>ku</kbd></span></li>
+      <li><b lang="si">කූ</b><span><kbd>kuu</kbd><kbd>kU</kbd><kbd>koo</kbd></span></li>
+      <li><b lang="si">කෘ</b><span><kbd>kR</kbd><kbd>kRu</kbd></span></li>
+      <li><b lang="si">කෲ</b><span><kbd>kRR</kbd><kbd>kRuu</kbd></span></li>
+      <li><b lang="si">කෙ</b><span><kbd>ke</kbd></span></li>
+      <li><b lang="si">කේ</b><span><kbd>kE</kbd><kbd>kea</kbd></span></li>
+      <li><b lang="si">කෛ</b><span><kbd>kai</kbd></span></li>
+      <li><b lang="si">කො</b><span><kbd>ko</kbd></span></li>
+      <li><b lang="si">කෝ</b><span><kbd>kO</kbd><kbd>koe</kbd></span></li>
+      <li><b lang="si">කෞ</b><span><kbd>kau</kbd></span></li>
+    </ul>
+  </section>
+  <section id="consonants">
+    <h2>Consonants <span lang="si">ව්‍යඤ්ජන</span></h2>
+    <p>Shown the way they look once <kbd>a</kbd> follows.</p>
+    <ul class="letters">
+      <li><b lang="si">ක</b><span><kbd>k</kbd></span></li>
+      <li><b lang="si">ඛ</b><span><kbd>kh</kbd></span></li>
+      <li><b lang="si">ග</b><span><kbd>g</kbd></span></li>
+      <li><b lang="si">ඝ</b><span><kbd>gh</kbd></span></li>
+      <li><b lang="si">ඞ</b><span><kbd>X</kbd></span></li>
+      <li><b lang="si">ච</b><span><kbd>c</kbd><kbd>ch</kbd><kbd>C</kbd></span></li>
+      <li><b lang="si">ඡ</b><span><kbd>Ch</kbd><kbd>chh</kbd></span></li>
+      <li><b lang="si">ජ</b><span><kbd>j</kbd></span></li>
+      <li><b lang="si">ඣ</b><span><kbd>jh</kbd></span></li>
+      <li><b lang="si">ඤ</b><span><kbd>kn</kbd></span></li>
+      <li><b lang="si">ඥ</b><span><kbd>gn</kbd></span></li>
+      <li><b lang="si">ට</b><span><kbd>t</kbd></span></li>
+      <li><b lang="si">ඨ</b><span><kbd>T</kbd></span></li>
+      <li><b lang="si">ඩ</b><span><kbd>d</kbd></span></li>
+      <li><b lang="si">ඪ</b><span><kbd>D</kbd></span></li>
+      <li><b lang="si">ණ</b><span><kbd>N</kbd></span></li>
+      <li><b lang="si">ත</b><span><kbd>th</kbd></span></li>
+      <li><b lang="si">ථ</b><span><kbd>Th</kbd><kbd>TH</kbd></span></li>
+      <li><b lang="si">ද</b><span><kbd>dh</kbd></span></li>
+      <li><b lang="si">ධ</b><span><kbd>Dh</kbd><kbd>DH</kbd></span></li>
+      <li><b lang="si">න</b><span><kbd>n</kbd></span></li>
+      <li><b lang="si">ප</b><span><kbd>p</kbd></span></li>
+      <li><b lang="si">ඵ</b><span><kbd>ph</kbd></span></li>
+      <li><b lang="si">බ</b><span><kbd>b</kbd></span></li>
+      <li><b lang="si">භ</b><span><kbd>bh</kbd></span></li>
+      <li><b lang="si">ම</b><span><kbd>m</kbd></span></li>
+      <li><b lang="si">ෆ</b><span><kbd>f</kbd></span></li>
+      <li><b lang="si">ය</b><span><kbd>y</kbd></span></li>
+      <li><b lang="si">ර</b><span><kbd>r</kbd></span></li>
+      <li><b lang="si">ල</b><span><kbd>l</kbd></span></li>
+      <li><b lang="si">ළ</b><span><kbd>L</kbd></span></li>
+      <li><b lang="si">ව</b><span><kbd>v</kbd><kbd>w</kbd></span></li>
+      <li><b lang="si">ශ</b><span><kbd>sh</kbd></span></li>
+      <li><b lang="si">ෂ</b><span><kbd>S</kbd><kbd>Sh</kbd><kbd>SH</kbd></span></li>
+      <li><b lang="si">ස</b><span><kbd>s</kbd></span></li>
+      <li><b lang="si">හ</b><span><kbd>h</kbd></span></li>
+    </ul>
+  </section>
+  <section id="prenasalised">
+    <h2>Prenasalised letters <span lang="si">සඤ්ඤක</span></h2>
+    <p>A nasal and the letter after it, in one. In front of another consonant they stay separate, as in <kbd>chandhra</kbd>.</p>
+    <ul class="letters">
+      <li><b lang="si">ඟ</b><span><kbd>ng</kbd><kbd>ndg</kbd></span></li>
+      <li><b lang="si">ඦ</b><span><kbd>nj</kbd></span></li>
+      <li><b lang="si">ඬ</b><span><kbd>nd</kbd><kbd>Nd</kbd></span></li>
+      <li><b lang="si">ඳ</b><span><kbd>ndh</kbd></span></li>
+      <li><b lang="si">ඹ</b><span><kbd>mb</kbd><kbd>B</kbd></span></li>
+    </ul>
+  </section>
+  <section id="signs">
+    <h2>Signs <span lang="si">ලකුණු</span></h2>
+    <ul class="letters">
+      <li><b lang="si">ං</b><span><kbd>x</kbd></span></li>
+      <li><b lang="si">ඃ</b><span><kbd>H</kbd></span></li>
+      <li><b lang="si">෴</b><span><kbd>Q</kbd></span></li>
+    </ul>
+  </section>
+  <section id="joining">
+    <h2>Joining letters</h2>
+    <p>Happens by itself as you type.</p>
+    <div class="rules">
+      <article>
+        <h3>Rakaransaya <span lang="si">රකාරාංශය</span></h3>
+        <p>An r after a consonant goes underneath it.</p>
+        <dl><div><dt><kbd>kra</kbd></dt><dd lang="si">ක්‍ර</dd></div><div><dt><kbd>shrii</kbd></dt><dd lang="si">ශ්‍රී</dd></div><div><dt><kbd>puthraa</kbd></dt><dd lang="si">පුත්‍රා</dd></div><div><dt><kbd>chandhra</kbd></dt><dd lang="si">චන්ද්‍ර</dd></div></dl>
+      </article>
+      <article>
+        <h3>Yansaya <span lang="si">යංශය</span></h3>
+        <p>A y after a consonant attaches to it.</p>
+        <dl><div><dt><kbd>kya</kbd></dt><dd lang="si">ක්‍ය</dd></div><div><dt><kbd>vidhyaava</kbd></dt><dd lang="si">විද්‍යාව</dd></div><div><dt><kbd>dhravya</kbd></dt><dd lang="si">ද්‍රව්‍ය</dd></div></dl>
+      </article>
+      <article>
+        <h3>Repaya <span lang="si">රේඵය</span></h3>
+        <p>An r before a consonant goes on top. Pihatu's settings can switch this off.</p>
+        <dl><div><dt><kbd>karma</kbd></dt><dd lang="si">කර්‍ම</dd></div><div><dt><kbd>varSha</kbd></dt><dd lang="si">වර්‍ෂ</dd></div><div><dt><kbd>suurya</kbd></dt><dd lang="si">සූර්‍ය</dd></div></dl>
+      </article>
+      <article>
+        <h3>Touching letters <span lang="si">බැඳි අකුරු</span></h3>
+        <p>Some pairs are written as one.</p>
+        <dl><div><dt><kbd>ksha</kbd></dt><dd lang="si">ක්‍ෂ</dd></div><div><dt><kbd>thva</kbd></dt><dd lang="si">ත්‍ව</dd></div><div><dt><kbd>dhva</kbd></dt><dd lang="si">ද්‍ව</dd></div></dl>
+      </article>
+      <article>
+        <h3>Keeping letters apart</h3>
+        <p>A q between two letters stops them from merging.</p>
+        <dl><div><dt><kbd>kandha</kbd></dt><dd lang="si">කඳ</dd></div><div><dt><kbd>kanqdha</kbd></dt><dd lang="si">කන්ද</dd></div><div><dt><kbd>agni</kbd></dt><dd lang="si">අඥි</dd></div><div><dt><kbd>agqni</kbd></dt><dd lang="si">අග්නි</dd></div></dl>
+      </article>
+    </div>
+  </section>
+  <section id="words">
+    <h2>Words to try</h2>
+    <ul class="letters words">
+      <li><b lang="si">අම්මා</b><span><kbd>ammaa</kbd></span></li>
+      <li><b lang="si">මට</b><span><kbd>mata</kbd></span></li>
+      <li><b lang="si">කොහොමද</b><span><kbd>kohomadha</kbd></span></li>
+      <li><b lang="si">ගෙදර</b><span><kbd>gedhara</kbd></span></li>
+      <li><b lang="si">පොත</b><span><kbd>potha</kbd></span></li>
+      <li><b lang="si">ශ්‍රී</b><span><kbd>shrii</kbd></span></li>
+      <li><b lang="si">ලංකා</b><span><kbd>laxkaa</kbd></span></li>
+      <li><b lang="si">සිංහල</b><span><kbd>sixhala</kbd></span></li>
+      <li><b lang="si">ඥානය</b><span><kbd>gnaanaya</kbd></span></li>
+      <li><b lang="si">කොළඹ</b><span><kbd>koLamba</kbd></span></li>
+      <li><b lang="si">ඉංග්‍රීසි</b><span><kbd>ingreesi</kbd></span></li>
+      <li><b lang="si">පිහාටු</b><span><kbd>pihaatu</kbd></span></li>
+    </ul>
+  </section>
+</main>
+<footer>This page is part of Pihatu. It is a single file on your computer, and loads nothing from the internet.</footer>
+</body>
+</html>

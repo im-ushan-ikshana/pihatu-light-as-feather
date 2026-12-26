@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- pihatu.svg with less detail, for pihatu.ico below 32 pixels, as in the tray. -->
+  <defs>
+    <mask id="cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <path fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" d="M60 200C92 154 130 116 172 82"/>
+      <path d="M112 156L240 105L218 180ZM112 136L74 88L112 58Z"/>
+    </mask>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="#99184A"/>
+  <path mask="url(#cuts)" fill="#FFF6E5"
+        d="M72 192C48 152 60 110 92 76C126 42 172 24 232 20C234 76 218 126 186 158C154 190 112 204 72 192Z"/>
+  <path fill="none" stroke="#FFC247" stroke-width="20" stroke-linecap="round" d="M30 230C42 212 52 200 68 186"/>
+</svg>

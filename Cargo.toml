@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["pihatu-core", "pihatu-ffi", "pihatu-linux", "pihatu-settings", "pihatu-win"]
+# Has a lockfile of its own, so that nothing it needs can find its way into the keyboard.
+exclude = ["pihatu-studio"]
+
+[workspace.package]
+version = "0.1.2"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+pihatu-core = { path = "pihatu-core" }
+pihatu-ffi = { path = "pihatu-ffi" }
+pihatu-settings = { path = "pihatu-settings" }
+zeroize = { version = "1.9", default-features = false }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "allow"
+
+# `panic` must stay at its default, "unwind": pihatu-ffi and pihatu-win rely on
+# `catch_unwind` so that a bug in the IME cannot take the host application down.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"

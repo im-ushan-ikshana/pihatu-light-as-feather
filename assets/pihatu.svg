@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- A feather, which is what "pihatu" means. Master for pihatu.ico at 32 pixels and up. -->
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B51F52"/>
+      <stop offset="1" stop-color="#650E2C"/>
+    </linearGradient>
+    <linearGradient id="vane" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFC247"/>
+      <stop offset="0.5" stop-color="#FFF1D6"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <!-- What is black here is cut out of the feather: the shaft, and the splits in the vane. -->
+    <mask id="cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <path fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" d="M60 200C88 152 134 106 192 60"/>
+      <path stroke="#000" stroke-width="3" stroke-linejoin="round"
+            d="M104 158L206 135L202 170ZM138 120L226 94L222 121ZM104 142L82 102L98 90ZM136 108L118 60L136 50Z"/>
+    </mask>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#ground)"/>
+  <path mask="url(#cuts)" fill="url(#vane)"
+        d="M80 182C64 152 74 118 98 92C126 62 166 42 216 36C218 78 206 116 180 144C154 172 116 190 80 182Z"/>
+  <path fill="none" stroke="#FFC247" stroke-width="9" stroke-linecap="round" d="M44 222C54 206 64 194 76 180"/>
+</svg>

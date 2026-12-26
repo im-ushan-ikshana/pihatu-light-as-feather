@@ -1,0 +1,9 @@
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = [
+    # pihatu.dll is loaded into every application, on machines that may not have the Visual
+    # C++ runtime installed.
+    "-Ctarget-feature=+crt-static",
+    # The linker would like COM entry points to be left out of the import library, which
+    # nobody uses.
+    "-Clink-arg=/IGNORE:4104",
+]
