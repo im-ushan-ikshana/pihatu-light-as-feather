@@ -51,7 +51,6 @@ The website is in `web`. Some files are generated and must not be edited directl
 | --- | --- | --- |
 | Legal and support pages, `guide.html`, page metadata, `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest` | Markdown files in the root folder, `assets/guide.html`, `pihatu-settings/tests/site.rs` | `PIHATU_BLESS=1 cargo test -p pihatu-settings --test site` |
 | `assets/engine.js`, `download/` | `pihatu-ffi`, `dist` | `tools\site.ps1` |
-| Feather and keyboard images, `assets/landing.js` | `tools/feather` | See [`tools/feather/README.md`](tools/feather/README.md) |
 
 Update the effective date at the top of a legal text when its meaning changes, and add an entry to the changelog.
 
