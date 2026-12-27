@@ -260,7 +260,7 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 /* The picture begins where the text column ends. */
 .text .scenery { --free: calc(100vw - var(--edge) - 50.5rem - clamp(2rem, 4.4vw, 6.5rem)); }
 .text .scenery { --sides: linear-gradient(270deg, #000 calc(var(--free) * 0.5), transparent calc(var(--free) + 0.5rem)); }
-.text { background: #fffaf0; color: var(--ink); --line: #33101f2b; --link: var(--crimson); overflow-x: clip; counter-reset: section entry; }
+.text { --sheet: #fffaf0; background: #fffaf0; color: var(--ink); --line: #33101f2b; --link: var(--crimson); overflow-x: clip; counter-reset: section entry; }
 .text .columns { position: relative; display: grid; grid-template-columns: 11.5rem minmax(0, 39rem) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 4.4vw, 6.5rem); padding: 0 var(--edge) 7rem; }
 .text .cover { grid-column: 1 / 3; padding: clamp(2.2rem, 8vh, 5.5rem) 0 clamp(2.5rem, 7vh, 4.5rem); }
 .text .cover h1 { font-size: clamp(2.8rem, 7vw, 7rem); }
@@ -281,7 +281,7 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 .text article li::marker { color: var(--link); }
 .text article > :first-child { margin-top: 0; }
 @media (prefers-color-scheme: dark) {
-  .text { background: var(--night); color: #f6e4ea; --line: #ffffff2b; --link: var(--accent); }
+  .text { --sheet: var(--night); background: var(--night); color: #f6e4ea; --line: #ffffff2b; --link: var(--accent); }
   .text .top { --bar: #26071a; }
   .text .scenery { --ink: url(images/scenery/ridges-ink.webp); --vivid: url(images/scenery/evening.webp); }
   .text .scenery:is(.peak, .lake) { --ink: url(images/scenery/valley-ink.webp); --vivid: url(images/scenery/valley.webp); }
@@ -456,6 +456,34 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 ::view-transition-new(root) { animation: none; }
 @keyframes pass-through { to { opacity: 0; scale: 1.12; filter: blur(14px); } }
 
+/* While a page loads, see loading.js: a feather in ink, which gains a barb with every file. Then it
+   flies off, and the page opens around it. */
+@property --hole { syntax: "<percentage>"; inherits: false; initial-value: -24%; }
+.loading { display: none; }
+.waiting .loading, .opening .loading { position: fixed; z-index: 4; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.opening .loading { pointer-events: none; }
+.loading::before { content: ""; position: absolute; inset: 0; background: var(--sheet, var(--night)); }
+.front { --sheet: radial-gradient(90rem 60rem at 50% 46%, #a81d52 0%, var(--crimson) 30%, var(--deep) 74%, #3d0519 100%); }
+.editor { --sheet: linear-gradient(#7d123c, #4a0720); }
+.loading svg { position: relative; width: min(20rem, 62vw); overflow: visible; transform-origin: 12% 96%; animation: appear 0.4s ease-out 0.35s backwards, rock 1.9s ease-in-out infinite alternate; }
+.loading path { fill: #fffdf8; stroke: #1b1420; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.loading .l { fill: #e6e0e3; }
+.loading .d { fill: #f6f2ef; }
+.loading .shaft { fill: none; stroke-width: 5.5; }
+.loading .shine { fill: none; stroke: #fffdf8; stroke-width: 2.6; }
+.loading g path { opacity: 0; transform: rotate(18deg) scale(0.25); transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.25), opacity 0.15s; }
+.loading g .u { transform: rotate(-18deg) scale(0.25); }
+.loading g .inked { opacity: 1; transform: none; }
+.opening .loading::before { -webkit-mask: radial-gradient(circle at 50% 48%, transparent var(--hole), #000 calc(var(--hole) + 24%)); mask: radial-gradient(circle at 50% 48%, transparent var(--hole), #000 calc(var(--hole) + 24%)); animation: open 1.1s cubic-bezier(0.5, 0, 0.4, 1) 0.12s both; }
+.opening .loading svg { animation: fly-off 1.15s cubic-bezier(0.5, 0, 0.75, 0.6) both; }
+@keyframes rock { from { rotate: -2.5deg; } to { rotate: 3deg; } }
+@keyframes open { from { --hole: -24%; } to { --hole: 104%; } }
+@keyframes fly-off { 24% { translate: -0.7rem 0.9rem; rotate: -7deg; } 80% { opacity: 1; } 100% { translate: 34vw -66vh; rotate: 34deg; scale: 0.55; opacity: 0; } }
+/* The movements of the page itself begin when it is open. */
+.waiting body > :not(.loading, .top), .waiting body > :not(.loading, .top) *, .waiting body > :not(.loading) ::before, .waiting body > :not(.loading) ::after { animation: none !important; }
+.top { transition: opacity 0.3s; }
+.waiting:not(.lettered) .top { opacity: 0; }
+
 /* The opening of each page */
 @keyframes write { from { --wipe: -30%; } to { --wipe: 130%; } }
 @keyframes from-left { from { opacity: 0; translate: -2.2rem 0; } }
@@ -613,6 +641,6 @@ output u { text-decoration: none; padding: 0 0.1em; margin: 0 -0.1em; border-rad
 }
 @media print {
   *, *::before, *::after { animation: none !important; }
-  .top, .bottom, .onward, .inside, .scenery { display: none !important; }
+  .top, .bottom, .onward, .inside, .scenery, .loading { display: none !important; }
   .text { background: none; color: #000; }
 }

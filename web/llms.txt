@@ -43,6 +43,7 @@ Pihatu is currently available for Windows on x64 computers only. Support for Lin
 - [Front page](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/): what Pihatu is, a box to try it, and the downloads
 - [Online editor](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/editor.html): Free online editor: type or paste Singlish and get Unicode Sinhala. Copy the text or save it as a file. It runs in your browser, and nothing is uploaded.
 - [Typing guide](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/guide.html): How to type each Sinhala letter in Singlish: vowels, consonants, vowel signs, and how letters join. Free to use and print.
+- [Troubleshooting](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/troubleshooting.html): Wrong Sinhala letters, only a sign, or Pihatu missing from Win+Space? Fix it yourself, step by step, with pictures for Windows 10 and 11.
 - [Support](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/help.html): Troubleshooting for Pihatu, and how to report a problem or contact the maintainers.
 - [Terms of use](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/terms.html): Terms of use for the Pihatu software, its website and the project's spaces.
 - [Privacy policy](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/privacy.html): Pihatu does not collect personal data. How the software and the website handle data.

@@ -1,0 +1,121 @@
+/* Troubleshooting page: screenshots, and parts of Windows drawn in HTML that show where to click.
+   As drawn they show the last step. The movements only lead there, see demo.js. */
+.text main:has(.fix) { grid-column: 2 / 4; }
+.fix > * { max-width: 39rem; }
+.fix > h2 { counter-reset: step; }
+.text .fix .step { display: flex; align-items: baseline; gap: 0.7rem; margin-top: 2.6rem; font-size: 1.55rem; }
+.step::before { counter-increment: step; content: counter(step); color: var(--link); font-size: 2.1rem; font-weight: 400; line-height: 1; }
+.text .fix figure { max-width: 52rem; margin: 1.5rem 0 2.2rem; container-type: inline-size; }
+.fix figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; margin-top: 0.7rem; font-size: 1.05rem; font-style: italic; }
+.fix figcaption em { font-style: normal; }
+.fix figcaption button { padding: 0.15rem 0.8rem 0.25rem; border: 0; border-radius: 0.4rem; background: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--link) 60%, transparent); color: var(--link); font: 550 0.95rem/1.5 var(--sans); cursor: pointer; }
+.fix figcaption button:hover { background: color-mix(in srgb, var(--link) 12%, transparent); }
+
+/* The three results of the test, on paper */
+.text .fix .outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.1rem; max-width: 52rem; margin-top: 1.6rem; padding: 0; list-style: none; }
+.text .fix .outcomes li { margin: 0; padding: 0.9rem 1.4rem 1.4rem; border-radius: 0.2rem; color: var(--print); background: url(images/paper.webp) 0 0 / 640px; box-shadow: 0 1px 2px #0005, 0 0.8rem 1.2rem -0.9rem #35091b70; }
+.outcomes li:nth-child(2) { background-position: 240px 310px !important; }
+.outcomes li:nth-child(3) { background-position: 90px 480px !important; }
+.outcomes b { display: block; color: var(--pen); font-size: 3.6rem; font-weight: 400; line-height: 1.35; }
+.text .fix .outcomes p { margin-top: 0.3rem; font-size: 1.1rem; line-height: 1.45; }
+.text .fix .outcomes a { color: var(--crimson); }
+
+.compare { margin-top: 1.4rem; border-collapse: collapse; }
+.compare :is(th, td) { padding: 0.5rem 2.4rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.compare thead th { font: 550 1rem/1.4 var(--sans); }
+.compare td { font-size: 1.8rem; line-height: 1.4; }
+
+/* Movements wait at their beginning until the picture is in view. */
+.ready { --run: paused; }
+.play { --run: running; }
+
+/* ---- Screenshots ---- */
+.frame { position: relative; width: fit-content; }
+.frame img { border-radius: 0.6rem; box-shadow: 0 0 0 1px #0003, 0 1.4rem 2.4rem -1.4rem #000a; }
+.small .frame img { border-radius: 0.5rem; }
+.mark { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border: 3px solid var(--accent); border-radius: 0.55rem; box-shadow: 0 0 0 1.5px #2b0613b3, inset 0 0 0 1.5px #2b0613b3; }
+.mark.language { --x: 94.1%; --y: 81.4%; --w: 4.6%; --h: 11.8%; }
+.mark.keyboards { --far: 1.015; --near: 1.008; --x: 1%; --y: 83%; --w: 98%; --h: 15.6%; }
+.mark.repair { --x: 88%; --y: 79.8%; --w: 8%; --h: 7%; }
+.mark.ignore { --x: 68.4%; --y: 79%; --w: 26%; --h: 12.6%; }
+.ready .mark { animation: notice 1.7s ease-in-out 0.3s backwards var(--run); }
+@keyframes notice { 0% { opacity: 0; scale: var(--far, 1.25); } 40%, 100% { opacity: 1; scale: 1; } 68% { scale: var(--near, 1.08); } }
+
+/* ---- Windows, drawn ---- */
+.stage { position: relative; overflow: hidden; border-radius: 0.6rem; background: radial-gradient(38em 24em at 24% 10%, #b3285f, transparent), linear-gradient(#7d123c, #33041a); color: #fff; font: 400 clamp(0.62rem, 2.8cqi, 0.95rem)/1.35 "Segoe UI", Yaldevi, "Nirmala UI", Abhaya, sans-serif; user-select: none; }
+.stage :is(i[lang], b[lang]) { font-style: normal; }
+.stage small { display: block; color: #b9b9b9; font-size: 0.86em; }
+.stage svg { flex: none; width: 1.7em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.stage .pointer { position: absolute; z-index: 3; width: 1.7em; fill: #fff; stroke: #111; stroke-width: 1.3; filter: drop-shadow(0 0.15em 0.2em #0009); }
+.window { background: #202020; border: 1px solid #ffffff24; box-shadow: 0 1.2em 2.4em -0.6em #000b; }
+.window .bar { padding: 0.55em 0.9em; color: #d6d6d6; font-size: 0.88em; }
+.stage kbd { font: 600 1em/1 "Segoe UI", Yaldevi, sans-serif; }
+
+/* Win + Space */
+.switcher { display: grid; grid-template-columns: minmax(0, 1fr) 17em; gap: 1.4em; align-items: end; padding: 1.8em 1.6em 5.4em; }
+.note { align-self: stretch; min-height: 14em; }
+.sheet { padding: 0.5em 0.6em; font: 400 3em/1.4 Abhaya, "Nirmala UI", serif; }
+.flyout { position: relative; background: #2b2b2b; border: 1px solid #ffffff24; box-shadow: 0 1.2em 2.4em -0.6em #000b; padding: 0.4em 0; }
+/* What is selected */
+.flyout::before { content: ""; position: absolute; left: 0; right: 0; top: calc(0.4em + 2 * 4em); height: 4em; background: #99184a; }
+.flyout > div { position: relative; display: flex; align-items: center; gap: 0.9em; height: 4em; padding: 0 1em; }
+.flyout b { width: 2.4em; font-weight: 600; }
+.flyout small { color: #dedede; }
+.press { position: absolute; left: 1.6em; bottom: 1.2em; display: flex; gap: 0.5em; }
+.press kbd { padding: 0.62em 0.85em 0.7em; border: 0; border-radius: 0.4em; background: #fffaf0; color: #33101f; box-shadow: 0 0.22em #c9b9a6; }
+.press kbd:last-child { margin-left: 1.4em; }
+.ready .press kbd { animation: push 0.5s ease-in-out 0.7s var(--run); }
+.ready .press kbd:last-child { animation-delay: 4.1s; }
+.ready .flyout { animation: come-up 0.3s ease-out 1s backwards var(--run); }
+.ready .flyout::before { animation: go-down 1.9s ease-in-out 1.5s backwards var(--run); }
+.ready .sheet span { animation: come 0.15s 4.35s backwards var(--run); }
+@keyframes push { 50% { translate: 0 0.2em; background: #ffdf00; box-shadow: 0 0.02em #c9b9a6; } }
+@keyframes come-up { from { opacity: 0; translate: 0 1em; } }
+@keyframes come { from { opacity: 0; } }
+@keyframes go-down { 0%, 12% { translate: 0 -200%; } 38%, 62% { translate: 0 -100%; } 88%, 100% { translate: 0 0; } }
+
+/* Language options in Windows 10 */
+.options { padding: 1.8em 1.6em 0; }
+.options .window { width: min(100%, 34em); margin: 0 auto; padding-bottom: 1.6em; border-bottom: 0; background: #000; }
+.heading { padding: 0.3em 0.75em 0.6em; font-size: 1.6em; font-weight: 300; }
+.label { padding: 0.4em 1em 0.5em; font-size: 1.15em; font-weight: 600; }
+.row { position: relative; display: flex; align-items: center; gap: 0.9em; min-height: 3.6em; padding: 0.3em 1.2em; }
+.row.add svg { padding: 0.25em; background: #333; }
+.row.picked { min-height: 6.6em; align-items: start; padding-top: 1em; background: #333; }
+.remove { position: absolute; right: 1.2em; bottom: 0.8em; padding: 0.45em 1.8em 0.55em; background: #666; outline: 2px solid #ffdf00; }
+.row .pointer { right: 2.6em; bottom: -0.3em; }
+.ready .options .pointer { animation: to-remove 3.6s cubic-bezier(0.5, 0, 0.3, 1) 0.6s backwards var(--run); }
+.ready .row.picked { animation: open-row 0.25s 2s backwards var(--run); }
+.ready .remove { animation: come-up 0.25s ease-out 2.1s backwards var(--run), press-remove 0.4s 3.9s backwards var(--run); }
+@keyframes to-remove { 0% { translate: 3em 9em; } 36%, 58% { translate: -14em -2.6em; } 100% { translate: 0 0; } }
+@keyframes open-row { from { background: #000; } }
+@keyframes press-remove { from { background: #333; outline-color: transparent; } }
+
+/* The feather near the clock, and its menu */
+.tray { height: 21.5em; }
+.taskbar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: end; gap: 1.1em; height: 3em; padding: 0 1.4em; background: #101010; }
+.taskbar span { font-size: 0.92em; }
+.tucked { position: absolute; right: 7.6em; bottom: 3.5em; display: grid; grid-template-columns: repeat(2, 1.7em); gap: 0.9em; padding: 0.9em; background: #2b2b2b; border: 1px solid #ffffff24; box-shadow: 0 0.8em 1.6em -0.4em #000b; }
+.tucked i { height: 1.7em; border-radius: 0.3em; background: #555; }
+.tucked .feather { background: url(images/pihatu.svg) 0 0 / 100% no-repeat; }
+.menu { position: absolute; right: 9.6em; bottom: 7.4em; width: 19em; padding: 0.35em 0; background: #2b2b2b; border: 1px solid #ffffff3d; box-shadow: 0 0.8em 1.6em -0.4em #000b; }
+.menu hr { margin: 0.3em 0.6em; border: 0; border-top: 1px solid #ffffff2e; }
+.entry { position: relative; display: block; padding: 0.3em 1em 0.35em 2.4em; }
+.entry.main { font-weight: 700; }
+.entry.ticked::before { content: ""; position: absolute; left: 1em; top: 0.55em; width: 0.35em; height: 0.7em; border: solid currentColor; border-width: 0 0.13em 0.13em 0; rotate: 42deg; }
+.entry.picked { background: #99184a; }
+.tray .pointer { right: 9.9em; bottom: 10em; }
+.ready .tray .pointer { animation: to-entry 5.4s cubic-bezier(0.5, 0, 0.3, 1) 0.5s backwards var(--run); }
+.ready .taskbar .arrow { animation: lit 0.5s 1.9s var(--run); }
+.ready .tucked { animation: come-up 0.25s ease-out 2.1s backwards var(--run); }
+.ready .menu { animation: come 0.12s 4s backwards var(--run); }
+.ready .entry.picked { animation: unlit 0.2s 5.5s backwards var(--run); }
+@keyframes lit { 50% { background: #ffffff40; } }
+@keyframes unlit { from { background: transparent; } }
+@keyframes to-entry { 0% { translate: 6em -2em; } 22%, 34% { translate: 0.5em 10.1em; } 56%, 68% { translate: 2em 3.8em; } 100% { translate: 0 0; } }
+
+@media (max-width: 56rem) { .text main:has(.fix) { grid-column: 1; } }
+@media (max-width: 40rem) {
+  .compare :is(th, td) { padding-right: 1.4rem; }
+  .switcher { gap: 0.8em; padding-inline: 1em; }
+}

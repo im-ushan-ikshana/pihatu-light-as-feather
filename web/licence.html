@@ -35,17 +35,22 @@
 <link rel="icon" href="assets/images/pihatu.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/images/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yaldevi-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/abhaya-sinhala.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/loading.js"></script>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/stream.js" defer></script>
 </head>
 <body class="text">
 <a class="skip" href="#main">Skip to the content</a>
+<div class="loading" aria-hidden="true"><svg viewBox="0 0 400 400"><path class="shaft" d="M46 384C92 262 172 150 322 58"/><g><path class="d" d="M66 337Q47 334 48 313Q47 312 50 311Q54 327 69 330Z"/><path class="d" d="M68 332Q91 350 114 329Q117 329 114 324Q90 340 72 325Z"/><path class="d" d="M70 327Q44 319 48 289Q47 287 52 287Q52 313 74 320Z"/><path class="d" d="M73 322Q102 335 121 306Q123 305 119 301Q100 325 77 315Z"/><path class="d" d="M75 317Q43 298 58 260Q57 256 64 258Q53 295 79 310Z"/><path class="d" d="M78 312Q124 321 140 273Q144 271 136 267Q118 312 82 305Z"/><path class="d" d="M81 307Q51 276 79 239Q79 236 86 239Q60 275 84 300Z"/><path class="d" d="M83 302Q135 313 154 260Q158 257 150 253Q128 304 87 295Z"/><path class="u" d="M83 303Q62 272 68 246Q67 243 74 245Q80 254 97 279Z"/><path class="l" d="M83 303Q131 303 154 278Q159 277 152 271Q135 279 97 279Z"/><path class="u" d="M91 289Q69 252 77 223Q77 219 84 222Q88 235 105 265Z"/><path class="l" d="M91 289Q147 289 175 260Q180 258 172 252Q151 265 105 265Z"/><path class="u" d="M99 275Q77 231 88 199Q88 194 96 197Q97 216 114 251Z"/><path class="l" d="M99 275Q158 275 188 244Q193 243 185 236Q162 251 114 251Z"/><path class="u" d="M108 261Q87 211 101 177Q100 172 109 176Q107 198 124 237Z"/><path class="l" d="M108 261Q173 260 205 227Q210 225 202 219Q176 236 124 237Z"/><path class="u" d="M117 247Q98 193 115 156Q115 151 124 156Q119 180 134 224Z"/><path class="l" d="M117 247Q187 245 223 209Q228 208 220 201Q190 222 134 224Z"/><path class="u" d="M127 233Q111 176 131 140Q131 135 139 140Q132 164 145 210Z"/><path class="l" d="M127 233Q207 230 247 190Q252 188 244 182Q208 207 145 210Z"/><path class="u" d="M137 220Q126 161 147 125Q148 120 156 126Q147 149 156 197Z"/><path class="l" d="M137 220Q200 216 230 185Q235 183 227 177Q206 194 156 197Z"/><path class="u" d="M148 206Q140 143 165 107Q166 102 174 108Q162 133 168 183Z"/><path class="l" d="M148 206Q227 201 267 161Q272 159 264 153Q231 179 168 183Z"/><path class="u" d="M159 193Q156 133 182 100Q183 96 190 102Q178 122 180 170Z"/><path class="l" d="M159 193Q238 186 278 147Q282 145 274 139Q243 165 180 170Z"/><path class="u" d="M171 180Q173 119 200 89Q202 84 208 91Q194 109 193 158Z"/><path class="l" d="M171 180Q247 172 285 134Q289 132 282 126Q254 151 193 158Z"/><path class="u" d="M183 167Q189 118 212 95Q213 91 219 98Q210 106 206 145Z"/><path class="l" d="M183 167Q261 157 299 119Q303 117 296 111Q268 137 206 145Z"/><path class="u" d="M196 154Q207 95 237 68Q240 64 245 72Q229 85 220 132Z"/><path class="l" d="M196 154Q271 143 308 106Q312 104 305 98Q280 124 220 132Z"/><path class="u" d="M210 141Q225 84 256 60Q258 56 263 65Q247 74 235 120Z"/><path class="l" d="M210 141Q279 130 311 96Q316 94 308 89Q289 111 235 120Z"/><path class="u" d="M224 129Q242 78 271 58Q274 54 278 63Q264 67 250 108Z"/><path class="l" d="M224 129Q277 119 300 94Q305 92 297 86Q292 100 250 108Z"/><path class="u" d="M239 117Q259 71 287 54Q289 51 293 59Q281 59 266 96Z"/><path class="l" d="M239 117Q298 105 324 76Q329 73 321 68Q313 86 266 96Z"/><path class="u" d="M254 104Q276 64 302 50Q305 47 308 55Q299 52 282 84Z"/><path class="l" d="M254 104Q309 92 333 65Q338 63 330 57Q326 74 282 84Z"/><path class="u" d="M270 92Q291 59 315 49Q317 46 319 53Q316 46 299 72Z"/><path class="l" d="M270 92Q317 81 338 57Q342 55 335 51Q337 63 299 72Z"/><path class="u" d="M287 81Q307 54 326 47Q329 45 330 51Q333 40 317 61Z"/><path class="l" d="M287 81Q323 71 338 53Q341 51 336 48Q346 53 317 61Z"/><path class="u" d="M304 69Q318 53 331 50Q332 49 333 52Q333 45 322 58Z"/><path class="l" d="M304 69Q324 63 332 53Q334 52 331 51Q338 53 322 58Z"/></g><path class="shaft" d="M46 384C92 262 172 150 322 58"/><path class="shine" d="M46 384C92 262 172 150 322 58"/></svg></div>
 <header class="top">
   <a class="home" href="index.html"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</a>
   <nav aria-label="Website"><ul>
     <li><a href="editor.html">Online editor</a></li>
     <li><a href="guide.html">Typing guide</a></li>
-    <li><a href="help.html">Support</a></li>
+    <li><a href="troubleshooting.html">Help</a></li>
     <li><a href="https://github.com/im-ushan-ikshana/pihatu-light-as-feather">GitHub</a></li>
   </ul></nav>
   <a class="button small" href="index.html#download">Download</a>
@@ -99,6 +104,7 @@
     <li><a href="privacy.html">Privacy policy</a></li>
   </ul></nav>
   <nav aria-label="Project"><h2>Project</h2><ul>
+    <li><a href="troubleshooting.html">Troubleshooting</a></li>
     <li><a href="help.html">Support</a></li>
     <li><a href="security.html">Security</a></li>
     <li><a href="conduct.html">Code of conduct</a></li>

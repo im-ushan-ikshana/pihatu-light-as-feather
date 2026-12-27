@@ -2,6 +2,7 @@
 //!
 //! * the pages that only show a text, such as the terms, out of the files in the project's root
 //! * its copy of the typing guide
+//! * the troubleshooting page, out of `troubleshooting.html` next to this file
 //! * the top and bottom of the front page
 //! * what search engines, answer engines and messengers read: titles, descriptions, `robots.txt`,
 //!   `sitemap.xml`, `llms.txt` and so on. All of it repeats what is on the pages, and nothing else
@@ -134,6 +135,11 @@ fn escape(text: &str) -> String {
 
 /// From where a link leads in the project to where it leads on the website, if anywhere.
 fn address(to: &str) -> Option<String> {
+    // The documents give whole addresses, since they are read elsewhere, too.
+    let home = whole("");
+    if let Some(page) = to.strip_prefix(&home).filter(|_| !home.is_empty()) {
+        return Some(page.to_owned());
+    }
     if ["https://", "mailto:", "assets/"]
         .iter()
         .any(|start| to.starts_with(start))
@@ -178,15 +184,20 @@ fn anchor(heading: &str) -> String {
         .join("-")
 }
 
+/// The header, and what is shown until everything has loaded.
 fn top(current: &str) -> String {
     let mut entries = vec![
         ("editor.html", "Online editor"),
         ("guide.html", "Typing guide"),
-        ("help.html", "Support"),
+        ("troubleshooting.html", "Help"),
     ];
     let source = repository();
     entries.extend(source.as_deref().map(|source| (source, "GitHub")));
-    let mut html = String::from(
+    let mut html = format!(
+        "<div class=\"loading\" aria-hidden=\"true\">{}</div>\n",
+        read("pihatu-settings/tests/loading.svg").trim_end()
+    );
+    html.push_str(
         "<header class=\"top\">\n  <a class=\"home\" href=\"index.html\"><img src=\"assets/images/pihatu.svg\" width=\"38\" height=\"38\" alt=\"\">Pihatu</a>\n  <nav aria-label=\"Website\"><ul>\n",
     );
     for (to, label) in entries {
@@ -202,6 +213,7 @@ fn top(current: &str) -> String {
 
 fn bottom(current: &str) -> String {
     let mut project = vec![
+        ("troubleshooting.html", "Troubleshooting"),
         ("help.html", "Support"),
         ("security.html", "Security"),
         ("conduct.html", "Code of conduct"),
@@ -298,6 +310,12 @@ const GUIDE: (&str, &str) = (
      join. Free to use and print.",
 );
 
+const TROUBLESHOOTING: (&str, &str) = (
+    "Fix Sinhala typing problems in Windows – Pihatu",
+    "Wrong Sinhala letters, only a sign, or Pihatu missing from Win+Space? Fix it yourself, step by \
+     step, with pictures for Windows 10 and 11.",
+);
+
 /// What is in the head of a page for others than its reader.
 fn head(head: &Head) -> String {
     let (title, description) = (escape(head.title), escape(head.description));
@@ -339,7 +357,11 @@ fn head(head: &Head) -> String {
 const ICONS: &str = "<link rel=\"icon\" href=\"favicon.ico\" sizes=\"32x32\">\n\
     <link rel=\"icon\" href=\"assets/images/pihatu.svg\" type=\"image/svg+xml\">\n\
     <link rel=\"apple-touch-icon\" href=\"assets/images/icon-180.png\">\n\
-    <link rel=\"manifest\" href=\"site.webmanifest\">";
+    <link rel=\"manifest\" href=\"site.webmanifest\">\n\
+    <link rel=\"preload\" href=\"assets/fonts/newsreader-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n\
+    <link rel=\"preload\" href=\"assets/fonts/yaldevi-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n\
+    <link rel=\"preload\" href=\"assets/fonts/abhaya-sinhala.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n\
+    <script src=\"assets/loading.js\"></script>";
 
 /// A text in JSON that may stand in a page.
 fn json(text: &str) -> String {
@@ -471,9 +493,14 @@ fn sitemap() -> Option<String> {
     let mut xml = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
-    for file in ["index.html", "editor.html", "guide.html"]
-        .into_iter()
-        .chain(PAGES.iter().map(|page| page.file))
+    for file in [
+        "index.html",
+        "editor.html",
+        "guide.html",
+        "troubleshooting.html",
+    ]
+    .into_iter()
+    .chain(PAGES.iter().map(|page| page.file))
     {
         let _ = writeln!(
             xml,
@@ -507,12 +534,14 @@ fn for_language_models(front: &str) -> String {
     };
     let _ = write!(
         text,
-        "\n## Pages\n\n- [Front page]({}): what Pihatu is, a box to try it, and the downloads\n- [Online editor]({}): {}\n- [Typing guide]({}): {}\n",
+        "\n## Pages\n\n- [Front page]({}): what Pihatu is, a box to try it, and the downloads\n- [Online editor]({}): {}\n- [Typing guide]({}): {}\n- [Troubleshooting]({}): {}\n",
         link("index.html"),
         link("editor.html"),
         EDITOR.1,
         link("guide.html"),
-        GUIDE.1
+        GUIDE.1,
+        link("troubleshooting.html"),
+        TROUBLESHOOTING.1
     );
     for page in &PAGES {
         let _ = writeln!(
@@ -567,8 +596,40 @@ fn guide() -> String {
                keys that make it.",
         scenery: "ridges",
         kind: "guide",
+        also: "",
         inside,
         text,
+    })
+}
+
+/// How to solve common problems, with screenshots and drawings of Windows that move.
+fn troubleshooting() -> String {
+    const POINTER: &str = "<svg class=\"pointer\" viewBox=\"0 0 24 24\"><path d=\"M5 3v15.500l4-3.700 2.600 6 2.700-1.200-2.600-5.900h5.500Z\"/></svg>";
+    let text = read("pihatu-settings/tests/troubleshooting.html").replace("{{pointer}}", POINTER);
+    let mut inside = String::new();
+    for heading in text.split("<h2 ").skip(1) {
+        let (id, name) = (
+            between(heading, "id=\"", "\""),
+            between(heading, ">", "</h2>"),
+        );
+        let _ = writeln!(inside, "<li><a href=\"#{id}\">{name}</a></li>");
+    }
+    framed(&Framed {
+        source: "troubleshooting.html",
+        file: "troubleshooting.html",
+        head: head(&Head {
+            file: "troubleshooting.html",
+            title: TROUBLESHOOTING.0,
+            description: TROUBLESHOOTING.1,
+            facts: trail("troubleshooting.html", "Troubleshooting"),
+        }),
+        title: "Troubleshooting",
+        deck: "Solve common problems yourself, step by step and with pictures.",
+        scenery: "lake",
+        kind: "prose fix",
+        also: "\n<link rel=\"stylesheet\" href=\"assets/troubleshooting.css\">\n<script src=\"assets/demo.js\" defer></script>",
+        inside: &inside,
+        text: &text,
     })
 }
 
@@ -589,6 +650,7 @@ fn lost() -> String {
         deck: "The page may have been moved, or the address may be incorrect. These pages exist:",
         scenery: "lake",
         kind: "prose",
+        also: "",
         inside: "",
         text: &text,
     });
@@ -653,6 +715,7 @@ fn page(page: &Page) -> String {
         deck: page.description,
         scenery: page.scenery,
         kind: "prose",
+        also: "",
         inside: &inside,
         text: &text,
     })
@@ -666,6 +729,8 @@ struct Framed<'a> {
     deck: &'a str,
     scenery: &'a str,
     kind: &'a str,
+    /// Styles and scripts for this page only.
+    also: &'a str,
     inside: &'a str,
     text: &'a str,
 }
@@ -679,7 +744,10 @@ fn framed(page: &Framed) -> String {
         ("icons", ICONS),
         (
             "styles",
-            "<link rel=\"stylesheet\" href=\"assets/site.css\">",
+            &format!(
+                "<link rel=\"stylesheet\" href=\"assets/site.css\">{}",
+                page.also
+            ),
         ),
         ("title", page.title),
         ("deck", page.deck),
@@ -697,7 +765,7 @@ fn framed(page: &Framed) -> String {
 }
 
 /// The pages in the order in which they lead to each other, like those of a book.
-const ORDER: [(&str, &str, &str); 9] = [
+const ORDER: [(&str, &str, &str); 10] = [
     ("index.html", "Pihatu", "The Sinhala keyboard for Windows"),
     (
         "editor.html",
@@ -705,7 +773,12 @@ const ORDER: [(&str, &str, &str); 9] = [
         "Type Sinhala in the browser",
     ),
     ("guide.html", "Typing guide", "Every letter and its keys"),
-    ("help.html", "Support", "Troubleshooting and contact"),
+    (
+        "troubleshooting.html",
+        "Troubleshooting",
+        "Solve problems step by step",
+    ),
+    ("help.html", "Support", "Reporting problems and contact"),
     (
         "security.html",
         "Security policy",
@@ -821,6 +894,7 @@ fn the_website_is_up_to_date() {
         PAGES.iter().map(|p| (p.file, Some(page(p)))).collect();
     files.extend([
         ("guide.html", Some(guide())),
+        ("troubleshooting.html", Some(troubleshooting())),
         ("404.html", Some(lost())),
         ("editor.html", Some(editor())),
         ("robots.txt", Some(robots())),
@@ -850,7 +924,7 @@ fn the_website_is_up_to_date() {
 fn titles_and_descriptions_fit() {
     let mut seen = std::collections::HashSet::new();
     let texts = PAGES.iter().map(|page| (page.title, page.description));
-    for (title, description) in texts.chain([FRONT, GUIDE, EDITOR]) {
+    for (title, description) in texts.chain([FRONT, GUIDE, EDITOR, TROUBLESHOOTING]) {
         assert!(title.chars().count() <= 60, "{title}");
         assert!(
             (50..=160).contains(&description.chars().count()),
@@ -876,7 +950,13 @@ fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
         }
         pages += 1;
         let html = std::fs::read_to_string(&path).unwrap();
-        assert!(html.contains("default-src 'none'"), "{}", path.display());
+        for part in [
+            "default-src 'none'",
+            "<script src=\"assets/loading.js\"></script>",
+            "<div class=\"loading\" aria-hidden=\"true\"><svg",
+        ] {
+            assert!(html.contains(part), "{}: {part}", path.display());
+        }
         for (attribute, may_leave) in [("href=\"", true), ("src=\"", false), ("srcset=\"", false)] {
             for rest in html.split(attribute).skip(1) {
                 for to in rest.split('"').next().unwrap().split(", ") {
@@ -919,8 +999,8 @@ fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
     }
     assert_eq!(
         pages,
-        PAGES.len() + 4,
-        "front page, editor, guide and 404 page"
+        PAGES.len() + 5,
+        "front page, editor, guide, troubleshooting and 404 page"
     );
 }
 
@@ -957,11 +1037,66 @@ fn the_examples_are_right() {
     assert!(examples >= 10, "found only {examples}");
 }
 
+/// The troubleshooting page shows what the keyboard types, and calls everything what the programs
+/// call it.
+#[test]
+fn the_troubleshooting_page_is_right() {
+    let html = read("pihatu-settings/tests/troubleshooting.html");
+    let mut examples = 0;
+    for row in html.split("<th scope=\"row\"><kbd>").skip(1) {
+        let (key, sinhala) = (
+            row.split('<').next().unwrap(),
+            between(row, "<td lang=\"si\">", "<"),
+        );
+        let mut engine = Engine::new(Repaya::Traditional);
+        let _ = engine.process_key(Key::Char(key.parse().unwrap()), Modifiers::default());
+        assert_eq!(engine.preedit(), sinhala, "{key}");
+        examples += 1;
+    }
+    assert_eq!(examples, 3);
+
+    let tray = read("pihatu-win/src/bin/pihatu-tray/tray.rs");
+    let plain = |html: &str| {
+        let parts = html.split('<').enumerate();
+        let text = parts.map(|(i, part)| match i {
+            0 => part,
+            _ => part.split_once('>').unwrap().1,
+        });
+        text.collect::<String>()
+    };
+    let mut entries = 0;
+    for entry in html.split("<span class=\"entry").skip(1) {
+        let label = plain(between(entry, ">", "</span>"));
+        assert!(tray.contains(&format!("w!(\"{label}\")")), "{label}");
+        entries += 1;
+    }
+    assert_eq!(
+        entries, 5,
+        "all but Studio, which Pihatu Mini does not have"
+    );
+    assert!(html.contains("<em>Open Studio</em>") && tray.contains("w!(\"Open Studio\")"));
+
+    let studio = read("pihatu-studio/src/ui/pages/settings.rs");
+    for label in ["Switch on", "Repair", "Not installed"] {
+        assert!(
+            html.contains(label) && studio.contains(&format!("\"{label}\"")),
+            "{label}"
+        );
+    }
+}
+
 /// Text that visitors type or paste must never become markup or code, and must not leave the
 /// page: the scripts do not use anything that could make that happen.
 #[test]
 fn the_scripts_treat_text_as_text() {
-    for file in ["site.js", "editor.js", "pihatu.js", "stream.js"] {
+    for file in [
+        "site.js",
+        "editor.js",
+        "pihatu.js",
+        "stream.js",
+        "demo.js",
+        "loading.js",
+    ] {
         let script = read(&format!("web/assets/{file}"));
         for forbidden in [
             "innerHTML",

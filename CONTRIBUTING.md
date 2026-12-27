@@ -50,6 +50,7 @@ The website is in `web`. Some files are generated and must not be edited directl
 | Generated files | Source | Command |
 | --- | --- | --- |
 | Legal and support pages, `guide.html`, page metadata, `robots.txt`, `sitemap.xml`, `llms.txt`, `site.webmanifest` | Markdown files in the root folder, `assets/guide.html`, `pihatu-settings/tests/site.rs` | `PIHATU_BLESS=1 cargo test -p pihatu-settings --test site` |
+| `troubleshooting.html` | `pihatu-settings/tests/troubleshooting.html` | Same as above |
 | `assets/engine.js`, `download/` | `pihatu-ffi`, `dist` | `tools\site.ps1` |
 
 Update the effective date at the top of a legal text when its meaning changes, and add an entry to the changelog.

@@ -2,6 +2,9 @@
 
 ## Troubleshooting
 
+The [troubleshooting guide](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/troubleshooting.html) explains the solutions step by step, with pictures.
+
+- **Keys type the wrong letters, or only a sign.** The Sinhala keyboard of Windows is selected. Press Win+Space and choose Pihatu.
 - **Pihatu is not listed under Win+Space.** In Studio, open *Settings* and choose *Switch on*. In Pihatu Mini, open the menu of the tray icon and choose *Switch on or repair the keyboard*. If Pihatu is still missing, open the Windows settings, go to *Time & language*, *Language & region*, add Sinhala, and select Pihatu as its keyboard.
 - **Sinhala is listed twice, or punctuation keys type letters.** In Studio, open *Settings* and choose *Repair*. In Pihatu Mini, use the menu of the tray icon as described above.
 - **Pihatu does not work in an application that was already open.** Restart the application.

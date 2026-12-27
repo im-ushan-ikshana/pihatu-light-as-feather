@@ -28,6 +28,7 @@ loadedPihatu.then(pihatu => {
   const lines = ["shrii laxkaa", "mata sixhala puluvan", "oyaata kohomadha"];
   const pause = ms => new Promise(done => setTimeout(done, ms));
   (async () => {
+    await OPENING.opened;
     await pause(2600);
     for (let i = 0; demo; i = (i + 1) % lines.length) {
       const line = lines[i];
@@ -63,7 +64,7 @@ loadedPihatu.then(pihatu => {
   const fetchAll = (names) => Promise.all(names.map(async name => {
     const image = new Image();
     image.src = `assets/images/${name}.webp`;
-    await image.decode();
+    await OPENING.wait(image.decode());
     return image;
   }));
   const numbered = folder => Array.from({ length: FRAMES }, (_, i) => folder + String(i).padStart(2, "0"));
@@ -277,19 +278,21 @@ loadedPihatu.then(pihatu => {
   // If an image fails to load, the static images remain visible.
   const size = narrow.matches ? "small-" : "";
   const loadFall = async () => {
-    // The opening is for those who are at the top, and only if it is ready in time.
+    // The crane is for those who are at the top, and only if it is ready in time.
     const flight = scrollY < 60 ? fetchAll(["scenery/crane"]).catch(() => null) : null;
     const images = await fetchAll(numbered(`fall/${size}`));
     crane = (await flight)?.[0] ?? null;
-    if (performance.now() > 2500 || scrollY > 60) crane = null;
-    feather.canvas.width = feather.canvas.height = images[0].naturalWidth;
     falling = images;
+    const open = await OPENING.opened;
+    if (performance.now() - open > 1500 || scrollY > 60) crane = null;
+    feather.canvas.width = feather.canvas.height = images[0].naturalWidth;
     measure();
     root.classList.add("falling");
     requestAnimationFrame(step);
   };
-  const loadLanding = async () => {
+  const loadLanding = async falls => {
     const [images, shades] = await Promise.all([fetchAll(numbered(`land/${size}`)), fetchAll(numbered("land/shade-"))]);
+    await falls;
     // Do not start if the resting feather is already visible.
     if (!falling || ground.getBoundingClientRect().top < innerHeight * 0.8) return;
     drop.canvas.width = Math.max(...images.map(image => image.naturalWidth));
@@ -298,18 +301,11 @@ loadedPihatu.then(pihatu => {
   };
   const start = () => {
     const falls = loadFall().catch(() => {});
-    if (typeof PIHATU_LANDING !== "object") return;
-    // Load the landing sequence on demand.
-    const near = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      near.disconnect();
-      falls.then(loadLanding).catch(() => {});
-    }, { rootMargin: "150% 0px" });
-    near.observe($(".studio"));
+    if (typeof PIHATU_LANDING === "object") loadLanding(falls).catch(() => {});
   };
-  const again = () => { if (falling) measure(); };
+  const again = () => { if (root.classList.contains("falling")) measure(); };
   addEventListener("resize", again);
   // Late images and fonts change the layout.
   new ResizeObserver(again).observe(document.body);
-  if (document.readyState === "complete") start(); else addEventListener("load", start);
+  start();
 })();

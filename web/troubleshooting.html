@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Generated from troubleshooting.html by pihatu-settings/tests/site.rs. Do not edit. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Fix Sinhala typing problems in Windows – Pihatu</title>
+<meta name="description" content="Wrong Sinhala letters, only a sign, or Pihatu missing from Win+Space? Fix it yourself, step by step, with pictures for Windows 10 and 11.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/troubleshooting.html">
+<meta property="og:url" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/troubleshooting.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pihatu">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Fix Sinhala typing problems in Windows – Pihatu">
+<meta property="og:description" content="Wrong Sinhala letters, only a sign, or Pihatu missing from Win+Space? Fix it yourself, step by step, with pictures for Windows 10 and 11.">
+<meta property="og:image" content="https://im-ushan-ikshana.github.io/pihatu-light-as-feather/assets/images/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white feather, a page of an exercise book, and the words: Type Sinhala the way it sounds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="application-name" content="Pihatu">
+<meta name="theme-color" content="#99184a">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Pihatu", "item": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/"},
+  {"@type": "ListItem", "position": 2, "name": "Troubleshooting", "item": "https://im-ushan-ikshana.github.io/pihatu-light-as-feather/troubleshooting.html"}
+]}
+</script>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/images/pihatu.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/images/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/yaldevi-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/abhaya-sinhala.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/loading.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/troubleshooting.css">
+<script src="assets/demo.js" defer></script>
+<script src="assets/stream.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Skip to the content</a>
+<div class="loading" aria-hidden="true"><svg viewBox="0 0 400 400"><path class="shaft" d="M46 384C92 262 172 150 322 58"/><g><path class="d" d="M66 337Q47 334 48 313Q47 312 50 311Q54 327 69 330Z"/><path class="d" d="M68 332Q91 350 114 329Q117 329 114 324Q90 340 72 325Z"/><path class="d" d="M70 327Q44 319 48 289Q47 287 52 287Q52 313 74 320Z"/><path class="d" d="M73 322Q102 335 121 306Q123 305 119 301Q100 325 77 315Z"/><path class="d" d="M75 317Q43 298 58 260Q57 256 64 258Q53 295 79 310Z"/><path class="d" d="M78 312Q124 321 140 273Q144 271 136 267Q118 312 82 305Z"/><path class="d" d="M81 307Q51 276 79 239Q79 236 86 239Q60 275 84 300Z"/><path class="d" d="M83 302Q135 313 154 260Q158 257 150 253Q128 304 87 295Z"/><path class="u" d="M83 303Q62 272 68 246Q67 243 74 245Q80 254 97 279Z"/><path class="l" d="M83 303Q131 303 154 278Q159 277 152 271Q135 279 97 279Z"/><path class="u" d="M91 289Q69 252 77 223Q77 219 84 222Q88 235 105 265Z"/><path class="l" d="M91 289Q147 289 175 260Q180 258 172 252Q151 265 105 265Z"/><path class="u" d="M99 275Q77 231 88 199Q88 194 96 197Q97 216 114 251Z"/><path class="l" d="M99 275Q158 275 188 244Q193 243 185 236Q162 251 114 251Z"/><path class="u" d="M108 261Q87 211 101 177Q100 172 109 176Q107 198 124 237Z"/><path class="l" d="M108 261Q173 260 205 227Q210 225 202 219Q176 236 124 237Z"/><path class="u" d="M117 247Q98 193 115 156Q115 151 124 156Q119 180 134 224Z"/><path class="l" d="M117 247Q187 245 223 209Q228 208 220 201Q190 222 134 224Z"/><path class="u" d="M127 233Q111 176 131 140Q131 135 139 140Q132 164 145 210Z"/><path class="l" d="M127 233Q207 230 247 190Q252 188 244 182Q208 207 145 210Z"/><path class="u" d="M137 220Q126 161 147 125Q148 120 156 126Q147 149 156 197Z"/><path class="l" d="M137 220Q200 216 230 185Q235 183 227 177Q206 194 156 197Z"/><path class="u" d="M148 206Q140 143 165 107Q166 102 174 108Q162 133 168 183Z"/><path class="l" d="M148 206Q227 201 267 161Q272 159 264 153Q231 179 168 183Z"/><path class="u" d="M159 193Q156 133 182 100Q183 96 190 102Q178 122 180 170Z"/><path class="l" d="M159 193Q238 186 278 147Q282 145 274 139Q243 165 180 170Z"/><path class="u" d="M171 180Q173 119 200 89Q202 84 208 91Q194 109 193 158Z"/><path class="l" d="M171 180Q247 172 285 134Q289 132 282 126Q254 151 193 158Z"/><path class="u" d="M183 167Q189 118 212 95Q213 91 219 98Q210 106 206 145Z"/><path class="l" d="M183 167Q261 157 299 119Q303 117 296 111Q268 137 206 145Z"/><path class="u" d="M196 154Q207 95 237 68Q240 64 245 72Q229 85 220 132Z"/><path class="l" d="M196 154Q271 143 308 106Q312 104 305 98Q280 124 220 132Z"/><path class="u" d="M210 141Q225 84 256 60Q258 56 263 65Q247 74 235 120Z"/><path class="l" d="M210 141Q279 130 311 96Q316 94 308 89Q289 111 235 120Z"/><path class="u" d="M224 129Q242 78 271 58Q274 54 278 63Q264 67 250 108Z"/><path class="l" d="M224 129Q277 119 300 94Q305 92 297 86Q292 100 250 108Z"/><path class="u" d="M239 117Q259 71 287 54Q289 51 293 59Q281 59 266 96Z"/><path class="l" d="M239 117Q298 105 324 76Q329 73 321 68Q313 86 266 96Z"/><path class="u" d="M254 104Q276 64 302 50Q305 47 308 55Q299 52 282 84Z"/><path class="l" d="M254 104Q309 92 333 65Q338 63 330 57Q326 74 282 84Z"/><path class="u" d="M270 92Q291 59 315 49Q317 46 319 53Q316 46 299 72Z"/><path class="l" d="M270 92Q317 81 338 57Q342 55 335 51Q337 63 299 72Z"/><path class="u" d="M287 81Q307 54 326 47Q329 45 330 51Q333 40 317 61Z"/><path class="l" d="M287 81Q323 71 338 53Q341 51 336 48Q346 53 317 61Z"/><path class="u" d="M304 69Q318 53 331 50Q332 49 333 52Q333 45 322 58Z"/><path class="l" d="M304 69Q324 63 332 53Q334 52 331 51Q338 53 322 58Z"/></g><path class="shaft" d="M46 384C92 262 172 150 322 58"/><path class="shine" d="M46 384C92 262 172 150 322 58"/></svg></div>
+<header class="top">
+  <a class="home" href="index.html"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</a>
+  <nav aria-label="Website"><ul>
+    <li><a href="editor.html">Online editor</a></li>
+    <li><a href="guide.html">Typing guide</a></li>
+    <li><a href="troubleshooting.html" aria-current="page">Help</a></li>
+    <li><a href="https://github.com/im-ushan-ikshana/pihatu-light-as-feather">GitHub</a></li>
+  </ul></nav>
+  <a class="button small" href="index.html#download">Download</a>
+</header>
+<div class="scenery lake" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="columns">
+<header class="cover">
+  <h1>Troubleshooting</h1>
+  <p>Solve common problems yourself, step by step and with pictures.</p>
+</header>
+<nav class="inside" aria-label="On this page">
+<ul>
+<li><a href="#quick-test">Start with a quick test</a></li>
+<li><a href="#wrong-letters">Keys type the wrong letters, or only a sign</a></li>
+<li><a href="#missing">Pihatu is missing from the list</a></li>
+<li><a href="#feather">Where to find the feather icon</a></li>
+<li><a href="#one-program">Pihatu does not work in one program</a></li>
+<li><a href="#close-programs">Windows asks you to close programs</a></li>
+<li><a href="#still-stuck">If nothing helped</a></li>
+</ul>
+</nav>
+<main id="main"><article class="prose fix">
+<h2 id="quick-test">Start with a quick test</h2>
+<p>Open Notepad, press <kbd>Win</kbd> + <kbd>Space</kbd>, choose <strong>Pihatu</strong> and type <kbd>k</kbd>. The result shows where the problem is.</p>
+<ul class="outcomes">
+<li><b lang="si">ක්</b><p><strong>Pihatu is typing.</strong> If the problem occurs in one program only, see <a href="#one-program">Pihatu does not work in one program</a>.</p></li>
+<li><b lang="si">න</b><p><strong>Windows’ own Sinhala keyboard is typing.</strong> See <a href="#wrong-letters">Keys type the wrong letters</a>.</p></li>
+<li><b>k</b><p><strong>No Sinhala keyboard is typing.</strong> See <a href="#missing">Pihatu is missing from the list</a>.</p></li>
+</ul>
+
+<h2 id="wrong-letters">Keys type the wrong letters, or only a sign</h2>
+<p>Windows has a Sinhala keyboard of its own, with the Wijesekara layout. While it is selected, the keys type other letters, and the A key types only a sign. Windows is not missing any letters, and you do not need to reinstall Pihatu.</p>
+<table class="compare">
+<thead><tr><th scope="col">Key</th><th scope="col">Pihatu</th><th scope="col">Windows’ own keyboard</th></tr></thead>
+<tbody>
+<tr><th scope="row"><kbd>a</kbd></th><td lang="si">අ</td><td lang="si">◌්</td></tr>
+<tr><th scope="row"><kbd>k</kbd></th><td lang="si">ක්</td><td lang="si">න</td></tr>
+<tr><th scope="row"><kbd>m</kbd></th><td lang="si">ම්</td><td lang="si">ප</td></tr>
+</tbody>
+</table>
+
+<h3 class="step">Choose Pihatu</h3>
+<p>Press <kbd>Win</kbd> + <kbd>Space</kbd>. If Sinhala is listed twice, choose the entry that says Pihatu, and repeat the quick test.</p>
+<figure class="demo">
+<div class="stage switcher" role="img" aria-label="Win and Space open a list of three keyboards: US, Sinhala and Pihatu. Pihatu is selected. Then the K key types ක් in Notepad.">
+<div class="window note"><div class="bar">Notepad</div><div class="sheet" lang="si"><span>ක්</span></div></div>
+<div class="flyout"><div><b>ENG</b><span>English (United States)<small>US keyboard</small></span></div><div><b lang="si">සිං</b><span>Sinhala<small>Sinhala keyboard</small></span></div><div><b lang="si">සිං</b><span>Sinhala<small>Pihatu (<i lang="si">පිහාටු</i>)</small></span></div></div>
+<div class="press"><kbd>Win</kbd><kbd>Space</kbd><kbd>K</kbd></div>
+</div>
+<figcaption><span>The list may look slightly different on your computer.</span> <button type="button" hidden>Play again</button></figcaption>
+</figure>
+
+<h3 class="step">Remove Windows’ own keyboard</h3>
+<p>This prevents Windows from switching back to it. Skip this step if somebody uses the Wijesekara layout on this computer. Do not remove Pihatu or the Sinhala language.</p>
+<p><strong>Windows 10:</strong> open <em>Settings</em>, <em>Time &amp; Language</em>, <em>Language</em>. Click <em>Sinhala</em>, then <em>Options</em>. Under <em>Keyboards</em>, click <em>Sinhala</em> and choose <em>Remove</em>.</p>
+<figure class="demo">
+<div class="stage options" role="img" aria-label="Language options for Sinhala in Windows 10. Two keyboards are listed: Pihatu and Sinhala. Sinhala is selected, and the pointer is on its Remove button.">
+<div class="window"><div class="bar">Settings</div>
+<div class="heading">Language options: Sinhala</div>
+<div class="label">Keyboards</div>
+<div class="row add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add a keyboard</span></div>
+<div class="row"><svg viewBox="0 0 24 24"><path d="M3.500 7h17v10.500h-17ZM7 10.500v.1M10.300 10.500v.1M13.600 10.500v.1M17 10.500v.1M8.500 14h7"/></svg><span>Pihatu (<i lang="si">පිහාටු</i>)<small>Input method editor</small></span></div>
+<div class="row picked"><svg viewBox="0 0 24 24"><path d="M3.500 7h17v10.500h-17ZM7 10.500v.1M10.300 10.500v.1M13.600 10.500v.1M17 10.500v.1M8.500 14h7"/></svg><span>Sinhala</span><span class="remove">Remove</span><svg class="pointer" viewBox="0 0 24 24"><path d="M5 3v15.500l4-3.700 2.600 6 2.700-1.200-2.600-5.900h5.500Z"/></svg></div>
+</div>
+</div>
+<figcaption><span>Windows 10. If <em>Remove</em> is greyed out, choose <em>Add a keyboard</em> and select Pihatu first.</span> <button type="button" hidden>Play again</button></figcaption>
+</figure>
+<p><strong>Windows 11:</strong> open <em>Settings</em>, <em>Time &amp; language</em>, <em>Language &amp; region</em>. Click the three dots next to <em>Sinhala</em> and choose <em>Language options</em>.</p>
+<figure class="shot">
+<div class="frame"><img src="assets/images/help/windows-language.webp" width="1012" height="394" loading="lazy" alt="Language and region settings in Windows 11, with English and Sinhala in the list of languages"><i class="mark language"></i></div>
+<figcaption><span>Windows 11: the three dots next to Sinhala.</span></figcaption>
+</figure>
+<p>Under <em>Keyboards</em>, click the three dots next to the keyboard called <em>Sinhala</em> and choose <em>Remove</em>. Pihatu remains as the only keyboard.</p>
+<figure class="shot">
+<div class="frame"><img src="assets/images/help/windows-keyboards.webp" width="1012" height="462" loading="lazy" alt="Language options for Sinhala in Windows 11. Pihatu is the only installed keyboard."><i class="mark keyboards"></i></div>
+<figcaption><span>Windows 11: the list when you are done.</span></figcaption>
+</figure>
+
+<h3 class="step">Repair Pihatu</h3>
+<p>This clears what the other keyboard may have left behind. In Pihatu Studio, open <em>Settings</em> and choose <em>Repair</em>. In Pihatu Mini, choose <em>Switch on or repair the keyboard</em> in the <a href="#feather">menu of the feather</a>.</p>
+<figure class="shot">
+<div class="frame"><img src="assets/images/help/studio-settings.webp" width="1080" height="740" loading="lazy" alt="Settings page of Pihatu Studio. The keyboard is ready, and next to it is the Repair button."><i class="mark repair"></i></div>
+<figcaption><span>Pihatu Studio: <em>Repair</em> is at the bottom of the settings.</span></figcaption>
+</figure>
+
+<h3 class="step">Sign out and back in</h3>
+<p>Programs that were already open may not notice the change until they are restarted. Save your work, sign out of Windows and sign in again. Then repeat the quick test.</p>
+
+<h2 id="missing">Pihatu is missing from the list</h2>
+<p>Pihatu is installed for everyone on the computer, but every Windows user switches it on separately.</p>
+<ul>
+<li><strong>Pihatu:</strong> open Pihatu Studio, go to <em>Settings</em> and choose <em>Switch on</em>.</li>
+<li><strong>Pihatu Mini:</strong> choose <em>Switch on or repair the keyboard</em> in the <a href="#feather">menu of the feather</a>.</li>
+<li><strong>Studio says “Not installed”:</strong> <a href="index.html#download">download Pihatu</a> and run the installer.</li>
+</ul>
+<p>Then press <kbd>Win</kbd> + <kbd>Space</kbd> and choose Pihatu. Restart the programs that were already open.</p>
+
+<h2 id="feather">Where to find the feather icon</h2>
+<p>The feather is near the clock. Windows often hides it behind the small arrow. Click the arrow, then the feather, to open its menu.</p>
+<figure class="demo">
+<div class="stage tray" role="img" aria-label="The arrow on the taskbar opens the hidden icons. A click on the feather opens the menu of Pihatu Mini. The pointer is on: Switch on or repair the keyboard.">
+<div class="menu"><span class="entry main">Typing guide</span><hr><span class="entry">Modern repaya (<i lang="si">කර්ම</i>)</span><span class="entry ticked">Start with Windows</span><span class="entry picked">Switch on or repair the keyboard</span><hr><span class="entry">Exit</span></div>
+<div class="tucked"><i></i><i class="feather"></i><i></i><i></i></div>
+<div class="taskbar"><svg class="arrow" viewBox="0 0 24 24"><path d="M7 14.500l5-5 5 5"/></svg><svg viewBox="0 0 24 24"><path d="M4 10h3.500L12 6v12l-4.500-4H4ZM15.500 9.500a4 4 0 0 1 0 5M18 7a7.500 7.500 0 0 1 0 10"/></svg><b lang="si">සිං</b><span>10:24</span></div>
+<svg class="pointer" viewBox="0 0 24 24"><path d="M5 3v15.500l4-3.700 2.600 6 2.700-1.200-2.600-5.900h5.500Z"/></svg>
+</div>
+<figcaption><span>The menu of Pihatu Mini. With Studio, it has the entry <em>Open Studio</em> instead of the repair.</span> <button type="button" hidden>Play again</button></figcaption>
+</figure>
+<p>If the feather is not there, open the Start menu, type <em>Pihatu</em> and open it. To see it after every sign-in, choose <em>Start with Windows</em> in its menu.</p>
+
+<h2 id="one-program">Pihatu does not work in one program</h2>
+<ul>
+<li><strong>The program was already open</strong> when you installed or repaired Pihatu. Close it completely and open it again.</li>
+<li><strong>Another keyboard is selected there.</strong> Windows can remember a keyboard for each program. Click into the text, press <kbd>Win</kbd> + <kbd>Space</kbd> and choose Pihatu.</li>
+<li><strong>It is a password or PIN field.</strong> Pihatu is always switched off there, to protect what you type.</li>
+</ul>
+
+<h2 id="close-programs">Windows asks you to close programs</h2>
+<p>When you uninstall Pihatu, Windows may list programs that still use the keyboard. This is normal, and you do not need to close them. Choose <em>Ignore</em>. Files that are still in use are deleted when you next restart Windows. If the installer shows a similar list, choose <em>Continue</em>.</p>
+<figure class="shot small">
+<div class="frame"><img src="assets/images/help/uninstall.webp" width="390" height="281" loading="lazy" alt="Window of Windows with the title Pihatu. It lists Windows Explorer and SearchHost.exe, and has the buttons Cancel, Retry and Ignore."><i class="mark ignore"></i></div>
+<figcaption><span>Choose <em>Ignore</em>.</span></figcaption>
+</figure>
+<h3>If you chose Cancel</h3>
+<p>Pihatu is still installed, but it is switched off, and its settings have been reset.</p>
+<ul>
+<li><strong>To remove it,</strong> uninstall it again and choose <em>Ignore</em>.</li>
+<li><strong>To keep it,</strong> open <em>Pihatu</em> from the Start menu and switch the keyboard on again, as described under <a href="#missing">Pihatu is missing from the list</a>.</li>
+</ul>
+
+<h2 id="still-stuck">If nothing helped</h2>
+<p><a href="help.html#reporting-a-problem">Report the problem</a> and include:</p>
+<ul>
+<li>your version of Windows and the version of Pihatu</li>
+<li>the name of the program in which the problem occurs</li>
+<li>what the quick test shows</li>
+<li>a screenshot of the list that <kbd>Win</kbd> + <kbd>Space</kbd> opens</li>
+</ul>
+<p>Reports are public. Check screenshots for personal information first.</p>
+</article></main>
+</div>
+<nav class="onward" aria-label="Previous and next page">
+  <div class="stream" aria-hidden="true">
+    <div class="drawn"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+    <div class="drawn vivid"><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><i class="koi"></i><div class="shimmer"><i></i><i></i></div><div class="lotus"><i></i><i></i><i></i><i></i><i></i></div><div class="afloat"><i></i></div><div class="bamboo"></div></div>
+  </div>
+  <a class="prev" rel="prev" href="guide.html"><small>Previous</small><b>Typing guide</b><span>Every letter and its keys</span></a>
+  <a class="next" rel="next" href="help.html"><small>Next</small><b>Support</b><span>Reporting problems and contact</span></a>
+</nav>
+<footer class="bottom">
+  <div class="about">
+    <p class="home"><img src="assets/images/pihatu.svg" width="38" height="38" alt="">Pihatu</p>
+    <p>Pihatu is open source software under the <a href="licence.html">MIT licence</a>. It is provided “as is”, without warranty. The contributors and code owners are not liable for errors or damage caused by the software.</p>
+  </div>
+  <nav aria-label="Product"><h2>Product</h2><ul>
+    <li><a href="index.html#download">Download</a></li>
+    <li><a href="editor.html">Online editor</a></li>
+    <li><a href="guide.html">Typing guide</a></li>
+  </ul></nav>
+  <nav aria-label="Legal"><h2>Legal</h2><ul>
+    <li><a href="licence.html">MIT licence</a></li>
+    <li><a href="terms.html">Terms of use</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+  </ul></nav>
+  <nav aria-label="Project"><h2>Project</h2><ul>
+    <li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+    <li><a href="help.html">Support</a></li>
+    <li><a href="security.html">Security</a></li>
+    <li><a href="conduct.html">Code of conduct</a></li>
+    <li><a href="mailto:ushan.ikshana.here@gmail.com">Contact</a></li>
+    <li><a href="https://github.com/im-ushan-ikshana/pihatu-light-as-feather">Source code</a></li>
+  </ul></nav>
+  <p class="small-print">© 2026 The Pihatu contributors. This website uses no cookies, no analytics and no third-party content.</p>
+</footer>
+</body>
+</html>

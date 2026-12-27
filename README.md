@@ -110,8 +110,11 @@ Typing is identical in both editions. Installing one replaces the other and keep
 
 ### Troubleshooting
 
+The [troubleshooting guide](https://im-ushan-ikshana.github.io/pihatu-light-as-feather/troubleshooting.html) shows each step with pictures.
+
 | Problem | Solution |
 | --- | --- |
+| Keys type the wrong letters, or only a sign | The Sinhala keyboard of Windows is selected. Press <kbd>Win</kbd> + <kbd>Space</kbd> and choose Pihatu |
 | Pihatu is not listed under <kbd>Win</kbd> + <kbd>Space</kbd> | In Studio, open **Settings** and choose **Switch on**. In Pihatu Mini, open the tray menu and choose **Switch on or repair the keyboard** |
 | Sinhala is listed twice, or punctuation keys type letters | In Studio, open **Settings** and choose **Repair**. In Pihatu Mini, use the same tray menu entry as above |
 | Pihatu does not work in an application that was already open | Restart the application |
