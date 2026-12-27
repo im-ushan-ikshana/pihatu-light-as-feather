@@ -11,6 +11,7 @@
 
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 use pihatu_core::{Engine, Key, Kind, Modifiers, Repaya, mappings};
 use pihatu_settings::legal::{Block, Span, blocks, spans};
@@ -887,33 +888,46 @@ fn editor() -> String {
     )
 }
 
-#[test]
-fn the_website_is_up_to_date() {
-    let front = front();
-    let mut files: Vec<(&str, Option<String>)> =
-        PAGES.iter().map(|p| (p.file, Some(page(p)))).collect();
-    files.extend([
-        ("guide.html", Some(guide())),
-        ("troubleshooting.html", Some(troubleshooting())),
-        ("404.html", Some(lost())),
-        ("editor.html", Some(editor())),
-        ("robots.txt", Some(robots())),
-        ("sitemap.xml", sitemap()),
-        ("llms.txt", Some(for_language_models(&front))),
-        ("site.webmanifest", Some(manifest())),
-        ("index.html", Some(front)),
-    ]);
-    for (file, content) in files {
-        let path = root().join("web").join(file);
+/// All files that are generated, with their content. With `PIHATU_BLESS` they are written, too.
+///
+/// Every test that reads the website asks for them first. The tests run side by side, and none of
+/// them must find a file that another one is still writing.
+fn generated() -> &'static [(&'static str, Option<String>)] {
+    static FILES: OnceLock<Vec<(&str, Option<String>)>> = OnceLock::new();
+    FILES.get_or_init(|| {
+        let front = front();
+        let mut files: Vec<(&str, Option<String>)> =
+            PAGES.iter().map(|p| (p.file, Some(page(p)))).collect();
+        files.extend([
+            ("guide.html", Some(guide())),
+            ("troubleshooting.html", Some(troubleshooting())),
+            ("404.html", Some(lost())),
+            ("editor.html", Some(editor())),
+            ("robots.txt", Some(robots())),
+            ("sitemap.xml", sitemap()),
+            ("llms.txt", Some(for_language_models(&front))),
+            ("site.webmanifest", Some(manifest())),
+            ("index.html", Some(front)),
+        ]);
         if std::env::var_os("PIHATU_BLESS").is_some() {
-            match &content {
-                Some(content) => std::fs::write(&path, content).unwrap(),
-                None => _ = std::fs::remove_file(&path),
+            for (file, content) in &files {
+                let path = root().join("web").join(file);
+                match content {
+                    Some(content) => std::fs::write(&path, content).unwrap(),
+                    None => _ = std::fs::remove_file(&path),
+                }
             }
         }
-        let checked_in = std::fs::read_to_string(&path).ok();
+        files
+    })
+}
+
+#[test]
+fn the_website_is_up_to_date() {
+    for (file, content) in generated() {
+        let checked_in = std::fs::read_to_string(root().join("web").join(file)).ok();
         assert!(
-            checked_in.map(|text| text.replace("\r\n", "\n")) == content,
+            checked_in.map(|text| text.replace("\r\n", "\n")) == *content,
             "web/{file} is out of date; run: PIHATU_BLESS=1 cargo test -p pihatu-settings --test site"
         );
     }
@@ -941,6 +955,7 @@ fn titles_and_descriptions_fit() {
 /// anywhere else.
 #[test]
 fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
+    generated();
     let web = root().join("web");
     let mut pages = 0;
     for entry in std::fs::read_dir(&web).unwrap() {
@@ -1007,6 +1022,7 @@ fn nothing_is_missing_and_nothing_comes_from_elsewhere() {
 /// Wherever the front page shows keys and then Sinhala, that is what the keyboard makes of them.
 #[test]
 fn the_examples_are_right() {
+    generated();
     let html = read("web/index.html");
     let mut examples = 0;
     for rest in html.split("<kbd>").skip(1) {
@@ -1089,6 +1105,7 @@ fn the_troubleshooting_page_is_right() {
 /// page: the scripts do not use anything that could make that happen.
 #[test]
 fn the_scripts_treat_text_as_text() {
+    generated();
     for file in [
         "site.js",
         "editor.js",
